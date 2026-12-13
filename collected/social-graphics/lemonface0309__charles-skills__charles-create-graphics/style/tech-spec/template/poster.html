@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" data-fonts="mona-sans jetbrains-mono space-mono">   <!-- the stencil and techno faces load from fonts/ (copy it beside this file) -->
+<head>
+<meta charset="utf-8">
+<title>poster</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<script src="/kit/lib/fit.js"></script>
+<link rel="stylesheet" href="tech-spec.css">
+<script src="tech-spec.js"></script>
+<style>
+  /* A box of parts, not a layout: this file replaces the piece.html that `print.mjs new` writes. The sheet is
+     1080 x 1350 with a 24 px margin. Nothing below has a place yet: the guide decides, in order, the ground, the
+     picture and its depth, the two giant blocks, the zones and panels, the fine print, the marks, the texture. Keep
+     what the sheet needs and delete the rest. Place every block with left/top/right/bottom in px. This sheet's own
+     rules go here. */
+</style>
+</head>
+<body>
+<!-- GROUND: one class, and its colour in the ground attribute. --accent is the sheet's one accent.
+     class="light" ground="#fdfdfd"   screen white, with .panel.pale zones; no grain anywhere outside a picture window
+     class="grey"  ground="#d0d0d0"   a faded photograph as the ground, the ghost, then grain, then panels and type
+     class="dark"  ground="#141211"   near-black, with light: a glow from one edge, a lit photograph in a window, or both
+     class="field" ground="#0c0b0b"   the accent itself as the ground: a <print-gradient> of it, first child
+     THE SMALL TYPE'S VOICE, one a sheet and a different one on each sheet of a set: no class (Mona Sans and
+     JetBrains Mono), v-mono (Space Mono Bold for every small line) or v-sans (Mona Sans for every small line), e.g.
+     class="light v-mono". -->
+<print-canvas class="light" w="1080" h="1350" ground="#fdfdfd" ground-texture="flat" style="--accent:#1014da">
+
+  <!-- DEPTH, first children.
+       A ghost (white and grey sheets), cut by the edges: on white the picture again at 1.5 to 3 times its size, or
+       rings; on grey a giant word (the code or a word from its world, capitals 12 to 25% of the width), turned or
+       across, since the photograph is the ground.
+  <div class="lines ghost" style="left:-120px;top:300px;width:900px;height:900px;--src:url(pic/front.png)"></div>
+  <div class="giant wide ghost up at" style="left:24px;bottom:24px;font-size:190px">Andromeda</div>
+  <div class="giant wide ghost at" style="left:-40px;top:560px;font-size:260px">Kx-220</div>
+  <ts-rings class="ghost" r="620" n="6" step="80" stroke="1.5" style="left:-80px;top:120px"></ts-rings>
+       The grey sheet's ground: a photograph of the subject's world faded into the grey (tones 180 to 235 of 255;
+       --fade adjusts the filter).
+  <div class="faded" style="left:0;top:0;width:1080px;height:1350px"><img src="pic/photo.jpg" alt="" data-bleed></div>
+       A dark sheet's glow: the accent rising from one edge over 30 to 50% of the height, brightest at that edge,
+       grained fine (grain 0.08, coarse 1.4: noise about 5.5 levels, as the set's glows; 0.2 and 2.2 is a coarse
+       dither). angle is the direction stop 0 runs to stop 1: 0 left to right, 90 top to bottom (this one rises
+       from the bottom). A soft title sits in its brightest band.
+  <print-gradient stops="0:#141211, 0.5:#141211, 0.72:#7a2410, 0.86:#f0573c, 1:#f99769" angle="90" grain="0.08" coarse="1.4" style="position:absolute;left:0;top:0;width:1080px;height:1350px"></print-gradient>
+       A field (class="field"): the accent falling to black through grain.
+  <print-gradient stops="0:#df3d11, 0.55:#a2210a, 1:#0c0b0b" angle="160" grain="0.08" coarse="1.4" style="position:absolute;inset:0"></print-gradient>
+       Grain on the grey ground, after the faded photograph and the ghost, before every panel and line of type:
+  <print-grain amount="0.1" size="1.1"></print-grain>
+  -->
+
+  <!-- PANELS: flat, no texture. One or two in the accent; besides them at most one black (.black) and one pale grey
+       (.pale). Chamfer a corner (.cut-br) or hang a tab (.tab with --tx). Every panel CROSSES another part by 24 px
+       or more: over another panel's corner, under a giant block, over the picture's edge. Never two side by side,
+       edge to edge or on a gutter. Type inside a panel sits 24 px in.
+       An accent panel bleeding off the top, its foot over a pale field that bleeds off the bottom:
+  <div class="panel tab" style="left:540px;top:0;width:516px;height:820px;--tx:40px"></div>
+  <div class="panel pale" style="left:0;top:760px;width:820px;height:590px"></div>
+       A black box hung half off the accent panel's corner (its centre on the corner):
+  <div class="panel black cut-br" style="left:465px;top:745px;width:150px;height:130px"></div>
+  -->
+
+  <!-- THE PICTURE, one kind:
+       a line drawing (lines.py), white on a panel:
+  <div class="lines" style="left:600px;top:260px;width:400px;height:420px;--src:url(pic/front.png);color:var(--on-accent)"></div>
+       a photograph or render in a window cut on a diagonal or chamfered, never a band or an upright rectangle,
+       brackets at its corners, grain inside it only, the object cropped by the window or the sheet (never whole and
+       floating); a render or photograph on black: class="window lit", so its blacks take the ground's tone (keep
+       the glow off the window: nothing shows through it):
+  <div class="window" style="left:300px;top:260px;width:480px;height:760px;clip-path:polygon(40% 0,100% 0,60% 100%,0 100%)">
+    <img src="pic/photo.jpg" alt="">
+    <print-grain amount="0.22" size="1.2"></print-grain>
+  </div>
+  <ts-brackets w="480" h="760" len="20" stroke="2" style="left:300px;top:260px"></ts-brackets>
+  -->
+
+  <!-- THE TWO GIANT BLOCKS: the name and its code, in different zones, never one stack.
+       THE HERO, the bigger (capitals 10 to 18% of the width), is STACKED in 2 to 4 rows, each row's capitals 0.05
+       to 0.3 of a capital below the last's ink, and SET IN THE DRAWN FACE: .stencil or .techno, or .soft on a dark
+       sheet. THE OTHER (capitals 6 to 13%) is the grotesk, set straight. Never a masthead across the top; one block
+       printed over the picture, the glow or the ghost.
+       Fitted by their ink (fit.js): data-x and data-w are the ink's left and width, data-y its capitals' top,
+       data-track the tracking; data-size with data-w="0" fixes the size instead, so stacked rows share one size.
+       The hero in the techno face (Tektur Black; capitals 0.70 of the size), split mid-word: size 190, capitals 133,
+       rows 146 apart:
+  <span class="fit giant techno" data-x="560" data-w="0" data-size="190" data-y="160" data-track="-0.02">Hel</span>
+  <span class="fit giant techno" data-x="560" data-w="0" data-size="190" data-y="306" data-track="-0.02">ix</span>
+       The hero in the stencil (Wallpoet, thickened; capitals 0.575 of the size): rows of 2 to 4 letters, each its own
+       line so its letters keep their spacing; size 220, capitals 127, rows 140 apart (or one line turned up an edge,
+       below, with the other block stacked):
+  <span class="fit giant stencil" data-x="560" data-w="0" data-size="220" data-y="160" data-track="0.02">Hel</span>
+  <span class="fit giant stencil" data-x="560" data-w="0" data-size="220" data-y="300" data-track="0.02">ix</span>
+       The hero on a dark sheet, soft in the glow's brightest band (wide; then a last <print-grain amount="0.12"
+       size="1.1"> over the whole sheet, after everything):
+  <span class="fit giant wide soft" data-x="24" data-w="0" data-size="210" data-y="1010" data-track="-0.035">The</span>
+  <span class="fit giant wide soft" data-x="24" data-w="0" data-size="210" data-y="1170" data-track="-0.035">Helix</span>
+       The other block, the grotesk set straight (Mona Sans 860 at 106%):
+  <span class="fit giant acc" data-x="24" data-w="520" data-y="900" data-track="-0.035">XR-000</span>
+       Turned: the wrapper's left/top is the ink's corner. .turn-up reads upward: left = the ink's left edge, top =
+       its bottom end. .turn-down reads downward: left = the ink's right edge, top = its top end. The hero as one
+       stencil line up the left edge:
+  <div class="turn-up" style="left:24px;top:1326px"><span class="fit giant stencil" data-x="0" data-y="0" data-w="1100" data-track="0.02">Name</span></div>
+  <div class="turn-down" style="left:1056px;top:24px"><span class="fit giant techno acc" data-x="0" data-y="0" data-w="420" data-track="-0.02">XR-000</span></div>
+  -->
+
+  <!-- WHAT IT IS: what it is in 3 to 7 words, plainly or as a figure, one to three lines at capitals 1.2 to 5% of
+       the width. Never a boast; never opening with the same word as another sheet's.
+  <div class="what at" style="left:24px;top:300px;font-size:40px">Heavy-lift<br>carrier XR-000</div>
+       THE MIDDLE SIZES (.mid, 16 to 48 px): a turned label, a black box's code, an echo of the name:
+  <div class="mid up at" style="right:24px;top:420px;font-size:22px">Field unit 04</div>
+  -->
+
+  <!-- THE FINE PRINT: capitals, units too (the CSS sets them), blocks of different forms, each on an edge of
+       something, staggered: codes, readings and statuses in the subject's own system's words; specs as a label and a
+       value; at most two paragraphs, each a claim or a definition. Separators are the sheet's own (a slash, a colon,
+       a dash or a wide space), never a middle dot. The words below show the syntax only:
+  <div class="fine at" style="left:24px;top:24px">Line one<br>line two</div>
+  <div class="mono at" style="left:564px;top:300px">Label value<br>label value</div>
+  <div class="mono at" style="right:24px;top:24px">A code or a reading</div>
+  <div class="fine at" style="left:24px;top:640px;width:250px">A claim in two lines that the sheet<br>makes about what it shows.</div>
+       A leader list, on one sheet in three at most, hung on the picture or a panel:
+  <div class="leaders fine at" style="left:48px;top:1000px;width:230px">
+    <p><span>Label</span><b>4.2 m</b></p><p><span>Label</span><b>18.6 t</b></p>
+  </div>
+  <div class="fine up at" style="right:24px;top:400px">A turned label of 2 to 6 words</div>
+       The name or code echoed as a row of small type along an edge; class runs lets it run off the sheet:
+  <div class="fine at runs" style="left:24px;bottom:24px;white-space:nowrap;word-spacing:60px">Name name name name name name name</div>
+       A black box: the code, a number alone, or a status. Never a reading with its label.
+  <div class="panel black at" style="left:24px;top:1180px;width:150px;height:120px"><div class="mid at" style="left:14px;top:14px;font-size:30px">XR-000</div></div>
+       The one sentence-case paragraph a sheet may have: class="fine lc".
+  -->
+
+  <!-- MARKS: 2 or 3 kinds a sheet, 4 to 8 in all (a bracket set round one thing is one mark), on a panel's corner or
+       a block's, never alone, never on type.
+  <ts-dots n="3" d="9" style="left:980px;top:40px;color:var(--on-accent)"></ts-dots>
+  <ts-tris n="1" s="34" dir="down" style="left:560px;top:960px"></ts-tris>
+  <div class="hatch quiet" style="left:540px;top:880px;width:180px;height:40px"></div>
+  <ts-cross s="14" style="left:24px;top:1180px"></ts-cross>
+       Hairlines across a dark ground (left/top is one end), one kind however many:
+  <div class="hair" style="left:0;top:420px;width:1300px;transform:rotate(28deg)"></div>
+  -->
+</print-canvas>
+</body>
+</html>

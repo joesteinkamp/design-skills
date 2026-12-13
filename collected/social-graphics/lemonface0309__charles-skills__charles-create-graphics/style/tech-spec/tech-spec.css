@@ -1,0 +1,139 @@
+/* Tech spec: the palette, the grounds, the type voices and the parts every sheet shares. Copy it beside piece.html
+   with tech-spec.js AND the fonts/ folder (the look's own two display faces, open licence, licences beside them).
+   The kit's faces: <html data-fonts="mona-sans jetbrains-mono space-mono">.
+
+   The sheet is 1080 x 1350 (4:5). Sizes are CSS px on that sheet. Everything is placed with left/top/right/bottom in
+   px; the margin is --m on every side. */
+
+/* the look's own display faces: a modular stencil whose cuts change letter by letter, and a techno face with cut
+   corners. Wallpoet (Lars Berggren) and Tektur (Adam Jagosz), both SIL Open Font License */
+@font-face { font-family: "Wallpoet"; src: url(fonts/Wallpoet-Regular.ttf) format("truetype"); font-weight: 400; }
+@font-face { font-family: "Tektur"; src: url(fonts/Tektur.ttf) format("truetype"); font-weight: 400 900; font-stretch: 75% 100%; }
+
+print-canvas {
+  --m: 24px;                       /* the margin: 2.2% of the width. Small type and marks stop here; big shapes bleed */
+  --white: #fdfdfd;                /* screen white: never paper */
+  --pale: #dcdcdc;                 /* a pale grey zone on the white sheet */
+  --black: #131314;
+  --accent: #1014da;               /* ONE accent a sheet: set it on the canvas (style="--accent:#f52f2e") */
+  --on-accent: #fdfdfd;            /* type and lines on the accent: #131314 on a light accent such as lime */
+  font-family: "Mona Sans", "Helvetica Neue", Arial, sans-serif; font-synthesis: none;
+  font-kerning: normal;
+}
+print-canvas * { box-sizing: border-box; }
+
+/* ---- the four grounds: put one class on <print-canvas> and the same colour in its ground attribute ---- */
+print-canvas.light { --ground: var(--white); --ink: var(--black); --quiet: #6e6e70; --ghost: #e2e2e2; color: var(--ink); }   /* ground="#fdfdfd" */
+print-canvas.grey  { --ground: #d0d0d0;      --ink: #101010;      --quiet: #555;    --ghost: #bdbdbd; color: var(--ink); }   /* ground="#d0d0d0": a .faded photograph, then grain, under the panels and type */
+print-canvas.dark  { --ground: #141211;      --ink: #f2f3f1;      --quiet: #8c8784; --ghost: #2b2826; color: var(--ink); }   /* ground="#141211" */
+print-canvas.field { --ground: #0c0b0b;      --ink: #f6f4f2;      --quiet: #e6c9bd; --ghost: rgba(0,0,0,0.28); color: var(--ink); } /* ground="#0c0b0b" under a <print-gradient> of the accent */
+
+/* ---- type: six voices ---- */
+/* the giant lines: a heavy grotesk at normal or wide width, capitals, tracked so letters nearly touch */
+.giant { font-family: "Mona Sans"; font-weight: 860; font-stretch: 106%; letter-spacing: -0.035em; text-transform: uppercase;
+         line-height: 0.86; white-space: nowrap; }
+.giant.wide { font-weight: 760; font-stretch: 125%; }                                 /* a dark sheet's title */
+/* THE HERO (the bigger giant block, the stacked one) is set in a drawn face, so it works as a picture; the other
+   block is the grotesk above, set straight. Never letters patched onto the grotesk (a bar on a 7, a cut N, a foot on
+   a Y) or slits laid over it: round 4's patches read as bugs and as a fake. One face a block:
+   .stencil  Wallpoet, a modular stencil whose cuts change letter by letter, thickened to the set's weight. Capitals
+             0.575 of the size. Rows of 2 to 4 letters, each row its own fitted line, or one line turned up an edge
+   .techno   Tektur Black: cut corners. Capitals 0.70 of the size. Rows split mid-word
+   .soft     a dark sheet's title blurred into its glow: white, every edge softened (1.2 px, as the set's 10 px rise
+             at 1600 px), a hot fringe, no halo. Set it in the glow's brightest band, and grain the whole sheet after
+             it (a last <print-grain amount="0.12" size="1.1">: the set grains that sheet, its title included)
+   With any of them, .over: see-through, darkening what it crosses on white or grey, lightening it on dark */
+.giant.stencil { font-family: "Wallpoet"; font-weight: 400; font-stretch: 100%; letter-spacing: 0.02em; line-height: 0.9;
+                 -webkit-text-stroke: 0.04em currentColor; paint-order: stroke fill; }
+.giant.techno { font-family: "Tektur"; font-weight: 900; font-stretch: 100%; letter-spacing: -0.02em; }
+.giant.over { mix-blend-mode: multiply; }
+.dark .giant.over, .field .giant.over { mix-blend-mode: screen; }
+.giant.soft { color: #fff; filter: blur(1.2px); text-shadow: 0 0 0.04em color-mix(in oklab, var(--accent) 40%, #fff); }
+/* what it is: its class and role in 3 to 7 words, one to three lines, capitals 1.2 to 5% of the width */
+.what { font-family: "Mona Sans"; font-weight: 640; font-stretch: 100%; letter-spacing: -0.01em; line-height: 1.02; text-transform: uppercase; }
+/* the middle sizes, 16 to 48 px: a turned label, a black box's code, an echo of the name. Set its size inline */
+.mid { font-family: "Mona Sans"; font-weight: 700; font-stretch: 100%; letter-spacing: -0.005em; line-height: 1; text-transform: uppercase; white-space: nowrap; }
+/* the fine print: captions, statuses, specs, in CAPITALS (5 of 7 originals set every small line so). Capitals 0.5 to
+   0.9% of the width: 11 to 12.5 px in Mona Sans. .fine.lc: the one sentence-case paragraph a sheet may have */
+.fine { font-family: "Mona Sans"; font-weight: 500; font-stretch: 100%; font-size: 11.5px; line-height: 1.25; letter-spacing: 0.01em; text-transform: uppercase; }
+.fine.lc { text-transform: none; letter-spacing: 0; line-height: 1.3; }
+.fine b, .mono b { font-weight: inherit; }                 /* labels and values in one weight: never bold heads */
+/* codes, coordinates, builds: mono capitals, 10 to 11 px */
+.mono { font-family: "JetBrains Mono"; font-weight: 500; font-size: 10.5px; line-height: 1.25; letter-spacing: 0.02em; text-transform: uppercase;
+        font-feature-settings: "zero" 1; }
+/* units are capitals like the rest of a capitals line (44.82 HZ, 4.2 M), as the set sets them */
+/* the small type's voice: ONE a sheet, a different one on each sheet of a set (a class on <print-canvas>):
+   (none)   Mona Sans for lines, JetBrains Mono for codes and coordinates (the Tempest, Wayfinder)
+   .v-mono  Space Mono Bold for every small line: a heavier, typewriter mono (ARC)
+   .v-sans  Mona Sans for every small line, codes in its tabular figures (the Anomaly, Ryzen, SHA-256, Deus) */
+print-canvas.v-mono .fine, print-canvas.v-mono .mono { font-family: "Space Mono"; font-weight: 700; font-stretch: 100%; font-size: 10.5px;
+  letter-spacing: 0; line-height: 1.3; font-feature-settings: normal; }
+print-canvas.v-sans .mono { font-family: "Mona Sans"; font-weight: 600; font-stretch: 100%; font-size: 11px; letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums; font-feature-settings: normal; }
+.quiet { color: var(--quiet); }
+.acc { color: var(--accent); }
+
+/* turned small type: .up reads from the bottom up, .down from the top down. The element's box turns with it.
+   sideways turns every sign with the letters (× and ° would otherwise stand upright) */
+.up   { writing-mode: vertical-rl; text-orientation: sideways; transform: rotate(180deg); white-space: nowrap; }
+.down { writing-mode: vertical-rl; text-orientation: sideways; white-space: nowrap; }
+/* a turned GIANT line, placed by its ink: a wrapper holding one fitted line (fit.js) at data-x="0" data-y="0".
+   .turn-up reads from the bottom up: its left/top is the ink's left edge and the ink's bottom end.
+   .turn-down reads from the top down: its left/top is the ink's right edge and the ink's top end.
+   <div class="turn-up" style="left:24px;top:1326px"><span class="fit giant" data-x="0" data-y="0" data-w="980"
+     data-track="-0.035">Goldstone</span></div>      capitals' left edge on the margin, running up from the bottom one */
+.turn-up, .turn-down { position: absolute; width: 0; height: 0; transform-origin: 0 0; }
+.turn-up { transform: rotate(-90deg); }
+.turn-down { transform: rotate(90deg); }
+
+/* a spec list with dotted leaders: <div class="leaders fine" style="width:230px"><p><span>Height</span><b>4.2 m</b></p>...</div> */
+.leaders p { display: flex; align-items: baseline; margin: 0; white-space: nowrap; line-height: 1.35; }
+.leaders p span::after { content: ""; }
+.leaders p b { font-weight: inherit; order: 3; }
+.leaders p::after { content: ""; order: 2; flex: 1; margin: 0 4px; height: 1px; transform: translateY(-2px);
+                    background-image: radial-gradient(circle, currentColor 0.6px, transparent 0.8px); background-size: 3px 1px; background-repeat: repeat-x; }
+
+/* ---- blocks ---- */
+.at { position: absolute; }
+/* a flat panel of the accent (or .black, or .pale: grey). No texture, ever. Never the class .ink: the kit's .ink
+   multiplies and mottles whatever wears it. Every panel crosses another part by 24 px or more (a panel, the picture,
+   a giant block); never two side by side, edge to edge or on a gutter */
+.panel { position: absolute; background: var(--accent); color: var(--on-accent); }
+.panel.black { background: var(--black); color: var(--white); }
+.panel.pale { background: var(--pale); color: var(--black); }
+/* a chamfered corner, cut 18 px: .cut-tl .cut-tr .cut-br .cut-bl (combine two at most) */
+.cut-tl { clip-path: polygon(18px 0, 100% 0, 100% 100%, 0 100%, 0 18px); }
+.cut-br { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%); }
+.cut-tr { clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%); }
+.cut-bl { clip-path: polygon(0 0, 100% 0, 100% 100%, 18px 100%, 0 calc(100% - 18px)); }
+/* a tab: a small triangle of the panel's colour hanging from its bottom edge, --tx from the panel's left */
+.tab::after { content: ""; position: absolute; top: 100%; left: var(--tx, 24px); border: 9px solid transparent;
+              border-top-color: var(--tab, var(--accent)); border-bottom: 0; }
+/* a hairline across a dark ground (2 of the 3 dark originals): left/top is one end, width its length, rotate it.
+   <div class="hair" style="left:0;top:300px;width:900px;transform:rotate(24deg)"></div> */
+.hair { position: absolute; height: 1px; background: var(--quiet); opacity: 0.55; transform-origin: 0 50%; }
+/* diagonal hatching in the current colour: a field or a small square */
+.hatch { position: absolute; background-image: repeating-linear-gradient(135deg, currentColor 0 1.2px, transparent 1.2px 9px); }
+/* a picture of lines, coloured by CSS: the PNG from lines.py is a mask, the colour is `color`.
+   <div class="lines" style="left:..;top:..;width:..;height:..;--src:url(pic/front.png);color:var(--on-accent)"></div> */
+.lines { position: absolute; background: currentColor; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
+/* the ghost: anything in the ghost tone, behind everything (first children of the sheet) */
+.ghost { color: var(--ghost); }
+/* a picture window: a box that clips a photograph or render, cut on a diagonal (clip-path) or chamfered, with
+   ts-brackets at its corners; never a plain band or an upright rectangle. Grain goes INSIDE it, never over the sheet.
+   .window.lit (a dark sheet's render on black): its blacks are lifted to the ground's tone inside the window, so no
+   seam shows where the render's black meets the ground. Nothing behind shows through it: keep the glow off the
+   window (a glow under a render reads as a ghost through its darks) */
+.window { position: absolute; overflow: hidden; }
+.window.lit { isolation: isolate; }
+.window.lit::after { content: ""; position: absolute; inset: 0; background: var(--ground); mix-blend-mode: lighten; pointer-events: none; }
+.window > img, .window > print-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* a faded photograph, the grey sheet's ground: its tones squeezed into the grey (the set's grey sheet runs 182 to 234
+   of 255 around a ground of 206), grain over it. An <img>, never <print-photo>, for a cut-out: print-photo reads
+   transparent pixels as black.
+   <div class="faded" style="left:0;top:0;width:1080px;height:1350px"><img src="pic/x.jpg" alt=""></div> */
+.faded { position: absolute; overflow: hidden; }
+.faded > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: var(--fade, grayscale(1) contrast(0.125) brightness(1.63)); }
+
+/* drawn parts (tech-spec.js) are absolutely placed and draw in the current colour */
+ts-dots, ts-grid, ts-tris, ts-brackets, ts-rings, ts-cross { position: absolute; display: block; }

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-fonts="geist">
+<head>
+<meta charset="utf-8">
+<title>poster</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<script src="/kit/lib/fit.js"></script>
+<link rel="stylesheet" href="construction-grid.css">
+<script src="construction-grid.js"></script>
+<style>
+  /* A box of parts, not a layout: uncomment the parts you use and place them. The sheet is 1080 x 1527; render it
+     with --scale 1. The grid comes first, and everything else is placed on its lines. Keep ONE ground, ONE grid
+     (one stroke, one kind of crossing), ONE ink and ONE kind of picture. Blocks and pictures are placed in cells
+     (class="at" with --x, --y, --w, --h); only fitted type takes px, and it is then stood on a line (data-row) or hung
+     from one (data-hang). Set this sheet's --cell, --ox, --oy and --sw (the grid's stroke; on a pair grid, its gutter
+     plus its stroke) on <print-canvas>.
+     No margin: parts come within 0.01 to 0.05 of the width of every trim, and one runs to it or off it. */
+  print-canvas { --cell: 216px; --ox: 0px; --oy: 0px; --sw: 5px; }
+</style>
+</head>
+<body>
+<!-- GROUND: one class, and its colour in the ground attribute.
+     class="white"  ground="#f3f3f1"   white stock
+     class="light"  ground="#e3e3e1"   a pale grey stock -->
+<print-canvas class="white" w="1080" h="1527" ground="#f3f3f1" ground-texture="flat">
+
+  <!-- THE PICTURE (under the grid): a photograph filling whole cells, greyed back by var(--photo), its straight edges on
+       lines or off the sheet. Keep print-photo's default levels: they blow a pale sky to the paper, so the subject's
+       own silhouette is its edge inside the sheet. Or the photo fills the whole sheet (--x:0;--y:0 to past the edges).
+  <div class="at pic" style="--x:1;--y:1;--w:4;--h:6"><print-photo src="pic/x.jpg" mode="mono" grain="0.03" pos="50% 50%"></print-photo></div>
+       Or solid blocks of ink in whole cells (they may lie over a giant line). Each carries something: a figure, word or
+       mark reversed out (a fitted line with class="rev" placed after the block), or it is a bar under a title or
+       along a trim. Never a free square for balance.
+  <div class="at blk" style="--x:2;--y:5;--w:1;--h:1"></div>
+  -->
+
+  <!-- THE GRID: ONE <cg-grid>. Lines by number; a bare number runs off both edges, "2:1-" starts at line 1 and runs off,
+       "2:0.6-" starts in mid-air before its first crossing; half numbers ("1.5") draw a line at a half cell.
+       Its ink: the sheet's (default) or class="pale".
+  Title on the lines (heavy, filleted; --sw:5px):
+  <cg-grid v="1 2 3 4" h="1 2 3 4 5 6 7" stroke="5" joint="fillet" jr="14"></cg-grid>
+  Fields filled (gutters: each line a pair):
+  <cg-grid v="1 2 3 4 5" h="1 2 3 4 5 6 7" stroke="1" gutter="26"></cg-grid>
+  Structural plan, wide and narrow bays (--cell = the wide bay, 216px; narrow lines at half cells; --sw:5px); with
+  joint="square" jr="20", leave any crossing that text meets bare (bare="1.5,3 4,2"):
+  <cg-grid v="0 1 1.5 2.5 3 4 4.5" h="0 1 1.5 2.5 3 4 4.5 5.5 6 7" stroke="5" diag="1.5,3,2.5,4"></cg-grid>
+  Built from modules: a FINE grid, 28 across, hairline pairs, pale. Set on <print-canvas>: --cell: 38.57px;
+  --sw: 7px (the pair's gutter plus its stroke); --ox: 0.5px; --oy: 0.5px (so the 1 px hairlines print whole):
+  <cg-grid fine v="0..28" h="0..40" stroke="1" gutter="6" class="pale"></cg-grid>
+  -->
+  <!-- BUILT letters or bars: .blk.build boxes of whole modules; they lie over the grid (the lines stop at their edges),
+       the script rounds each outer corner of the build at 0.17 of a module and keeps joins solid (--pair: half the
+       pair's gutter plus half its stroke, 3.5px for gutter 6 and stroke 1). Strokes one module wide and joined along a
+       whole module edge (never only at a corner point); x-height 3 to 5 modules, letters 3 modules wide (m, w 5), one
+       module apart, ascenders and descenders 2. The words stand inside the sheet, flush left on a module line, never
+       cut by a trim. Every word is built: the facts too, in half modules (--x, --y, --w, --h in halves).
+  <div class="at blk build" style="--x:0;--y:20;--w:1;--h:7"></div>
+  -->
+
+  <!-- GIANT TYPE (over the grid and under a photo's subject where they meet): a light grotesk in upper and lower case,
+       tight (data-track -0.035), one size per block, set solid (data-gap 0.08 of a capital: 8 px at size 150), its ink
+       starting 0.01 to 0.04 of the width from the trim (data-x 14 to 40) or on a vertical line. data-row="j" stands
+       the block's LAST baseline on line j; data-hang="j" hangs its first capitals from line j. Its other lines fall
+       where they fall: a horizontal line must cut through the letters (the check says where).
+  <div class="block" data-x="22" data-w="1000" data-size="150" data-gap="8" data-track="-0.035" data-row="3">
+    <span class="lt">First line</span><span class="lt">Second line</span>
+  </div>
+  -->
+
+  <!-- SMALL TYPE: short, in ONE or TWO places (a column down one vertical line, a band hung from one line, or a strip
+       up a vertical line or the right trim), never a block in each of several cells. Blocks hang from a line (or stand
+       on one: class="txt up"), their ink 3 to 6 px clear of the line on the left and above (the CSS does it from
+       --sw). class="txt v" reads upward along a vertical line (its --x) or the right trim.
+  <div class="at txt" style="--x:3;--y:1;--w:1.5">Line one<br>Line two</div>
+  -->
+
+  <!-- print-grain: amount 0.03 on white, 0.02 on pale grey (paper σ under 0.5 of 255) -->
+  <print-grain amount="0.03" size="1"></print-grain>
+</print-canvas>
+</body>
+</html>

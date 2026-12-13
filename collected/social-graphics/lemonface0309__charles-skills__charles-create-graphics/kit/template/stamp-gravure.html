@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-fonts="bodoni-moda" data-seed="4">
+<head>
+<meta charset="utf-8">
+<title>gravure stamp</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<style>
+  /* A gravure stamp of a painted picture (the stamp reference, "The issue"): the picture fills the stamp inside a
+     thin white margin, with no keyline, and carries the fine grain of the gravure screen. The value is printed INTO
+     the picture's darkest corner in paper colour; the title and the credit are lettered under the picture, centred,
+     the way the plate itself was lettered: the title in the italic of the picture's period face (here Bodoni Moda,
+     for 1790 to 1840: change the class and data-fonts for another date), the credit in small capitals. No band, no
+     grotesk, no issuer word unless the source gives one.
+     The stamp is 600 x 900; boxes are insets, so --shape keeps them. Read the picture's darks off the grid and hang
+     the value in the darkest corner (class "hang"; --inset is measured from the stamp's edge). Figures reversed out
+     of the picture need it darker than lightness 0.35 under the whole number: look at it on the phone copy. */
+  :root { --ink: oklch(0.22 0.015 60); --paper: #F2EFE6; --ground: oklch(0.2 0.012 60); }
+  #stamp { left: 240px; top: 225px; --inset: 54px; --hang-gap: 8px; color: var(--ink); }
+  .picture { inset: 30px 30px 84px 30px; overflow: hidden; }
+  .lettering { left: 30px; right: 30px; bottom: 16px; display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center; }
+  .title { font-size: 27px; line-height: 1.05; font-style: italic; font-weight: 500; letter-spacing: -0.005em; font-variation-settings: "opsz" 24; }
+  .value { font-size: 72px; line-height: 0.8; font-weight: 500; letter-spacing: -0.02em; font-variation-settings: "opsz" 48; color: var(--paper); }
+  .credit { font-size: 12.5px; line-height: 1; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 500; margin-right: -0.16em; }
+</style>
+</head>
+<body>
+<print-canvas w="1080" h="1350" ground="var(--ground)">
+  <print-stamp id="stamp" w="600" h="900" perf="34" hole="0.6" paper="#F2EFE6" shadow="dark" offset="-3 2">
+    <div class="picture" data-step="1" data-layer="picture">
+      <!-- <img src="pic/plate.png" alt="" data-focus="0.5 0.5" data-zoom="1.05" data-at="50% 50%"> -->
+      <print-grain amount="0.08" size="0.8" data-step="6" data-layer="texture"></print-grain>
+    </div>
+    <div class="hang tl">
+      <div class="value bodoni lining knock" data-step="3" data-layer="headline">12</div>
+    </div>
+    <div class="lettering">
+      <h1 class="title bodoni ink" data-step="3" data-layer="headline">The picture's own name</h1>
+      <p class="credit bodoni ink" data-step="4" data-layer="small">Who drew it · who engraved it · year</p>
+    </div>
+  </print-stamp>
+  <print-grain amount="0.05" size="1" data-step="6" data-layer="texture"></print-grain>
+</print-canvas>
+</body>
+</html>

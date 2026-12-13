@@ -1,0 +1,137 @@
+/* Magazine cover: the cover's parts, for a sheet of any shape. The canvas is a size container, so every size here is
+   a share of the sheet: 1cqw is 1% of its width (W), 1cqh 1% of its height (H). The rounds' test sheet is 4:5
+   (1080 x 1350), the set's own shape, which is not a rule of the look. The photograph's layers come from cover.py:
+   each is the whole sheet at 2x, shown at the sheet's size, so a window or a strip cut from one lines up with the
+   photograph by construction.
+   Faces: <html data-fonts="anton jost michroma archivo jetbrains-mono"> from the kit, plus the three below, which
+   live in fonts/ beside this file (copy the folder into the piece). */
+@font-face { font-family: "Noto Serif Display"; src: url("fonts/NotoSerifDisplay-wdth-wght.ttf"); font-weight: 100 900; font-stretch: 62.5% 100%; }
+@font-face { font-family: "Noto Serif Display"; src: url("fonts/NotoSerifDisplay-Italic-wdth-wght.ttf"); font-weight: 100 900; font-stretch: 62.5% 100%; font-style: italic; }
+@font-face { font-family: "Playfair Display"; src: url("fonts/PlayfairDisplay-wght.ttf"); font-weight: 400 900; }
+@font-face { font-family: "Playfair Display"; src: url("fonts/PlayfairDisplay-Italic-wght.ttf"); font-weight: 400 900; font-style: italic; }
+@font-face { font-family: "Bebas Neue"; src: url("fonts/BebasNeue-Regular.ttf"); }
+
+:root {
+  /* THE ONE ADDED HUE. Set it once per cover on the canvas, <print-canvas style="--hue: var(--oxblood)">, from this
+     list or picked from the photograph's own clothes or lips (r2's violet top, r9's lip rose). The set's, by cover: */
+  --oxblood: #6B0308;      /* oklch(0.334 0.133 27): r8's tab; r10 #680609; r4's frames #772818 */
+  --red: #C70505;          /* oklch(0.523 0.213 29): r6 */
+  --coral-red: #DF4056;    /* oklch(0.608 0.195 17): r3 */
+  --violet: #6560AF;       /* oklch(0.533 0.121 284): r2, taken from her top */
+  --purple: #6E32A0;       /* oklch(0.454 0.171 306): r13's see-through panels */
+  --ink-violet: #230356;   /* oklch(0.238 0.130 290): r3's duotone ink */
+  --magenta: #B13A6F;      /* oklch(0.535 0.162 356): r11 */
+  --cobalt: #202FAA;       /* oklch(0.389 0.193 269): r7 */
+  --rose: #C3988B;         /* oklch(0.716 0.055 37): r9, from her lips */
+  --hue: var(--oxblood);
+  --hue-pale: #F2C9D2;     /* the pale edge of a double rule (r11); set it near the hue */
+
+  /* neutrals */
+  --ink: #0B0B0F;          /* black type, frames, barcodes */
+  --charcoal: #2E2E2E;     /* r5's type: softer than the dots' pure black */
+  --white: #FDFCFB;        /* white type */
+  --cream: #FFF5E7;        /* type on a hue tab (r4, r8) */
+
+  /* grounds for a cut-out (one per cover) */
+  --g-white: #FBFAF8;      /* r2, r3 */
+  --g-lavender: #EEEDF9;   /* r1, oklch(0.950 0.014 287) */
+  --g-pale: #EAE9E8;       /* r6, oklch(0.935 0.001 95) */
+  --g-satin: #D8D5D6;      /* r9, oklch(0.877 0.003 3) */
+
+  --stroke: 0.46cqw;       /* a frame's stroke: 0.3 to 0.7% W */
+}
+
+print-canvas { container-type: size; font-family: "Jost", "Futura", sans-serif; color: var(--ink); font-synthesis: none; }
+print-canvas * { box-sizing: border-box; }
+
+/* ---------- the photograph ---------- */
+/* a whole-sheet layer: <img class="layer" src="pic/mono.png" data-bleed> */
+.layer { position: absolute; left: 0; top: 0; width: 100cqw; height: 100cqh; max-width: none; }
+/* a window: the box clipped out of another layer, in register (cover.py win prints it) */
+.win { position: absolute; overflow: hidden; }
+.win > img { position: absolute; width: 100cqw; height: 100cqh; max-width: none; }
+/* a feature strip: a crop of the eyes or the lips at another scale (cover.py strip prints it) */
+.strip { position: absolute; overflow: hidden; }
+.strip > img { position: absolute; max-width: none; }
+/* another photograph of the same person, framed: <div class="inset framed" style="..."><img src="pic/b.png"
+   style="object-position: 50% 30%"></div> */
+.inset { position: absolute; overflow: hidden; }
+.inset > img { width: 100%; height: 100%; object-fit: cover; }
+/* the thin stroke on a window, strip or inset, drawn on its edge: --stroke wide, in --frame (the hue by default) */
+.framed { outline: var(--stroke) solid var(--frame, var(--hue)); outline-offset: calc(var(--stroke) / -2); }
+/* a block of the hue behind a strip, offset up and left by 1.1% W (r8): put it before the strip, same box moved */
+.block { position: absolute; background: var(--hue); }
+
+/* ---------- shapes over or around the person ---------- */
+.panel { position: absolute; background: var(--hue); }                       /* flat, opaque */
+.veil { position: absolute; background: var(--hue); opacity: 0.6; }         /* see-through: r13's panels at 60% */
+.tint { position: absolute; background: var(--hue); mix-blend-mode: color; } /* recolours what is under it: r7, r11 */
+.rounded { border-radius: 1.7cqw; }                                          /* r9's panels: 1.7% W */
+/* a ruled grid line (r11), a plain line of the hue: the reel's 4:2:0 pass gives it r11's pale fringe. It resets the
+   kit's own .rule (a 1.7em dash with a 1px top border), and has no box-shadow edge, which cut a seam into every
+   crossing (round 1). Give .h its left and right (or width) and .v its top and bottom (or height). */
+.rule { position: absolute; display: block; width: auto; height: auto; border: 0; background: var(--hue); }
+.rule.v { width: 0.37cqw; } .rule.h { height: 0.37cqw; }
+/* a solid mark centred on a corner, half on and half off (r8: 3.9% W): <i class="pin" style="left:X;top:Y"></i> */
+.pin { position: absolute; width: 3.9cqw; height: 3.9cqw; background: var(--hue); transform: translate(-50%, -50%); }
+/* selection handles on a window's corners (r12): cover.py win --handles prints them */
+.handles { position: absolute; outline: 0.46cqw solid #fff; outline-offset: -0.23cqw; }
+.handles i { position: absolute; width: 4.1cqw; height: 4.1cqw; background: #fff; border: 0.28cqw solid var(--ink); }
+.handles .tl { left: -2.05cqw; top: -2.05cqw; } .handles .tr { right: -2.05cqw; top: -2.05cqw; }
+.handles .bl { left: -2.05cqw; bottom: -2.05cqw; } .handles .br { right: -2.05cqw; bottom: -2.05cqw; }
+
+/* ---------- type ----------
+   Size every word by its cap height as a share of the width: style="--cap: 7.4" is a cap height of 7.4% W.
+   Giant words are fitted by their ink with the kit's fit.js instead (class="fit" data-x data-w data-y, in CSS px:
+   a share of W times the canvas's w). */
+.t { position: absolute; white-space: nowrap; line-height: 1; font-size: calc(var(--cap, 2.4) * 1cqw / var(--capr, 0.7)); }
+.grot  { font-family: "Anton"; font-weight: 400; text-transform: uppercase; --capr: 0.86; line-height: 0.9; }   /* heavy condensed: r2, r5 (400 resets the kit's .grot 600) */
+.bebas { font-family: "Bebas Neue"; text-transform: uppercase; --capr: 0.70; line-height: 0.92; }    /* lighter condensed: r8, r13 */
+.didone { font-family: "Noto Serif Display"; font-stretch: 62.5%; font-weight: 450; text-transform: uppercase; --capr: 0.714; line-height: 0.9; }   /* r7, r11 */
+.didone-it { font-family: "Noto Serif Display"; font-style: italic; font-stretch: 70%; font-weight: 450; --capr: 0.714; }                        /* r8's name */
+/* the narrowest didone (r7's FASHION: its O 0.54 of the cap height, stems 0.10): the face at width 62.5 squeezed to
+   0.72, O 0.62. Only on a fitted word, and give it data-w = the width you want / 0.72 (fit.js measures unsqueezed). */
+.didone.tall { font-weight: 500; transform: scaleX(0.72); transform-origin: 0 0; }
+.serif { font-family: "Playfair Display"; font-weight: 400; --capr: 0.706; }                        /* r7's small lines, r10 */
+.serif.b { font-weight: 700; }
+.geo { font-family: "Jost"; font-weight: 700; text-transform: uppercase; --capr: 0.70; }             /* r1, r9 */
+.geo.lc { text-transform: none; font-weight: 600; }                                                  /* r4's captions */
+.ext { font-family: "Michroma"; text-transform: uppercase; letter-spacing: 0.1em; --capr: 0.70; }   /* r12 */
+/* .mono is a typewriter face the set never uses (round 1 was caught by it): keep it off covers */
+.mono { font-family: "JetBrains Mono"; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; --capr: 0.73; }
+.caps { text-transform: uppercase; letter-spacing: 0; word-spacing: 0.08em; }   /* 0 resets the kit's .caps tracking of 0.24em */
+/* word-spacing: the set's small lines leave 0.31 to 0.36 of the cap height between words (r13, r7); Playfair bold
+   caps at default leave 0.21, which a critic read as LOOKAWAY and HUNTERAT through the reel's codec (round 3) */
+.lines { white-space: pre; line-height: 1.32; }                  /* a block of short lines: r2 1.35, r13 1.16 to 1.4 */
+.wh { color: var(--white); } .hue { color: var(--hue); } .cream { color: var(--cream); } .charcoal { color: var(--charcoal); }
+/* hollow letters: only the outline, --ol wide (r3's rows 0.7% W; r13's and r8's hairlines 0.19% W), in --olc */
+.outline { color: transparent !important; -webkit-text-stroke: var(--ol, 0.28cqw) var(--olc, var(--hue)); }
+/* coloured letters with a thin white edge outside them (r10, r11's SAVAGE, r6's name) */
+.edged { -webkit-text-stroke: var(--edge, 0.37cqw) var(--edgec, #fff); paint-order: stroke fill; }
+/* a label tab: one line on its own opaque block that hugs it (r4, r8, r13) */
+.tab { position: absolute; white-space: nowrap; background: var(--tab, var(--hue)); color: var(--tabc, var(--cream)); padding: 0.16em 0.34em 0.12em; line-height: 1; font-size: calc(var(--cap, 2.4) * 1cqw / var(--capr, 0.7)); word-spacing: 0.08em; }
+/* in any face, the cap 56% of the tab's height (r4, r8, r13: 52 to 62%): trimmed to the cap, padded in caps */
+@supports (text-box: trim-both cap alphabetic) {
+  .tab { text-box: trim-both cap alphabetic; padding: 0.4cap 0.45cap; }
+}
+.tab.white { --tab: #fff; --tabc: var(--hue); }
+.tab.see { --tab: rgba(255, 255, 255, 0.72); --tabc: var(--hue); }                          /* r10's see-through labels */
+/* a word set up or down a side: put the fitted span inside one of these whole-sheet frames (px, as fit.js takes).
+   .up reads bottom to top, letters' tops to the left (r5, r6): data-x = from the sheet's FOOT to where the word
+   starts, data-w its length, data-y = the sheet x of the letters' tops.
+   .down reads top to bottom, tops to the right (r12, on the left edge): data-x = from the TOP, data-w its length,
+   data-y = the canvas's w minus the sheet x of the letters' tops. */
+.up, .down { position: absolute; left: 0; top: 0; width: 100cqh; height: 100cqw; transform-origin: 0 0; }
+.up { transform: translateY(100cqh) rotate(-90deg); }
+.down { transform: translateX(100cqw) rotate(90deg); }
+.rule-under { position: absolute; height: 0.37cqw; background: currentColor; }   /* r8, r13: a rule under a line */
+
+/* ---------- the barcode: on the photograph or the ground, never in a white box ---------- */
+/* Code 128 bars (the kit's <print-barcode> with no kind: even bars, no guard bars, no digits of its own) over one line
+   of tiny digits spread to the bars' width, cap 0.5% W (r1, r2, r8, r13: unreadable on a phone), or a slogan in their
+   place (r12). Bars alone read as a copy (round 2), and the kit's own EAN digits are 2.5x the set's (round 1). */
+.barcode { position: absolute; color: var(--ink); display: flex; flex-direction: column; gap: 0.3cqw; }
+.barcode.wh { color: #fff; }
+.barcode svg { display: block; }
+.bc-line { display: flex; justify-content: space-between; font-family: "Jost"; font-weight: 500; font-size: 0.72cqw;
+           line-height: 1; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }

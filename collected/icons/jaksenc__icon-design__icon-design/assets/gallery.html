@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Icon review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif;background:#fff;color:#191919}
+header{padding:24px;max-width:1000px}h1{font-size:22px;margin:0 0 12px}p{line-height:1.5}
+.controls{display:flex;gap:16px;flex-wrap:wrap}label{display:grid;gap:6px}input,select{font:inherit;padding:8px;max-width:100%}
+.squint-control{display:flex;align-items:center;align-self:end;min-height:36px}
+main{display:grid;grid-template-columns:1fr 1fr}.theme{padding:24px;min-width:0}.dark{background:#191919;color:#f4f4f4}
+.theme>h2{font-size:12px;font-weight:500;margin:0 0 20px}.card{padding:18px 0;border-bottom:1px solid #8886}
+.family-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:14px 0 18px;border-bottom:1px solid #8886}
+.family-row:has(>.family-item[data-group]){flex-wrap:nowrap;overflow-x:auto}
+.family-row>.family-item{flex:none}
+.family-divider{align-self:stretch;flex:0 0 1px;min-height:20px;background:currentColor;opacity:.2}
+.group-label{display:inline-block;margin-inline-start:8px;padding:0 5px;border:1px solid #8886;border-radius:3px}
+.context{display:flex;align-items:center;gap:10px;min-height:36px;font-size:16px;line-height:1.5}
+.context svg{flex:none}.sample-text{overflow-wrap:anywhere}.meta{font-size:12px;line-height:1.5;margin-top:8px;opacity:.75;overflow-wrap:anywhere}
+.is-squint .family-row > .family-item > svg,.is-squint .context > svg{filter:blur(var(--squint-blur))}
+.samples{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-top:16px}figure{margin:0;display:grid;justify-items:center;gap:10px}
+figcaption{font-size:12px}svg{display:block}summary{cursor:pointer;padding:10px 0;width:fit-content;font-size:12px}
+.card[hidden],.family-item[hidden],.family-divider[hidden]{display:none}#result{font-size:12px}details p{font-size:12px;overflow-wrap:anywhere}
+@media(max-width:700px){main{grid-template-columns:1fr}.controls{display:grid;grid-template-columns:1fr 1fr}.controls label:first-child{grid-column:1/-1}}
+</style>
+<header>
+<h1>Icon review</h1>
+<p>Compare the family beside text at the same display size. Open details for larger samples. Use the product font and browser zoom of 100% for calibration.</p>
+<div class="controls">
+<label>Find an icon<input id="search" type="search" placeholder="Name, concept, tag, or part"></label>
+<label>Display size<select id="size"><option value="master">Master size</option>@@SIZES@@</select></label>
+<label>Style<select id="style"><option value="">All styles</option>@@STYLES@@</select></label>
+<label>Sample text<input id="text" value="Example text"></label>
+<label class="squint-control"><input id="squint" type="checkbox">Squint (blur)</label>
+</div>
+<p id="result" role="status" aria-live="polite"></p>
+<p>Font stack: @@FONT@@. Font availability must be checked on this device. Display samples do not establish approved use ranges.</p>
+</header>
+<main>
+<section class="theme light" aria-label="Light background"><h2>Light</h2><div class="family-row">@@FAMILY@@</div>@@CARDS@@</section>
+<section class="theme dark" aria-label="Dark background"><h2>Dark</h2><div class="family-row">@@FAMILY@@</div>@@CARDS@@</section>
+</main>
+<script>
+const main=document.querySelector('main'), result=document.querySelector('#result');
+const variants=main.querySelectorAll('.family-item,.card');
+const dividers=main.querySelectorAll('.family-divider');
+const search=document.querySelector('#search'), size=document.querySelector('#size'), style=document.querySelector('#style'), input=document.querySelector('#text');
+const squint=document.querySelector('#squint');
+function update(){
+  const query=search.value.trim().toLowerCase();
+  main.classList.toggle('is-squint',squint.checked);
+  let count=0;
+  for(const variant of variants){
+    variant.hidden=!(variant.dataset.search.includes(query)&&(!style.value||variant.dataset.style===style.value));
+    const px=size.value==='master'?Number(variant.dataset.master):Number(size.value);
+    const svg=variant.querySelector('svg');
+    svg.setAttribute('width',px*Number(variant.dataset.ratio));
+    svg.setAttribute('height',px);
+    svg.style.setProperty('--squint-blur',Math.max(0.8,px*0.075).toFixed(2)+'px');
+    const context=variant.querySelector('.context');
+    if(context){
+      variant.querySelector('.display-size').textContent=px;
+      variant.querySelector('.sample-text').textContent=input.value;
+      context.style.fontSize=px+'px';
+      if(!variant.hidden)count++;
+    }
+  }
+  for(const divider of dividers){
+    const row=divider.parentElement;
+    divider.hidden=!row.querySelector('[data-group="neighbor"]:not([hidden])')||
+                   !row.querySelector('[data-group="target"]:not([hidden])');
+  }
+  result.textContent=count/2+' variants shown in each theme';
+}
+for(const control of [search,size,style,input,squint])control.addEventListener('input',update);
+update();
+</script>
+</html>

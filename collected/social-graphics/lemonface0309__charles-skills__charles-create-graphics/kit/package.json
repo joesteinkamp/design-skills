@@ -1,0 +1,9 @@
+{
+  "name": "charles-print-kit",
+  "private": true,
+  "type": "module",
+  "description": "Print kit for the charles-print skills: renders layered HTML posters and stamps in Google Chrome, prepares scanned plates, lays foil and other finishes, and fetches open-access pictures. Node 18+.",
+  "dependencies": {
+    "playwright-core": "1.63.0"
+  }
+}

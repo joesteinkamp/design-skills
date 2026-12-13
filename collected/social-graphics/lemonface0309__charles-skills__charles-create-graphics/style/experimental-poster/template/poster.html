@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-fonts="archivo">
+<head>
+<meta charset="utf-8">
+<title>poster</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<link rel="stylesheet" href="experimental-poster.css">
+<style>
+  /* A box of parts, not a layout: pick ONE layout (experimental-poster.md, step 4), keep the parts it names, delete
+     the rest. The canvas is 810 x 1145: set w and h to the sheet and scale these sizes by the ratio of the widths.
+     Render with --layers --scale 1.3333 (1080 px wide), then run check.py.
+     Sizes in px on the 810-wide canvas; Archivo's cap is 0.686 em, so cap % W = font-size x 0.0847 %.
+     Every element on the canvas carries data-layer: picture, flat or type. */
+  .feel  { left: 18px; top: 1040px; font-size: 35px; color: var(--ink); }   /* the line: cap 24 px = 3.0% W */
+  .row   { right: 18px; top: 18px; font-size: 13px; color: var(--ink); }    /* credits: cap 8.9 px = 1.1% W */
+</style>
+</head>
+<body>
+<!-- the ground: one flat colour from the CSS (a pale, a charcoal or the one hue), never #000; no ground texture.
+     data-layout: your layout's letter, A to H (experimental-poster.md, step 4; check.py's case and staircase lines
+     read it) -->
+<print-canvas w="810" h="1145" ground="#FFFFFF" ground-texture="flat" data-layout="?">
+
+  <!-- THE PICTURE: one photograph through one treatment (treat.py), the only texture on the sheet. Bleed it (keep
+       data-bleed: its clipped whites otherwise read to the kit as paper), or set its box for the layout and drop
+       data-bleed (an object on flat: the object 35 to 70% of the sheet) -->
+  <img class="ep-pic ep-bleed" src="pic/picture.png" alt="" data-bleed data-layer="picture">
+
+  <!-- THE LINE OF FEELING: capitals or sentence case (lower case only for a fragment with no full stop), one family,
+       regular, tight but never fused (.ep-head: Archivo 360 at -0.04 em; add class ep-tight, -0.08 em, only at cap 4%
+       W or more; never 0), 13 to 24 px from the trim (1.6 to 3% W). It lies on the picture, across or against the
+       subject or on a band or label over it, never alone in an empty corner (round 1). Split lines go to different
+       columns and heights, never two fragments on one margin. Stacked lines: class ep-stack
+       (capitals) or line-height 0.86 to 1.0. Its ink is one the sheet already prints in: on a picture printed in one
+       hue, that hue's darkest ink (the map's dark stop) or white, never --ink; --ink only beside a black-and-white or
+       natural-colour picture -->
+  <div class="ep ep-head feel" data-layer="type">a line of feeling</div>
+
+  <!-- THE CREDITS ROW (experimental-poster.md, step 7), its form chosen afresh each time: these cells side by side in
+       one row (2 to 5, set solid: line-height 0.9, no gap; class "bare" off for 1 px bars). It lies on the picture, a
+       band or inside the line's block, 13 to 24 px from the trim, never alone in an empty corner. Words that name the
+       piece and its making, never these placeholders, never "Title", never data invented about the subject; no year,
+       no date or day count of the making (check.py) -->
+  <div class="ep-row row bare" data-layer="type">
+    <div class="ep-cell"><b>[label]</b><span>[value]</span></div>
+    <div class="ep-cell"><b>[label]</b><span>[value]</span></div>
+  </div>
+
+  <!-- A FLAT PART (none to three, never one added to have one). A four-point star: pinch 0.08 to 0.12 is the set's
+       needle star -->
+  <print-orn class="ep-orn" name="star" size="150" pinch="0.1" style="left:330px;top:500px;color:var(--red)" data-layer="flat"></print-orn>
+
+  <!-- A BAND across the head or the foot, 5 to 22% of the height, holding the small type (put the type after it)
+  <div class="ep-band" style="top:0;height:150px;background:var(--red)" data-layer="flat"></div>
+  -->
+
+  <!-- HALF AND HALF: a flat block over one half (the split at 45 to 55% of the height, or down the middle); the
+       picture's box takes the other half and keeps data-bleed. The block is one of the flat parts. Something crosses
+       the split or lies on the picture (5 of 5), and where the picture's whites meet the block they are one white
+       (map the top stop to the block's colour) or the halves differ clearly in value; never two whites side by side
+  <div class="ep-panel" style="left:0;top:573px;width:810px;height:572px;background:var(--charcoal)" data-layer="flat"></div>
+  -->
+
+  <!-- A PANEL OR WINDOW: a flat rectangle, a disc or a 1 px ring, laid on the picture, cut into it or framing part of
+       it, or run off a trim; a large one never floats whole on the empty ground (check.py)
+  <div class="ep-panel" style="left:470px;top:300px;width:280px;height:200px;background:var(--lemon)" data-layer="flat"></div>
+  <div class="ep-disc" style="left:700px;top:60px;width:160px;height:160px;background:var(--white)" data-layer="flat"></div>
+  <div class="ep-ring" style="left:640px;top:200px;width:70px;height:70px;color:var(--white)" data-layer="flat"></div>
+  -->
+
+  <!-- A SILHOUETTE: the figure cut flat from its matte (treat.py cut --fill "#hex": a hard edge grown over the
+       figure's rim), laid over the photograph
+  <img class="ep-pic" src="pic/silhouette.png" alt="" style="left:300px;top:260px;width:420px" data-layer="flat">
+  -->
+
+  <!-- A COPYRIGHT MARK as large as a headline (05, 37, 38), or a barcode beside the credits row
+  <div class="ep" style="right:14px;top:380px;font-size:150px;font-weight:300;color:var(--ink)" data-layer="flat">©</div>
+  <print-barcode class="ep-orn" value="0912-343" h="30" bar="1.3" style="right:18px;bottom:18px;color:var(--ink)" data-layer="flat"></print-barcode>
+  -->
+
+  <!-- A GIANT WORD: bold at normal width (ep-giant), regular for a line of words (ep-giant ep-reg), condensed on 2 of
+       10 only (ep-giant ep-cond); cap 6 to 34% W (font-size 71 to 400 px), within 3% of a trim or running off it,
+       over the picture and touched by it where it can (pressed in, lost in a white, cut by a disc)
+  <div class="ep ep-giant" style="left:-6px;top:860px;font-size:300px;color:var(--ink)" data-layer="type">WORD</div>
+  -->
+
+  <!-- A STACKED BLOCK: flush-left capitals, lines nearly touching (cap 2.3 to 12% W)
+  <div class="ep ep-stack ep-bold" style="left:18px;top:620px;font-size:62px;color:var(--ink-white)" data-layer="type">Three<br>short<br>lines</div>
+  -->
+
+  <!-- A SCATTERED LINE: the line in capitals (5 of 6), broken into words or short lines over the picture, one size
+       (cap 2 to 5.5% W), each a block of its own, across the width in two or more columns: a row's words pushed apart
+       to the trims, rows at set columns, or lines dropping by uneven steps to columns that come back. Never centred,
+       never the whole line on one margin, never an even staircase (check.py)
+  <div class="ep ep-head ep-caps" style="left:18px;top:560px;font-size:44px;color:var(--ink-white)" data-layer="type">they</div>
+  <div class="ep ep-head ep-caps" style="right:18px;top:560px;font-size:44px;color:var(--ink-white)" data-layer="type">said</div>
+  -->
+
+  <!-- A WHISPER: cap 1.0 to 1.2% W (font-size 12 to 14 px), on or beside the subject (C: 8 of 10), never alone in an
+       empty corner; the photograph does the talking
+  <div class="ep ep-small" style="left:18px;bottom:18px;font-size:12px;color:var(--ink)" data-layer="type">a line said quietly</div>
+  -->
+
+  <!-- UP A SIDE: reads upward; place it by its bottom-left corner
+  <div class="ep ep-small ep-turn" style="left:18px;top:1120px;font-size:13px;color:var(--ink)" data-layer="type">one line up the side</div>
+  -->
+</print-canvas>
+</body>
+</html>

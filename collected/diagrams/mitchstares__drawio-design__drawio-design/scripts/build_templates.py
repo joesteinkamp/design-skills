@@ -1,0 +1,25 @@
+import sys; sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
+from ddio import Diagram
+from pathlib import Path
+out = str(Path(__file__).resolve().parent.parent / 'assets') + '/'
+for skin, slug in (('light', 'template'), ('dark', 'template-dark')):
+    d = Diagram(slug, 960, 600, skin=skin, profile='default')
+    d.title('Diagram title', eyebrow='Type · Diagram Design')
+    a = d.node('a', 120, 260, 160, 64, 'Source', sub='replace me', kind='input', tag='IN')
+    b = d.node('b', 400, 260, 160, 64, 'Focal node', sub='the one idea', kind='focal', tag='CORE')
+    c = d.node('c', 680, 260, 160, 64, 'Store', sub='replace me', kind='store', tag='DB')
+    d.edge(a, b, 'REQUEST')
+    d.edge(b, c, 'WRITE', kind='accent')
+    d.legend([('focal', 'Focal'), ('input', 'Input'), ('store', 'Store'), ('arrow', 'Flow'), ('arrow-accent', 'Primary flow')], y=552)
+    d.save(out + slug + '.drawio')
+d = Diagram('template-full', 960, 580, profile='default')
+d.title('Diagram title', eyebrow='Type · Diagram Design')
+a = d.node('a', 120, 200, 160, 64, 'Source', sub='replace me', kind='input', tag='IN')
+b = d.node('b', 400, 200, 160, 64, 'Focal node', sub='the one idea', kind='focal', tag='CORE')
+c = d.node('c', 680, 200, 160, 64, 'Store', sub='replace me', kind='store', tag='DB')
+d.edge(a, b, 'REQUEST'); d.edge(b, c, 'WRITE', kind='accent')
+d.legend([('focal', 'Focal'), ('input', 'Input'), ('store', 'Store'), ('arrow-accent', 'Primary flow')], y=332)
+d.card('k1', 40, 400, 324, 112, 'What it does', ['One sentence about the focal node.', 'A second line if it earns its place.'])
+d.card('k2', 380, 400, 300, 112, 'Why it matters', ['The consequence for the reader.'], dot='muted')
+d.card('k3', 696, 400, 224, 112, 'Watch for', ['One risk or limit.'], dot='ink')
+d.save(out + 'template-full.drawio')

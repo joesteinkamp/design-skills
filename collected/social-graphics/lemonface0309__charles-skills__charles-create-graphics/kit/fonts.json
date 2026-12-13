@@ -1,0 +1,422 @@
+{
+  "note": "Open-licence faces, fetched on first use into the cache (~/.cache/charles-print/fonts) with their licence files. Pinned to one commit of github.com/google/fonts so every machine gets the same files. A face marked \"ask\" is fetched only when a page names it in data-fonts.",
+  "base": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/",
+  "faces": {
+    "archivo": {
+      "family": "Archivo",
+      "role": "Grotesk with a width axis: compressed black headlines and denominations (wdth 62), bold labels (wdth 100), wide black words (wdth 125).",
+      "licence": "OFL-1.1",
+      "dir": "archivo",
+      "files": [
+        {
+          "file": "Archivo[wdth,wght].ttf",
+          "style": "normal",
+          "weight": "100 900",
+          "stretch": "62% 125%"
+        },
+        {
+          "file": "Archivo-Italic[wdth,wght].ttf",
+          "style": "italic",
+          "weight": "100 900",
+          "stretch": "62% 125%"
+        }
+      ]
+    },
+    "anton": {
+      "family": "Anton",
+      "role": "One-weight ultra-condensed poster grotesk for a single giant word.",
+      "licence": "OFL-1.1",
+      "dir": "anton",
+      "files": [
+        {
+          "file": "Anton-Regular.ttf",
+          "style": "normal",
+          "weight": "400"
+        }
+      ]
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "role": "Mono small type: lists, coordinates, numbering. Slashed zero.",
+      "licence": "OFL-1.1",
+      "dir": "jetbrainsmono",
+      "files": [
+        {
+          "file": "JetBrainsMono[wght].ttf",
+          "style": "normal",
+          "weight": "100 800"
+        },
+        {
+          "file": "JetBrainsMono-Italic[wght].ttf",
+          "style": "italic",
+          "weight": "100 800"
+        }
+      ]
+    },
+    "newsreader": {
+      "family": "Newsreader",
+      "role": "High-contrast transitional serif with an optical-size axis: stamp titles and denominations, roman and italic.",
+      "licence": "OFL-1.1",
+      "dir": "newsreader",
+      "files": [
+        {
+          "file": "Newsreader[opsz,wght].ttf",
+          "style": "normal",
+          "weight": "200 800"
+        },
+        {
+          "file": "Newsreader-Italic[opsz,wght].ttf",
+          "style": "italic",
+          "weight": "200 800"
+        }
+      ]
+    },
+    "cormorant": {
+      "family": "Cormorant Garamond",
+      "role": "Light sharp Garamond: letterspaced small capitals, old-style numerals, binomial names in italic.",
+      "licence": "OFL-1.1",
+      "dir": "cormorantgaramond",
+      "files": [
+        {
+          "file": "CormorantGaramond[wght].ttf",
+          "style": "normal",
+          "weight": "300 700"
+        },
+        {
+          "file": "CormorantGaramond-Italic[wght].ttf",
+          "style": "italic",
+          "weight": "300 700"
+        }
+      ]
+    },
+    "eb-garamond": {
+      "family": "EB Garamond",
+      "role": "Old-style roman of the 1560s to 1700s: titles and capitals for plates engraved before 1720 (Besler, Hoefnagel, Merian, Hollar, Monnoyer).",
+      "licence": "OFL-1.1",
+      "dir": "ebgaramond",
+      "files": [
+        {
+          "file": "EBGaramond[wght].ttf",
+          "style": "normal",
+          "weight": "400 800"
+        },
+        {
+          "file": "EBGaramond-Italic[wght].ttf",
+          "style": "italic",
+          "weight": "400 800"
+        }
+      ]
+    },
+    "im-fell": {
+      "family": "IM Fell English",
+      "role": "The Fell types (Oxford, 1670s), inked and uneven: a period roman and italic for an engraved stamp whose plate is 17th or 18th century.",
+      "licence": "OFL-1.1",
+      "dir": "imfellenglish",
+      "files": [
+        {
+          "file": "IMFeENrm28P.ttf",
+          "style": "normal",
+          "weight": "400"
+        },
+        {
+          "file": "IMFeENit28P.ttf",
+          "style": "italic",
+          "weight": "400"
+        }
+      ]
+    },
+    "im-fell-sc": {
+      "family": "IM Fell English SC",
+      "role": "Small capitals of the Fell types, for the name line and credits of an engraved stamp.",
+      "licence": "OFL-1.1",
+      "dir": "imfellenglishsc",
+      "files": [
+        {
+          "file": "IMFeENsc28P.ttf",
+          "style": "normal",
+          "weight": "400"
+        }
+      ]
+    },
+    "libre-caslon": {
+      "family": "Libre Caslon Text",
+      "role": "Caslon (London, 1720s to 1790s): titles and values for 18th-century plates (Ehret, de la Cour, Sayer, Miller).",
+      "licence": "OFL-1.1",
+      "dir": "librecaslontext",
+      "files": [
+        {
+          "file": "LibreCaslonText[wght].ttf",
+          "style": "normal",
+          "weight": "400 700"
+        },
+        {
+          "file": "LibreCaslonText-Italic[wght].ttf",
+          "style": "italic",
+          "weight": "400 700"
+        }
+      ]
+    },
+    "bodoni-moda": {
+      "family": "Bodoni Moda",
+      "role": "Didone with an optical-size axis (1790s to 1840s): hairline serifs for plates of Redouté's and Prévost's era, and a modern high-contrast value.",
+      "licence": "OFL-1.1",
+      "dir": "bodonimoda",
+      "files": [
+        {
+          "file": "BodoniModa[opsz,wght].ttf",
+          "style": "normal",
+          "weight": "400 900"
+        },
+        {
+          "file": "BodoniModa-Italic[opsz,wght].ttf",
+          "style": "italic",
+          "weight": "400 900"
+        }
+      ]
+    },
+    "old-standard": {
+      "family": "Old Standard TT",
+      "role": "The Victorian modern of 19th-century books and price lists (1840s to 1900s): titles, values in words, plate captions for Loudon, Van Houtte, Curtis.",
+      "licence": "OFL-1.1",
+      "dir": "oldstandardtt",
+      "files": [
+        {
+          "file": "OldStandard-Regular.ttf",
+          "style": "normal",
+          "weight": "400"
+        },
+        {
+          "file": "OldStandard-Italic.ttf",
+          "style": "italic",
+          "weight": "400"
+        },
+        {
+          "file": "OldStandard-Bold.ttf",
+          "style": "normal",
+          "weight": "700"
+        }
+      ]
+    },
+    "noto-sans-jp": {
+      "family": "Noto Sans JP",
+      "role": "Japanese gothic, to Black: the big vertical or horizontal Japanese word on bilingual pieces.",
+      "licence": "OFL-1.1",
+      "dir": "notosansjp",
+      "files": [
+        {
+          "file": "NotoSansJP[wght].ttf",
+          "style": "normal",
+          "weight": "100 900"
+        }
+      ]
+    },
+    "shippori-mincho": {
+      "family": "Shippori Mincho",
+      "role": "Japanese mincho for small vertical lines and seals.",
+      "licence": "OFL-1.1",
+      "dir": "shipporimincho",
+      "files": [
+        {
+          "file": "ShipporiMincho-Regular.ttf",
+          "style": "normal",
+          "weight": "400"
+        },
+        {
+          "file": "ShipporiMincho-Bold.ttf",
+          "style": "normal",
+          "weight": "700"
+        }
+      ]
+    },
+    "geist": {
+      "family": "Geist",
+      "role": "Light grotesk set large and tight: soft focus headlines (wght 330 to 380) and its small caps labels.",
+      "licence": "OFL-1.1",
+      "dir": "geist",
+      "ask": true,
+      "files": [
+        {
+          "file": "Geist[wght].ttf",
+          "style": "normal",
+          "weight": "100 900"
+        }
+      ]
+    },
+    "mona-sans": {
+      "family": "Mona Sans",
+      "role": "Grotesk with a width axis, to Black, with tabular figures.",
+      "licence": "OFL-1.1",
+      "dir": "monasans",
+      "ask": true,
+      "files": [
+        {
+          "file": "MonaSans[wdth,wght].ttf",
+          "style": "normal",
+          "weight": "200 900",
+          "stretch": "75% 125%"
+        },
+        {
+          "file": "MonaSans-Italic[wdth,wght].ttf",
+          "style": "italic",
+          "weight": "200 900",
+          "stretch": "75% 125%"
+        }
+      ]
+    },
+    "bricolage": {
+      "family": "Bricolage Grotesque",
+      "role": "A grotesk with character, with width and optical-size axes.",
+      "licence": "OFL-1.1",
+      "dir": "bricolagegrotesque",
+      "ask": true,
+      "files": [
+        {
+          "file": "BricolageGrotesque[opsz,wdth,wght].ttf",
+          "style": "normal",
+          "weight": "200 800",
+          "stretch": "75% 100%"
+        }
+      ]
+    },
+    "unbounded": {
+      "family": "Unbounded",
+      "role": "Rounded wide display sans, to Black: the letters chrome type is poured from.",
+      "licence": "OFL-1.1",
+      "dir": "unbounded",
+      "ask": true,
+      "files": [
+        {
+          "file": "Unbounded[wght].ttf",
+          "style": "normal",
+          "weight": "200 900"
+        }
+      ]
+    },
+    "exo-2": {
+      "family": "Exo 2",
+      "role": "Techno sans with a true italic, to Black: bevel chrome type.",
+      "licence": "OFL-1.1",
+      "dir": "exo2",
+      "ask": true,
+      "files": [
+        {
+          "file": "Exo2[wght].ttf",
+          "style": "normal",
+          "weight": "100 900"
+        },
+        {
+          "file": "Exo2-Italic[wght].ttf",
+          "style": "italic",
+          "weight": "100 900"
+        }
+      ]
+    },
+    "michroma": {
+      "family": "Michroma",
+      "role": "Square extended sans (the Microgramma voice), tracked wide: one line of panel lettering.",
+      "licence": "OFL-1.1",
+      "dir": "michroma",
+      "ask": true,
+      "files": [
+        {
+          "file": "Michroma-Regular.ttf",
+          "style": "normal",
+          "weight": "400"
+        }
+      ]
+    },
+    "jost": {
+      "family": "Jost",
+      "role": "Geometric sans in the Futura manner: supergraphics' model numbers (Light) and tracked caps (Medium).",
+      "licence": "OFL-1.1",
+      "dir": "jost",
+      "ask": true,
+      "files": [
+        {
+          "file": "Jost[wght].ttf",
+          "style": "normal",
+          "weight": "100 900"
+        },
+        {
+          "file": "Jost-Italic[wght].ttf",
+          "style": "italic",
+          "weight": "100 900"
+        }
+      ]
+    },
+    "fraunces": {
+      "family": "Fraunces",
+      "role": "Soft old-style with SOFT and WONK axes (the Cooper and Windsor softness of 1970s titles): a festival or venue name.",
+      "licence": "OFL-1.1",
+      "dir": "fraunces",
+      "ask": true,
+      "files": [
+        {
+          "file": "Fraunces[SOFT,WONK,opsz,wght].ttf",
+          "style": "normal",
+          "weight": "100 900"
+        },
+        {
+          "file": "Fraunces-Italic[SOFT,WONK,opsz,wght].ttf",
+          "style": "italic",
+          "weight": "100 900"
+        }
+      ]
+    },
+    "roboto-serif": {
+      "family": "Roboto Serif",
+      "role": "Serif with width and optical-size axes: American dynamism's condensed serif headline.",
+      "licence": "OFL-1.1",
+      "dir": "robotoserif",
+      "ask": true,
+      "files": [
+        {
+          "file": "RobotoSerif[GRAD,opsz,wdth,wght].ttf",
+          "style": "normal",
+          "weight": "100 900",
+          "stretch": "50% 150%"
+        },
+        {
+          "file": "RobotoSerif-Italic[GRAD,opsz,wdth,wght].ttf",
+          "style": "italic",
+          "weight": "100 900",
+          "stretch": "50% 150%"
+        }
+      ]
+    },
+    "space-mono": {
+      "family": "Space Mono",
+      "role": "Mono with a pixel-friendly Bold.",
+      "licence": "OFL-1.1",
+      "dir": "spacemono",
+      "ask": true,
+      "files": [
+        {
+          "file": "SpaceMono-Regular.ttf",
+          "style": "normal",
+          "weight": "400"
+        },
+        {
+          "file": "SpaceMono-Bold.ttf",
+          "style": "normal",
+          "weight": "700"
+        }
+      ]
+    },
+    "martian-mono": {
+      "family": "Martian Mono",
+      "role": "Squared mono with a width axis: American dynamism's job-ticket rows in tracked caps.",
+      "licence": "OFL-1.1",
+      "dir": "martianmono",
+      "ask": true,
+      "files": [
+        {
+          "file": "MartianMono[wdth,wght].ttf",
+          "style": "normal",
+          "weight": "100 800",
+          "stretch": "75% 112.5%"
+        }
+      ]
+    }
+  }
+}

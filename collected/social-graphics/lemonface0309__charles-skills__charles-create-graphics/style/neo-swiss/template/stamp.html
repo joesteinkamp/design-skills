@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-fonts="archivo jetbrains-mono" data-seed="5">
+<head>
+<meta charset="utf-8">
+<title>label stamp</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<link rel="stylesheet" href="swiss.css">
+<script src="swiss.js"></script>
+<style>
+  /* A label stamp: three bands inside the margin (34 px of bare paper inside the teeth). The canvas is 1080 x 1350.
+     This one is landscape, 900 x 600. For a portrait label (a tall photograph): w="600" h="900", #stamp at
+     left 240px, top 225px, and every band 532 px wide. The band heights are yours: the word takes what data-fit
+     gives it (40% of the height at most), the info band about 17%, the photograph the rest (SKILL.md, "As a stamp"). */
+  :root { --ink: oklch(0.19 0.01 265); --ground: #0b0b0c; --paper: #E9E5D8; --hot: #2A49C9; }
+  #stamp { left: 90px; top: 375px; }
+  .photo { left: 34px; top: 34px; width: 832px; height: 188px; }
+  .word { left: 34px; top: 228px; font-size: 300px; line-height: 0.7; font-family: var(--grot); font-weight: 900; font-stretch: 75%; color: var(--hot); }
+  .band { left: 34px; top: 464px; width: 832px; height: 104px; }
+  .band > * { position: absolute; top: -3px; }
+  .box { left: 0; top: 0; height: 104px; width: 150px; box-sizing: border-box; border: 1.5px solid var(--ink); }
+  .box p { position: absolute; left: 11px; top: 6px; }
+  .box b { font-size: 28px; letter-spacing: 0.02em; line-height: 1.3; font-weight: 700; }
+  .specs { left: 172px; width: 300px; }
+  .names { left: 496px; }
+  .value { right: 0; top: -2px; font-size: 92px; line-height: 0.8; text-align: right; }
+  .value sup { font-size: 0.46em; vertical-align: 0.78em; margin-left: 0.04em; line-height: 0; }
+  .post { right: 0; top: auto; bottom: -4px; text-align: right; }
+  .tiny { font-size: 18px; line-height: 1.4; letter-spacing: 0.04em; text-transform: uppercase; }   /* 12 and 14 px read as 6 to 8 px on a phone */
+  .imprint { bottom: 9px; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.9; }
+  .imprint.l { left: 35px; } .imprint.r { right: 35px; }
+</style>
+</head>
+<body>
+<print-canvas w="1080" h="1350" ground="var(--ground)">
+  <print-stamp id="stamp" w="900" h="600" perf="30" hole="0.58" paper="var(--paper)" shadow="none">
+    <print-photo class="photo" src="pic/photo.jpg" mode="mono" pos="50% 30%" contrast="1.25" bright="0.04" grain="0.6" size="1.1" data-step="1"></print-photo>
+    <h1 class="word giant ink-solid" data-text="WORD" data-fit="832" data-step="3"></h1>
+    <div class="band">
+      <div class="box" data-step="5"><p class="tiny mono ink">A real<br><b>CODE</b><br>its years</p></div>
+      <p class="specs tiny mono ink" data-step="4">Counts from<br>the record</p>
+      <p class="names tiny mono ink" data-step="4">Who made it<br>or ran it</p>
+      <div class="value grot-x ink lining" data-step="3">2<sup>¢</sup></div>
+      <p class="post tiny mono ink" data-step="4">Postage</p>
+    </div>
+    <p class="imprint l mono ink" data-step="4">Who took the photograph, when</p>
+    <p class="imprint r mono ink" data-step="4">City, country</p>
+  </print-stamp>
+  <print-grain amount="0.06" size="1" data-step="6"></print-grain>
+</print-canvas>
+</body>
+</html>

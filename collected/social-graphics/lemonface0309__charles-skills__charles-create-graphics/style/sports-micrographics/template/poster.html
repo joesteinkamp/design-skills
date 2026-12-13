@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-fonts="geist martian-mono" data-mg-face="mono" data-seed="7">
+<head>
+<meta charset="utf-8">
+<title>motion blur sports poster: CORNERS</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<link rel="stylesheet" href="style.css">
+<script src="style.js"></script>
+<style>
+  /* LAYOUT CORNERS (the numeral at the top). 1080 x 1242 CSS px, the test sheet (0.870, renders 2160 x 2484). Every
+     part is a PLACEHOLDER: fill it with the piece's own data or delete it. Mirror the whole layout (left for right)
+     when the athlete travels toward the top right, and move blocks within the ranges to fit the photograph.
+     - The numeral in a top corner, its INK on the margins, over the athlete (an arm, a leg, the implement): at least a
+       third of its ink on the body or the implement, never on empty ground, the face or white kit.
+     - In the other top half, BELOW the top margin (its top at 16-24% of the height), one small block or two side by
+       side, from about half the width to the side margin: a label (Geist 600, 13 px) over 2-3 short lines (Geist 500,
+       9-10 px), and a bracketed row of 3-5 small drawn marks (each about 2.5% W) under a label. No table here.
+     - The foot band, the bottom quarter, three modules whose BOTTOMS share the bottom margin (their tops differ): a
+       series code (Geist 500, cap 3.3% W) with labels above and below and a short hatch under them; a barcode about
+       30% W wide with its code under it, over a boxed notice as wide (a head .notice-h, cap 1.85% W, over two lines
+       .notice, cap 1.3% W); a bracketed upright globe 12-17% W with a three-line label (Geist 600) inside the brackets.
+     - From under the numeral to the foot band the sheet stays bare across its width. */
+  #num   { left: var(--m); top: var(--mt); }
+  #tr1   { left: 600px; top: 236px; }   /* 3% W or more clear of the numeral's ink */
+  #tr2   { right: var(--m); top: 226px; width: 236px; height: 92px; }
+  #foot1 { left: var(--m); bottom: 52px; }
+  #foot2 { left: 336px; bottom: 46px; width: 344px; }
+  #foot3 { right: var(--m); bottom: 40px; width: 236px; height: 278px; }
+</style>
+</head>
+<body>
+<print-canvas w="1080" h="1242" ground="#1a1c1e" ground-texture="flat">
+  <!-- the photograph: film.py fit, (smear), grade -> pic/graded.png. After the render, film.py finish prints the type into it -->
+  <div class="wrap"><img src="pic/graded.png" alt=""></div>
+
+  <!-- the numeral: two figures, Geist 750, cap 26% of the width (data-ink-h="280") -->
+  <div id="num" class="numeral" data-text="00" data-ink-h="280"></div>
+
+  <!-- the small block(s) below the top margin: a label over short lines; a bracketed row of drawn marks -->
+  <div id="tr1" class="mg-stack" style="gap:8px">
+    <div class="t" style="font-size:13px">LABEL</div>
+    <div class="mg-row" style="gap:12px;align-items:center">
+      <print-orn name="mg-hatch" size="28" w="34" stroke="2" frame="0"></print-orn>
+      <div class="t" style="font-weight:500;line-height:17px">A SHORT LINE.<br>A SECOND LINE.<br>A THIRD LINE.</div>
+    </div>
+  </div>
+  <div id="tr2" class="corners" style="--arm:12px">
+    <div class="t" style="left:22px;top:12px;font-size:13px">LABEL</div>
+    <div class="mg-row" style="left:22px;top:44px;gap:22px"><!-- 3-5 small drawn marks, each about 28 px --></div>
+  </div>
+
+  <!-- the foot: three modules on one bottom line -->
+  <div id="foot1" class="mg-stack" style="gap:6px">
+    <div class="t bold" style="font-size:15px">SERIES</div>
+    <div class="code">XX-00</div>
+    <div class="t bold" style="font-size:15px;line-height:22px">LINE ONE<br>LINE TWO</div>
+    <div class="hatch" style="width:100px;height:40px;margin-top:24px"></div>
+  </div>
+  <div id="foot2" class="mg-stack" style="gap:14px">
+    <print-barcode value="XX-00-0000" h="70" bar="1.5"></print-barcode>
+    <div class="m" style="font-size:13px">XX-00-0000</div>
+    <div class="box" style="position:relative;width:344px;padding:14px 22px 16px">
+      <div class="notice-h">A NOTICE HEAD</div>
+      <div class="notice" style="margin-top:6px">A SMALLER LINE UNDER IT<br>AND A SECOND ONE</div>
+    </div>
+  </div>
+  <div id="foot3" class="corners">
+    <print-orn name="mg-globe" size="168" lat="0" lon="0" stroke="2" style="position:absolute;left:34px;top:18px"></print-orn>
+    <div class="t bold" style="left:34px;bottom:14px;font-size:15px;line-height:22px">LINE ONE<br>LINE TWO<br>LINE THREE</div>
+  </div>
+</print-canvas>
+</body>
+</html>

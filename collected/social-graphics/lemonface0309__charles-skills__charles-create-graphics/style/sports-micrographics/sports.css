@@ -1,0 +1,102 @@
+/* Motion blur sports poster: the palette, the two type voices and the marks' ink, as the four originals measure them.
+   A piece loads this after /kit/lib/print.css as style.css (marks.js rides along as style.js). Sizes are CSS px on
+   the 1080 px wide canvas: on another sheet, scale them by the ratio of the widths. The sheet is a photograph; the
+   only other thing on it is white type and white marks, laid on crisp, over the photograph's grain; film.py finish
+   prints them in and keeps them flat white inside. */
+
+:root {
+  /* the two voices (both from the kit: <html data-fonts="geist martian-mono">) */
+  --grot: 'Geist', 'Helvetica Neue', Arial, sans-serif;        /* neo-grotesk: the numeral, labels, bold form caps */
+  --mono: 'Martian Mono', ui-monospace, monospace;            /* mono: key-value data, codes, coordinates */
+
+  /* the ink: pure white, the poster's only white. Never tinted, never multiplied, never grained */
+  --ink: #FFFFFF;
+  --add: rgb(225, 225, 225);      /* additive type (.add): plus-lightered onto the photograph, so it takes its hue (set: ground + 200-225) */
+  --scrim: rgba(0, 0, 0, 0.5);    /* the form's panel (layout FORM only): black at 50% */
+
+  /* sizes on a 1080 px sheet (share of the width) */
+  --m: 52px;                      /* margin, left and right: 4.8% (set 4.5-5.5%; a column layout 8.4% on its side) */
+  --mt: 40px;                     /* margin, top and bottom: 3.7% (set 3.3-5.7%) */
+  --data: 11.4px;                 /* mono data lines: Martian Mono at width 112.5%, cap 9.1 px, 0.84% (set 0.67-0.90%) */
+  --small: 13px;                  /* grotesk small caps: cap 9.2 px, 0.85% (set 0.7-1.24%) */
+  --label: 25px;                  /* a label or heading: cap 17.8 px, 1.6% (set 1.4-2.1%) */
+  --code: 50px;                   /* a series code (TS-26): Geist 500, cap 36 px, 3.3% W; its labels .t at 15 px */
+  --pitch: 1.75;                  /* list line-height: 2.4 times the cap for .m and .t (set 2.0-2.4); .form is 1.9 times */
+  --rule: 1.25px;                 /* hairline rules, 0.12% W */
+  --stroke: 2px;                  /* brackets, boxes, globe lines: 0.19% (set 0.17-0.22%) */
+  --u: 12px;                      /* the gap inside a module */
+}
+
+/* The photograph, full bleed */
+.wrap { inset: 0; }
+.wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* Type: caps, flush left, crisp white */
+.t, .m, .numeral, .code, .label { position: absolute; color: var(--ink); text-transform: uppercase; white-space: pre; mix-blend-mode: normal; filter: none; -webkit-font-smoothing: antialiased; }
+.t { font-family: var(--grot); font-weight: 600; font-size: var(--small); letter-spacing: 0.08em; line-height: var(--pitch); }
+.t.bold { font-weight: 700; letter-spacing: 0.05em; }
+/* The set's mono is wide and squared (its advance 0.93-1.0 of the cap): Martian Mono at width 112.5%. Weight 500 for
+   tables and CORNERS' data (the clay original's light ruled table); .heavy (600, +0.06em) for COLUMN's one column:
+   the amber original's strokes measure between our 500 and 800, with air between the letters. 800 untracked was
+   caught as "bold, tightly packed" (round 4), 700 at normal width as "lighter, narrower" (round 3). */
+.m { font-family: var(--mono); font-stretch: 112.5%; font-weight: 500; font-size: var(--data); letter-spacing: 0.06em; line-height: 21.8px; font-variant-numeric: slashed-zero; }
+.m.heavy { font-weight: 600; letter-spacing: 0.06em; }
+.label { font-family: var(--grot); font-weight: 600; font-size: var(--label); letter-spacing: 0.04em; line-height: 1.15; }
+.code { font-family: var(--grot); font-weight: 500; font-size: var(--code); letter-spacing: 0.1em; line-height: 1; }
+.add { color: var(--add); mix-blend-mode: plus-lighter; }      /* additive: cream over warm, cyan-white over teal */
+.tab { display: inline-block; }                                 /* a value tab: give it a width in px */
+
+/* The numeral: Geist at 750 (the set's stem is 0.207 of the height: 700 gives 0.193, 800 0.219), normal width, sized and placed by its INK (marks.js): data-ink-h = cap height in px */
+.numeral { font-family: var(--grot); font-weight: 750; font-stretch: 100%; line-height: 1; white-space: nowrap; font-variant-numeric: lining-nums; }
+.numeral::before { content: attr(data-text); position: absolute; left: var(--nx, 0); top: var(--ny, 0); white-space: pre; }
+
+/* Marks drawn by marks.js (<print-orn name="mg-...">) and the kit's barcode: white, crisp */
+print-orn[name^="mg-"], print-orn[name="brackets"], print-barcode { color: var(--ink); filter: none; mix-blend-mode: normal; }
+.mg-stack { position: absolute; display: flex; flex-direction: column; align-items: flex-start; gap: var(--u); color: var(--ink); }
+.mg-row { position: absolute; display: flex; flex-direction: row; align-items: flex-end; gap: var(--u); color: var(--ink); }
+.mg-row.mid { align-items: center; }
+.hair { position: absolute; height: 0; border-top: var(--rule) solid var(--ink); }
+.box { position: absolute; box-sizing: border-box; border: var(--stroke) solid var(--ink); }
+.pill { position: absolute; box-sizing: border-box; border: var(--stroke) solid var(--ink); border-radius: 999px; }
+
+/* Corner brackets round a block: give the block .corners and a size; arms 2.5% of the width */
+.corners { position: absolute; --arm: 27px; }
+.corners::before, .corners::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(var(--ink), var(--ink)) top left / var(--arm) var(--stroke) no-repeat,
+    linear-gradient(var(--ink), var(--ink)) top left / var(--stroke) var(--arm) no-repeat,
+    linear-gradient(var(--ink), var(--ink)) top right / var(--arm) var(--stroke) no-repeat,
+    linear-gradient(var(--ink), var(--ink)) top right / var(--stroke) var(--arm) no-repeat,
+    linear-gradient(var(--ink), var(--ink)) bottom left / var(--arm) var(--stroke) no-repeat,
+    linear-gradient(var(--ink), var(--ink)) bottom left / var(--stroke) var(--arm) no-repeat,
+    linear-gradient(var(--ink), var(--ink)) bottom right / var(--arm) var(--stroke) no-repeat,
+    linear-gradient(var(--ink), var(--ink)) bottom right / var(--stroke) var(--arm) no-repeat; }
+.corners::after { display: none; }
+
+/* Hazard hatch: bars at 45 degrees */
+.hatch { position: absolute; background: repeating-linear-gradient(-45deg, var(--ink) 0 4px, transparent 4px 10px); }
+
+/* The form's panel (layout FORM only): a black scrim at 50%, the photograph showing through */
+.scrim { position: absolute; background: var(--scrim); }
+
+/* FORM's caps: Geist 600 (700 read "a notch heavier" than the original's, round 4), font 16.5 px (cap 11.7 px,
+   1.1% W), pitch 2.2% W (23.8 px), +0.06em */
+.form { position: absolute; color: var(--ink); font-family: var(--grot); font-weight: 600; font-size: 16.5px; line-height: 23.8px; letter-spacing: 0.06em; text-transform: uppercase; white-space: pre; }
+.form .k { display: inline-block; width: var(--tab, 96px); }   /* the key, then the value on its tab */
+
+/* Inside a module, everything sits in the flow (this rule comes last, so it wins over the absolute parts above) */
+.mg-stack .t, .mg-stack .m, .mg-stack .label, .mg-stack .code, .mg-stack .form, .mg-stack .hair, .mg-stack .box,
+.mg-stack .pill, .mg-stack .hatch, .mg-stack .corners, .mg-stack .mg-row, .mg-stack .mg-stack,
+.mg-row .t, .mg-row .m, .mg-row .label, .mg-row .code, .mg-row .form, .mg-row .hair, .mg-row .box, .mg-row .pill,
+.mg-row .hatch, .mg-row .corners, .mg-row .mg-stack, .mg-row .mg-row { position: relative; left: auto; top: auto; right: auto; bottom: auto; }
+.mg-stack .hair { align-self: stretch; }
+
+/* FORM: a head a size under its rows (cap 1.0% W against 1.15%), 6 px more before the rows */
+.form .h { font-size: 15px; display: inline-block; margin-bottom: 6px; }
+/* FORM's foot: a tiny caption tracked wide under solid pictograms */
+.foot-cap { font-family: var(--grot); font-weight: 600; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink); white-space: pre; }
+/* CORNERS' boxed notice, as the sage original sets it: a larger, lighter head over smaller, firmer lines */
+.notice-h { font-family: var(--grot); font-weight: 400; font-size: 28px; line-height: 1.15; letter-spacing: 0.02em; text-transform: uppercase; color: var(--ink); white-space: pre; }
+.notice { font-family: var(--grot); font-weight: 500; font-size: 19px; line-height: 1.3; letter-spacing: 0.03em; text-transform: uppercase; color: var(--ink); white-space: pre; }
+/* COLUMN's pill: a hairline between the mark and the code */
+.divider { width: 0; height: 30px; border-left: var(--rule) solid var(--ink); }

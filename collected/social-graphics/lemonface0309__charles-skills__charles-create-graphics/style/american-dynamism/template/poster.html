@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-fonts="archivo martian-mono">        <!-- add roboto-serif only for the condensed serif headline -->
+<head>
+<meta charset="utf-8">
+<title>poster</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<script src="/kit/lib/fit.js"></script>
+<link rel="stylesheet" href="dyn.css">
+<script src="dyn.js"></script>
+<style>
+  /* A box of parts, not a layout. The sheet is 1080 x 1440: 24 x 32 cells of 45 px, one cell of margin.
+     Nothing below has a place yet. american-dynamism.md decides, in this order: the ground (step 2), the giant type's
+     form and its cells (step 3), the rows (step 4), the one drawing (step 5). Keep ONE ground, ONE giant form and ONE
+     drawing; delete the rest. Blocks are placed in cells (class="at" with --x, --y, --w, --h); only the fitted type
+     and the drawing take px, and px there are cells x 45. This sheet's own rules (the drawing's place, a lit window)
+     go here. */
+</style>
+</head>
+<body>
+<!-- GROUND: one class, and its colour in the ground attribute.
+     class="cream"  ground="#dccfad"   the paper, with the grid printed on every cell line
+     class="orange" ground="#f05a1a"   safety orange, with graph paper at half a cell; cut a .pan under type and drawing
+     class="dark"   ground="#1c1e18"   olive-black; swap <div class="grid"> for <div class="weave"> and drop .scan -->
+<print-canvas class="cream" w="1080" h="1440" ground="#dccfad" ground-texture="flat">
+  <div class="grid"></div>
+
+  <!-- NAME PLATE (step 4): the works' name on an orange tag, as wide as the name; a numbered black square if the
+       job has a number. On the orange sheet the plate is a .blk instead (orange on orange is no plate).
+  <div class="at tag" style="--x:1;--y:1;--w:8;--h:3"><span class="nm">Name of<br>the works</span></div>
+  <div class="at blk" style="--x:20;--y:1;--w:3;--h:3"><span class="nm">07</span></div>
+  -->
+
+  <!-- GIANT TYPE: keep ONE form (step 3).
+       1. two short words in condensed black capitals, in drawn brackets, each line as wide as the sheet's 22 cells:
+  <div class="stack" id="h" data-x="45" data-y="225" data-w="990" data-gap="45" data-size="425.1">
+    <span class="cn" data-bracket="open">Word</span>
+    <span class="cn" data-bracket="close" data-solve="width" data-steps="75,87.5">Word</span>
+  </div>
+       2. a number in extended black numerals, centred in its panel (data-mid is the panel's middle):
+  <div class="at pan" style="--x:1;--y:11.5;--w:22;--h:11"></div>
+  <span class="fit xb" data-x="90" data-w="900" data-mid="765" data-cap="0">60</span>
+       3. a name or a state of two words in a condensed serif, upper and lower case, one line (the dark sheet's form):
+  <div class="stack" id="t" data-x="45" data-y="180" data-w="990"><span class="np" data-track="-0.012">Two Words</span></div>
+       4. a state of three or four words, or two long ones, in the name plate's bold grotesk, upper and lower case,
+          two lines flush left at one size, each at most 9 letters and spaces (229 makes the capitals 3.5 cells;
+          data-gap is two cells when the first line has a descender):
+  <div class="stack" id="g" data-x="45" data-y="225" data-w="990" data-gap="45">
+    <span class="gk" data-size="229" data-track="-0.045">Line Four</span>
+    <span class="gk" data-size="229" data-track="-0.045">Running</span>
+  </div>
+  -->
+
+  <!-- ROWS (step 4): one cell tall, on cell lines, cells split on cell lines. .pan cuts the grid out from under them.
+  <div class="at row pan" style="--x:1;--y:20;--w:22;--h:1">
+    <span class="mo">Job / 0000</span><span class="mo" style="--c:6">Where</span><span class="mo" style="--c:12">Its state</span>
+    <span class="mo end">16.67 <span class="unit">ms</span></span>
+  </div>
+  -->
+
+  <!-- THE ONE DRAWING (step 5): keep ONE.
+  <ad-stripes w="990" h="215" pitch="15" thick="7" from="5" d="M0 88H990V188H0Z" style="left:45px;top:1095px;color:rgba(22,21,19,0.66)"></ad-stripes>
+  <ad-wave w="900" h="180" cycles="1" stroke="16" style="left:90px;top:1046px"></ad-wave>
+  <div class="dim" style="left:45px;top:1022px;width:990px"><span class="mo">000 <span class="unit">ft</span></span></div>
+  -->
+
+  <!-- A FOOT, when the job has a sequence (step 4): a black band with the steps, the done ones filled.
+  <div class="at bar" style="--x:0;--y:29;--w:24;--h:3">
+    <span class="mo state done" style="--c:1">Done 0000</span><span class="mo state" style="--c:7">Next 0000</span>
+  </div>
+  -->
+
+  <div class="scan"></div>
+  <print-grain amount="0.1" size="1.2"></print-grain>
+</print-canvas>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-fonts="bodoni-moda archivo">     <!-- name only the faces the sheet uses: bodoni-moda archivo anton jost newsreader -->
+<head>
+<meta charset="utf-8">
+<title>poster</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<script src="/kit/lib/fit.js"></script>
+<link rel="stylesheet" href="torn-portrait.css">
+<style>
+  /* A box of parts, not a layout. The sheet is 1240 x 1754. Copy torn-portrait.css and this file into the piece's
+     folder; tear.py (beside the css in the style folder) writes each piece into pic/ and prints its <img> line.
+     The DOM order is the paper's order: the base first, then what lies on it. Type goes between the layers it
+     weaves through. Positions come from this sheet's own photograph and break (torn-portrait.md, steps 3 and 4). */
+</style>
+</head>
+<body>
+<!-- GROUND: paper  ground="#ecede8" ground-texture="card"     cream ground="#e7e4d9"     grey ground="#ece9e6"
+             a sheet of the ink, revealed by the tear: python3 -I tear.py sheet --ink "<hex>" --out pic/sheet.png prints
+             two <img> lines: the sheet first on the canvas, its dust (sheet-dust.png) over the type printed on the
+             sheet and under the pieces (a flat CSS ground of the ink reads as a screen, not paper)
+             black ground="#0b0c0a" ground-texture="flat" -->
+<print-canvas w="1240" h="1754" ground="#ecede8" ground-texture="card" style="--ink: var(--ultramarine)">
+
+  <!-- 1. THE BASE: the photograph, whole, from
+       python3 -I tear.py piece pic/photo.jpg --out pic/base.png --place FX,FY,AX,AY,ZOOM --shape full --white 0.82 --gamma 0.8
+       (B has no base: its bands are the picture; check the face with tear.py tone, 0.83 to 0.94) -->
+  <img class="tp" data-bleed src="pic/base.png" style="left:0px;top:0px;width:1240px" alt="">
+
+  <!-- 2. TYPE UNDER THE PIECES: a word whose feet the piece above will cover (10 to 25% of the cap height, never the
+       tops of capitals). The largest word spans 25 to 70% W (data-w 310 to 870) or runs off the sheet; never fitted
+       between the margins. -->
+  <span class="t dd fit" data-x="40" data-w="620" data-y="200" data-track="-0.012">Word</span>
+
+  <!-- 3. THE PIECES, lowest first, each line as tear.py printed it. One device per sheet (torn-portrait.md, step 4):
+       A  the eye strip:  --place <the base's FX,FY>,<AX,AY 2-3% W off>,<ZOOM x1.4-2>,<TURN 3-6> --shape band:TL,TR,BL,BR
+                          --rim top:1.0 (the bottom edge bare: no white, only the contact shadow tear.py casts itself)
+       B  torn bands:     one band per piece, each its own --out (its own tear), each overlapping the one above 0.5-2% H
+                          and shifted 1-4% W, --rim top:0.6, ends torn with --ends; at most one opening: a band swapped
+                          for the ink sheet with the title on it, or the torn hole. Never even gaps between all the bands
+       C  the split:      --shape split:XT,XB,right --rim edge:1.2 over the whole base, in register (the base's --place),
+                          in another print: a dot screen, --map "<ink>,#f2f1ed" --screen 10,45 --grain 0, or colour
+                          against mono; never a plain map or --blur; or the halves parted over the ink sheet, --rim edge:1.5
+       D  the window:     --shape rect:X0,Y0,X1,Y1 over the eyes, --map "<ink>,#f6f6f1" --screen 10,45 --grain 0, no rim
+       E  the grid:       one rect per tile, gutters 0.4 to 2.8% W, each tile its own --map / --screen, or a few shifted -->
+  <img class="tp" src="pic/strip.png" style="left:0px;top:500px;width:1240px" alt="">
+
+  <!-- 4. TYPE OVER THE PIECES: a word printed on a strip, or in the gap on the ink sheet, or crossing an edge -->
+  <span class="t dd fit" data-x="40" data-w="760" data-y="1100" data-track="-0.012">Word</span>
+
+  <!-- 5. SMALL TYPE: true information, in a corner or a column on the margin (2.8 to 4.3% W). A film's credits: one
+       block in .cg at cap 0.6-1% W, tracking 0, one weight, centred at the foot or a narrow column at a side; never
+       justified across the sheet, in two columns, tracked or with bold names. -->
+  <div class="sm" style="left:40px;top:40px">Small line<br>Second line</div>
+  <div class="sm r" style="right:40px;top:40px">Date</div>
+
+  <!-- No <print-grain>: the grain is in each photographic piece (tear.py --grain), and the type, the white cores and
+       a flat ink sheet stay clean. -->
+</print-canvas>
+</body>
+</html>

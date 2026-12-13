@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-fonts="bodoni-moda shippori-mincho archivo">
+<head>
+<meta charset="utf-8">
+<title>poster</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<link rel="stylesheet" href="grain.css">
+<style>
+  /* A box of parts, not a layout. The test sheet is 1080 x 1527 (1:1.414), rendered with --scale 1. The field, the
+     paper and the grain are ONE picture, pic/field.png from field.py at 1080 x 1527; the type sits on top of it,
+     clean, in one flat ink.
+     Place every block in the room the field leaves (grain-gradient.md, steps 3 to 5), then delete the parts you don't
+     use. */
+  .title { left: -14px; top: 1150px; font-size: 150px; color: var(--ink-warm); }   /* cap 0.75 em: 112 px, 10.4% W */
+  .row   { top: 1425px; font-size: 22px; color: var(--ink-warm); }
+</style>
+</head>
+<body>
+<!-- ground: the piece's own calm ground (--paper, --paper-grey, --paper-lavender, --haze or --dark) -->
+<print-canvas w="1080" h="1527" ground="#ECE5E1" ground-texture="flat">
+  <!-- 1 THE FIELD: colour, paper and grain in one picture; nothing else is a picture -->
+  <img class="field" src="pic/field.png" alt="" data-bleed data-step="1">
+
+  <!-- 3 A TITLE IN THE DIDONE, condensed, one opaque line that the trim cuts at one or both ends, or set trim to trim
+       with its ink within 5 px of both side edges; never whole between margins or stopping short inside the sheet -->
+  <div class="gg title gg-serif" data-step="3"><span class="gg-cond" style="--sq:0.78">TITLE LINE 2027</span></div>
+
+  <!-- 4 SMALL TYPE: the facts in capitals, set tight (22 px under a title line), gathered in one to three places (a
+       row, a block or a stack) tight to the trim or the title; never one block in each corner -->
+  <div class="gg row gg-serif gg-small gg-caps" style="left:44px" data-step="4">One fact<br>a line</div>
+  <div class="gg row gg-serif gg-small gg-caps" style="left:300px" data-step="4">Another<br>fact</div>
+
+  <!-- A MINCHO LINE (a Japanese title, or one line on a bilingual piece)
+  <div class="gg gg-mincho" style="left:420px;top:60px;font-size:130px;color:var(--ink-warm)" data-step="3">題名</div>
+  -->
+
+  <!-- THE GROTESK VOICE: light regular-width capitals set small and flush left, the date said two or three ways
+       (a long dash only as a small join inside a line: NIGHT—SET), a giant numeral cut by an edge. On a dark field
+       the small lines may be see-through, var(--lift): they take the hue under it (rule 7)
+  <div class="gg gg-grot" style="left:405px;top:1060px;font-size:50px;color:var(--lift)" data-step="4">13MAR'27<br>DJ NAME<br>VENUE</div>
+  <div class="gg gg-grot" style="left:30px;top:-60px;font-size:270px;color:var(--ink-pale)" data-step="3">13</div>
+  -->
+
+  <!-- A LINE TURNED TO READ UPWARD: place it by its bottom-left corner
+  <div class="gg gg-grot gg-turn" style="left:40px;top:1490px;font-size:30px;color:var(--ink-grey)" data-step="4">ONE LINE UP THE SIDE</div>
+  -->
+</print-canvas>
+</body>
+</html>

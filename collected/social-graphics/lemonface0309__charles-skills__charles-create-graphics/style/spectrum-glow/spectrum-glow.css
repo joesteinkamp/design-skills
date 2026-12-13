@@ -1,0 +1,78 @@
+/* Spectrum glow: the grounds, the type's colours and the type's voices. Sizes are CSS px on the template's 1080-wide
+   canvas. Faces come from the kit: <html data-fonts="jost shippori-mincho ..."> with the two or three this piece uses.
+   The ground and the light are ONE picture from light.py (pic/light.png); the type sits on it, clean and flat.
+   Light hues are not here: they go in light.json, picked from spectrum-glow.md, step 3 (the hue order). */
+:root {
+  /* grounds: one per piece; light.json paints it, and print-canvas ground= repeats it */
+  --night: #111013;        /* oklch(0.17 0.004 300)  near-black, neutral: the dark ground (L 0.15 to 0.22) */
+  --night-warm: #1F1A1B;   /* oklch(0.21 0.006 0)    a warm near-black */
+  --night-teal: #091D1E;   /* oklch(0.21 0.026 200)  a near-black leaning teal */
+  --paper: #E9EAE8;        /* oklch(0.935 0.002 150) pale paper (L 0.93 to 0.94) */
+  --paper-warm: #EFEBE2;   /* oklch(0.94 0.013 87)   warm paper */
+  --grey: #ADAEB1;         /* oklch(0.75 0.004 270)  a mid-light grey (L 0.74 to 0.80), for a pastel light; never
+                              08's own #B4B5B7, which a critic matched to the RGB (round 1) */
+  --violet-field: #7D738F; /* oklch(0.58 0.043 302)  a coloured ground: violet, dark #3D3559 to lavender */
+  --sky-top: #31366E;      /* a sky ground, top to foot: indigo, royal blue, turquoise */
+  --sky-mid: #0058A8;
+  --sky-foot: #2FBACD;
+  --navy: #0B244B;         /* oklch(0.27 0.078 259)  a dark foot under a pale ground */
+
+  /* type: the title white or ONE hue taken from the light of this piece (never a hue the light lacks); a grey or a
+     near-black only for the smallest lines */
+  --white: #FFFFFF;        /* on a dark ground or a sky (6 of the ten) */
+  --white-warm: #E5D3D0;
+  --grey-type: #6E6E6E;    /* the smallest lines on paper */
+  --aubergine: #23131E;    /* on a pale or violet ground: a near-black leaning to the light's violet, never #000 */
+  --ink: #1C1B1F;          /* on paper */
+  --gold: #D7BF73;         /* hues of a light, for type: use one only if this piece's light carries it */
+  --beige: #BBA37F;
+  --blue-type: #286B9E;
+  --green-type: #3E634B;
+  --pink-pale: #D8C5C6;
+}
+
+print-canvas { font-synthesis: none; }
+print-canvas * { box-sizing: border-box; }
+.light { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.sg { position: absolute; white-space: nowrap; line-height: 1; margin: 0; font-kerning: normal; }
+
+/* ---- the voices: two or three per piece, and each piece its own (spectrum-glow.md, step 5 and A set). The ten's
+   Latin voices: a geometric sans on 3 (01, 05, 08), a plain grotesk or humanist sans on 3 (02, 03, 11), a humanist
+   italic for side lines on 2 (09, 10); Japanese in Mincho on 5, gothic on 3. Mono is one original's (12) and stays
+   out: round 1's mono columns read "the designer never uses a face like that". All three proofs set Jost with
+   Shippori Mincho, and the critic grouped them by it ("the same type kit") ---- */
+/* a geometric sans, regular: facts, dates, a credit line, a name; sentence case or capitals, tracked 0 to +0.05 em
+   (6 of the 8 originals with facts set them at about 0; regular on 5). Proof 2's thin caps tracked +0.15 em read as
+   one copyist's type system */
+.sg-sans { font-family: "Jost", sans-serif; font-weight: 400; }
+/* the same sans light: the middle size, a date in figures (08's at 4% W) or a Latin name (05's) */
+.sg-sans-light { font-family: "Jost", sans-serif; font-weight: 300; letter-spacing: 0; }
+/* a plain grotesk, regular: 02's, 03's and 11's voice, for facts, dates, labels and short titles in place of Jost
+   (sentence case or capitals, tracked 0); one label line may take .sg-label */
+.sg-grot { font-family: "Archivo", sans-serif; font-weight: 400; font-variation-settings: "wdth" 100; }
+/* the same grotesk light: the middle size, a date in figures, or a title in a light cut */
+.sg-grot-light { font-family: "Archivo", sans-serif; font-weight: 300; font-variation-settings: "wdth" 100; }
+/* a light high-contrast didone: a spaced Latin title, or an italic line of copy */
+.sg-didone { font-family: "Bodoni Moda", serif; font-weight: 400; font-optical-sizing: auto; }
+/* mincho: Japanese titles and lines, mostly vertical; the kit's lightest is 400 */
+.sg-mincho { font-family: "Shippori Mincho", serif; font-weight: 400; }
+/* a Japanese gothic: a name or a heading set horizontal */
+.sg-gothic { font-family: "Noto Sans JP", sans-serif; font-weight: 500; }
+/* Japanese on a line with Jost facts: the gothic at 300 beside Jost 300, 400 beside Jost 400, so the line keeps one
+   weight (the mincho reads heavier); needs noto-sans-jp in <html data-fonts> */
+.sg-gothic-light { font-family: "Noto Sans JP", sans-serif; font-weight: 300; }
+.sg-gothic-regular { font-family: "Noto Sans JP", sans-serif; font-weight: 400; }
+/* a humanist sans italic, lowercase, tracked +0.3 em: one line up a side edge */
+.sg-italic { font-family: "Archivo", sans-serif; font-style: italic; font-weight: 300; letter-spacing: 0.3em; }
+
+/* ---- treatments ---- */
+.sg-caps { text-transform: uppercase; letter-spacing: 0.04em; }
+/* one label line in spaced capitals (11's LIGHT COLOR, +0.15 to +0.2 em): one line a piece, never the facts */
+.sg-label { text-transform: uppercase; letter-spacing: 0.16em; }
+/* Japanese set vertically: letter-spacing is the tracking between characters (+0.6 em for a title, +2 em for a
+   one-line series title at a side edge) */
+.sg-vert { writing-mode: vertical-rl; text-orientation: upright; }
+/* a Latin line turned to read upward (bottom to top): place it by its bottom-left corner */
+.sg-up { transform: rotate(-90deg); transform-origin: 0 0; }
+/* a block of small lines: leading 1.15 to 1.3, packed (the dense block's) */
+.sg-block { white-space: pre; line-height: 1.22; }

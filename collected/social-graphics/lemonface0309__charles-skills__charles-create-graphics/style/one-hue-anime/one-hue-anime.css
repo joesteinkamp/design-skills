@@ -1,0 +1,81 @@
+/* One-hue anime: the palette and the type voices. Sizes are CSS px on a 1080 x 1527 sheet (the set's A-series
+   aspect, 0.707). The kit renders it at 2x: 2160 x 3054.
+   Faces come from the kit: <html data-fonts="anton archivo noto-sans-jp jetbrains-mono">.
+
+   ONE hue per sheet: <print-canvas data-hue="red"> sets the five colours below from the set's own inks.
+   --hue   the ink, as measured on the set (C 0.13-0.22; never above 0.25). Teal and sepia are the set's two muted
+           inks (C 0.08 and 0.03), the only rows under rule 1's floor of 0.13
+   A light hue (yellow, green, cyan, pink: L above 0.75) never goes on stock, where it vanishes: it is the ground, or
+   it prints on charcoal. On a light hue ground a still is graded from --char through the hue to the stock
+   (#F6F1C8 on yellow), never to a --tint duller than the ground.
+   --deep  the hue's own near-black, L 0.235: a title or a shadow in the hue's dark
+   --tint  the hue's pale tint, L 0.875: a light in the picture or light type on the hue
+   --char  the charcoal, L 0.205 and C 0.012: the dark of most sheets. Never #000
+   --paper the stock, L 0.875 and C 0.007: grey, never #fff */
+@font-face { font-family: "BS Stencil"; src: url("fonts/BigShouldersStencilDisplay-wght.ttf"); font-weight: 100 900; }
+@font-face { font-family: "Saira XC"; src: url("fonts/SairaExtraCondensed-Black.ttf"); font-weight: 900; }
+/* THE MARGIN, --m: set on each piece's canvas, <print-canvas style="--m:30px">, 16 to 54 px (1.5 to 5% of the width;
+   the set's margins run 0 to 7%, median 2.4%), a different one on each piece of a set: three pieces on one margin
+   read as one template. The small type, a panel and a turned title sit on var(--m); the title's data-x and data-y
+   take the same number, and its data-w is 1080 minus twice it. */
+print-canvas[data-hue="red"]    { --hue: #E32727; --deep: #400102; --tint: #FEC6BF; --char: #1C1514; --paper: #DAD4D3; }
+print-canvas[data-hue="violet"] { --hue: #5A1EA4; --deep: #26094A; --tint: #DACEFC; --char: #18161C; --paper: #D6D5DA; }
+print-canvas[data-hue="purple"] { --hue: #74207D; --deep: #320637; --tint: #E9CAEC; --char: #1A151A; --paper: #D8D4D8; }
+print-canvas[data-hue="green"]  { --hue: #2FD485; --deep: #002613; --tint: #B6E2C6; --char: #131915; --paper: #D2D7D4; }
+print-canvas[data-hue="yellow"] { --hue: #F4E40C; --deep: #221F01; --tint: #DCD9A7; --char: #181811; --paper: #D6D6D1; }
+print-canvas[data-hue="blue"]   { --hue: #2B62AD; --deep: #011C43; --tint: #C3D8F5; --char: #14171D; --paper: #B7B4BB; }
+print-canvas[data-hue="orange"] { --hue: #D2611E; --deep: #351201; --tint: #F6CBB7; --char: #1C1613; --paper: #DAD4D2; }
+print-canvas[data-hue="cyan"]   { --hue: #12D9E6; --deep: #002326; --tint: #B2E0E3; --char: #11191A; --paper: #D1D7D8; }
+print-canvas[data-hue="teal"]   { --hue: #14767C; --deep: #012326; --tint: #C1DCDE; --char: #111919; --paper: #D1D7D8; }
+print-canvas[data-hue="pink"]   { --hue: #FC8CF9; --deep: #360236; --tint: #EEC7EC; --char: #1A151A; --paper: #D8D4D8; }
+print-canvas[data-hue="sepia"]  { --hue: #CBBDAA; --deep: #10110E; --tint: #CBBDAA; --char: #10110E; --paper: #CBBDAA; }
+/* tone.py takes hex, not variables: copy the sheet's row into its commands. */
+
+print-canvas { font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; font-synthesis: none; }
+print-canvas * { box-sizing: border-box; }
+
+/* ---- the title: one display face in capitals, fitted by its ink with /kit/lib/fit.js. Three voices, one a sheet:
+   .ttl-cut  Big Shoulders Stencil Display Black: a condensed stencil, its cuts plain at phone size
+   .ttl-s    Saira Extra Condensed Black: squared letters with rounded corners
+   .ttl      Anton, only worn (worn-3): the Impact voice
+   Each piece of a set takes a different voice.
+   Never a plain grotesk set crisp (Archivo is for small type only). ----
+   A stack WITHOUT data-size fits every line to the full measure at its own size (a short word comes out taller):
+   <div class="stack ttl" id="t" data-x="30" data-w="1020" data-y="30" data-gap="14"><span>LINE</span>...</div>
+   (data-x and data-y are the piece's margin M, here 30; data-w is 1080 - 2M)
+   data-gap 14 to 18 px (0.9 to 1.2% of the height): stacked lines nearly touch. */
+.ttl, .ttl > * { font-family: "Anton"; font-weight: 400; text-transform: uppercase; white-space: nowrap; }
+.ttl-cut, .ttl-cut > * { font-family: "BS Stencil"; font-weight: 900; text-transform: uppercase; white-space: nowrap; }
+.ttl-s, .ttl-s > * { font-family: "Saira XC"; font-weight: 900; text-transform: uppercase; white-space: nowrap; }
+.ttl, .ttl-cut, .ttl-s, .ttl-x { color: var(--hue); }   /* the lines inherit it: style="color:var(--char)" on the stack colours every line */
+/* Archivo at its narrowest: not a title voice (it reads as a plain grotesk); kept for old pieces */
+.ttl-x, .ttl-x > * { font-family: "Archivo"; font-stretch: 62%; font-weight: 900; text-transform: uppercase; white-space: nowrap; }
+/* a turned title: the column reads bottom to top. Give the box its run (width) and column (height) in sheet px and
+   place its bottom-left corner with left and top, on the margin:
+   style="left:var(--m); top:calc(1527px - var(--m)); width:calc(1527px - 2 * var(--m)); height:300px".
+   A stack inside it is placed in the box's own px, as if the box were a sheet lying on its side. */
+.up { position: absolute; transform-origin: 0 0; transform: rotate(-90deg); }
+/* Japanese as a second display word: a heavy gothic, set vertical */
+.jp-v { position: absolute; font-family: "Noto Sans JP"; font-weight: 900; writing-mode: vertical-rl; text-orientation: upright; line-height: 1; letter-spacing: 0.02em; white-space: nowrap; }
+
+/* ---- worn type: the edges chewed, and pinholes only in a band 2 to 4 px inside the edge, so the solid stays flat
+   (noise under 1.5 in its middle). one-hue-anime.js builds the filters. Strength 1 to 3; .worn is .worn-2. ---- */
+.worn, .worn-2 { filter: url(#oha-worn-2); }
+.worn-1 { filter: url(#oha-worn-1); } .worn-3 { filter: url(#oha-worn-3); }
+
+/* ---- small type: one voice in capitals, 22 px (20 to 28 px: a cap height of 1.3 to 1.8% of the width, the set's) ---- */
+.sm { position: absolute; font-family: "Archivo"; font-stretch: 100%; font-weight: 600; font-size: 22px; line-height: 1.2; letter-spacing: 0.04em; word-spacing: 0.08em; text-transform: uppercase; }
+.sm.mono { font-family: "JetBrains Mono"; font-weight: 500; font-size: 21px; letter-spacing: 0.05em; }
+/* a synopsis: a justified block, set in the title's condensed voice at paragraph size */
+.para { position: absolute; font-family: "Archivo"; font-stretch: 75%; font-weight: 600; font-size: 21px; line-height: 1.16; letter-spacing: 0.01em; text-transform: uppercase; text-align: justify; hyphens: auto; }
+.sm.r, .para.r { text-align: right; }
+
+/* ---- the picture ---- */
+.pic { position: absolute; display: block; }                /* a printed picture or cut-out from tone.py: left, top, width */
+.ground { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }   /* tone.py grit, the size of the render */
+.box { position: absolute; overflow: hidden; }              /* a panel: the picture cropped inside it */
+.box > img { position: absolute; display: block; }
+.frame::after { content: ""; position: absolute; inset: 0; border: 3px solid currentColor; pointer-events: none; }
+/* a panel's 3 px keyline, painted over the picture: <div class="box frame" style="...;color:var(--char)"> */
+.rule-v { position: absolute; top: 0; bottom: 0; width: 9px; background: currentColor; }   /* a full-height rule */
+/* No wear layer over the sheet: the wear is the title's worn edges (.worn-1 to .worn-3) and the print's chewed ink */

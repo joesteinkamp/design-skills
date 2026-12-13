@@ -1,0 +1,71 @@
+/* Space-age style, loaded by a piece after /kit/lib/print.css as style.css (space-age.js rides along as style.js).
+   Inks the kit does not have, for the two sheets this style prints on. */
+
+/* Light ink on a dark sheet. The kit's .ink-press starves a solid until the sheet shows through: right for black on
+   paper, grey on black. These keep the solid at 82 to 100%, roughen the edge and leave a few pinholes. */
+.ink-knock { mix-blend-mode: normal; filter: url(#sa-knock); }              /* a bone wordmark or shape on black */
+.ink-knock-small { mix-blend-mode: normal; filter: url(#sa-knock-small); }   /* small bone type and line ornaments on black */
+
+/* Dark ink on paper that must stay a solid: a wordmark or a value. .ink-press mottles it into a rubber stamp. */
+.ink-solid { color: var(--ink); mix-blend-mode: multiply; filter: url(#sa-knock); }
+
+/* A wordmark fitted to its measure: <h1 data-fit="574"><span class="line">Space</span><span class="line">walk</span></h1> */
+.line { display: block; }
+
+/* A drawing over the piece in the second ink: an <svg class="draw ink"> the size of its parent. */
+.draw { left: 0; top: 0; overflow: visible; }
+
+/* IBM Plex Mono (SIL OFL 1.1, fonts/OFL-IBMPlexMono.txt), the TELETYPE press's face: style/new.mjs copies fonts/
+   into the piece. A typed document's mono, where JetBrains Mono at display size reads as a code editor. */
+@font-face { font-family: 'IBM Plex Mono'; src: url('fonts/IBMPlexMono-Regular.ttf') format('truetype'); font-weight: 400; font-display: block; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('fonts/IBMPlexMono-SemiBold.ttf') format('truetype'); font-weight: 600; font-display: block; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('fonts/IBMPlexMono-Bold.ttf') format('truetype'); font-weight: 700; font-display: block; }
+:root { --tty: 'IBM Plex Mono', monospace; }
+
+/* ---- The press (space-age.md, "The press"). One press per piece sets the wordmark's finish, the small type and the
+   form of the facts. Two pieces in one job never share a press: style/house.mjs checks. ---- */
+
+/* Wordmark and value finishes. On a dark sheet use them as they are; on paper add .on-paper (dark ink, multiplied). */
+.finish-worn  { filter: url(#sa-knock); }       /* LETTERPRESS: wood type worn in patches, a darker rim */
+.finish-clean { filter: url(#sa-clean); }       /* OFFSET: a solid, crisp edge, a hair of ink spread, the paper's tooth */
+.finish-typed { filter: url(#sa-typed); }       /* TELETYPE: a ribbon's weave, strikes of uneven weight, a hair of edge wobble */
+.on-paper { color: var(--ink); mix-blend-mode: multiply; }
+/* The same press prints the small type: every word in the first ink takes the press's finish, at its own scale
+   ("the texture filter on the headline only" read as a template). OFFSET's small type keeps .ink-knock-small / .ink. */
+.finish-worn-small  { filter: url(#sa-worn-small); }    /* LETTERPRESS small type: a bitten edge, uneven inking */
+.finish-typed-small { filter: url(#sa-typed-small); }   /* TELETYPE small type: struck, a hair uneven */
+
+/* OFFSET facts: a magazine's caption, written for this sheet: one or two sentences in one voice, then the frame number
+   and date as the credit on a line of its own. Sentence case, one weight, ragged right. No rule, no lead line, no grey. */
+.caption { font-family: var(--grot); font-weight: 400; font-stretch: 100%; font-size: 17px; line-height: 1.32;
+  letter-spacing: 0.004em; text-transform: none; white-space: normal; }
+.caption .id { display: block; margin-top: 0.55em; font-variant-numeric: tabular-nums; }   /* the credit, on its own line */
+
+/* LETTERPRESS facts: the bill: rows of a label and a figure between brass rules, a heavy rule over the first. */
+.bill { font-family: var(--grot); font-weight: 650; font-stretch: 88%; font-size: 17px; line-height: 1.2;
+  letter-spacing: 0.06em; text-transform: uppercase; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+.bill .row { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 9px 0 8px;
+  border-top: 1px solid currentColor; }
+.bill .row:first-child { border-top-width: 3.5px; }
+.bill .row:last-child { border-bottom: 1px solid currentColor; }
+.bill .fig { font-stretch: 62%; font-weight: 800; font-size: 1.45em; letter-spacing: 0.01em; line-height: 0.9; }
+
+/* TELETYPE facts: the transcript or the log as the record prints it: a time column, then the words, in the
+   record's own case. The speaker's name in capitals is the only emphasis. */
+.tty { font-family: var(--tty); font-weight: 400; font-size: 17px; line-height: 1.4; letter-spacing: 0;
+  text-transform: none; white-space: normal; }
+.tty .say { display: grid; grid-template-columns: var(--tcol, 10.5ch) 1fr; }
+.tty .say + .say { margin-top: 0.42em; }
+.tty .who { font-weight: 700; text-transform: uppercase; }
+.tty .head { font-weight: 400; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.7em; }
+/* A TELETYPE quote set as the wordmark: the words said, in the record's own case, 600, ragged, fitted by hand. */
+.quote { font-family: var(--tty); font-weight: 600; letter-spacing: -0.03em; line-height: 1.08; text-transform: none; white-space: nowrap; }
+
+/* One short line in a press's small face, where no facts block is wanted (a stamp's imprint, a slit's labels). */
+.sm-offset { font-family: var(--grot); font-weight: 450; font-stretch: 100%; letter-spacing: 0.004em; text-transform: none; }
+.sm-letterpress { font-family: var(--grot); font-weight: 650; font-stretch: 88%; letter-spacing: 0.06em; text-transform: uppercase; }
+.sm-teletype { font-family: var(--tty); font-weight: 400; letter-spacing: 0; text-transform: none; }
+
+/* A mono gives a hyphen, a comma or a full stop a whole letter's width, and at display size that leaves a hole:
+   wrap each in <span class="tuck"> inside a TELETYPE quote. */
+.quote .tuck { margin-inline: -0.2em; }

@@ -80,6 +80,15 @@ research-synthesizer → persona-creator → journey-mapper → design-spec-writ
 **Facilitation** — run the room
 - `figjam-workshop-prompt-creator` — FigJam board prompts and facilitation flow
 
+## Collected community skills
+
+Beyond the first-party skills above, [`catalog/`](./catalog) indexes design skills from across the ecosystem (GitHub,
+skills.sh, claude-plugins.dev, claudemarketplaces.com, awesome-lists, blogs, X and LinkedIn). There is a ranked, LLM-verified
+**best tier**, categorized by what each skill does (UI quality, design-system adherence, decks, video and motion, illustration, icons,
+3D and more), and a link-only **long tail**. Permissively licensed best-tier skills are vendored verbatim under
+[`collected/<category>/`](./collected), each with a `SOURCE.md` giving the upstream URL, the pinned commit and the license. Browse
+[`catalog/README.md`](./catalog/README.md) or open `catalog/index.html`. The pipeline that rebuilds it is in [`tools/`](./tools).
+
 ## Pipelines
 
 Pre-defined multi-skill flows live in [`pipelines/`](./pipelines). Each declares steps, dependencies, parallel groups, and entry points so you can join at the right stage.

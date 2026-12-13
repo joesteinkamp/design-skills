@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-fonts="">          <!-- the hand is bundled in fonts/ (second-world.css), so the kit loads no face -->
+<head>
+<meta charset="utf-8">
+<title>poster</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<link rel="stylesheet" href="second-world.css">
+<script src="second-world.js"></script>
+<style>
+  /* A box of parts, not a layout. Copy second-world.css, second-world.js and fonts/ beside this file (piece.html).
+     Nothing below has a place yet: the caption's place comes from this page's own drawing (second-world.py read
+     prints the bare paper beside it, as shares of the sheet). This sheet's own values go here. */
+</style>
+</head>
+<body>
+<!-- The sheet: w and h are the test sheet's, the set's 3:4 shape, kept so a blind round compares like with like.
+     It is not part of the look: for another shape, give w and h its proportions (the short side 1080) and the same
+     W:H to second-world.py (--sheet). The ground only shows if the page fails to load: the page covers the sheet. -->
+<print-canvas w="1080" h="1440" ground="#F2EAD8" ground-texture="flat">
+
+  <!-- 1. THE PAGE: the photograph, its edge, the paper and the pen drawing, made by second-world.py (photo, stage,
+       world), checked with read and fixed with fix. Never a second picture, never a frame. -->
+  <img class="world" data-step="1" src="pic/world.png" alt="">
+
+  <!-- 2. THE CAPTION, the only type: one short sentence in sentence case, ending in a full stop, in 1 to 4 lines of
+       2 to 4 words. left and top (% of the sheet's width and height) are its first line's start, in the bare paper
+       beside the person, 10 to 18% of the short side from them, never centred under the drawing, its last line at
+       least 15% of the height above the bottom. --tilt turns it about its left end (0 to 18 deg); --x and --pitch
+       as the css. A line's indent: <span class="in"></span> at its start. data-stroke="line" or "all",
+       data-rise, data-weight: the felt-tip stroke under it (second-world.js). -->
+  <div class="hand ink" data-step="4" data-seed="1" data-stroke="line" data-rise="5"
+       style="left:00%; top:00%; --tilt:4deg">First line<br><span class="in"></span>second line.</div>
+
+</print-canvas>
+</body>
+</html>

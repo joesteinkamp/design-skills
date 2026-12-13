@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "pptx-nova-tabler-icon-pack-manifest/v2",
+  "purpose": "Offline passive SVG icon data in plain-text UTF-8 TSV files; not executable code.",
+  "source": {
+    "repository": "https://github.com/tabler/tabler-icons",
+    "version": "3.53.0"
+  },
+  "storage": {
+    "format": "split-tsv",
+    "encoding": "utf-8",
+    "compression": "none",
+    "schemaVersion": "pptx-nova-tabler-icon-pack/v2"
+  },
+  "files": {
+    "catalog": {
+      "file": "tabler-icons.catalog.tsv",
+      "byteLength": 727104,
+      "sha256": "f2ba5f364d3518c4f1d243f030a666f62236b812124b9b7d2ee558bb40a588d5"
+    },
+    "outline": {
+      "file": "tabler-icons.outline.tsv",
+      "byteLength": 1327786,
+      "sha256": "e791fda8d51b21b220b802d01bdd16b3089da125cea67cac3dbdaabb2177afad"
+    },
+    "filled": {
+      "file": "tabler-icons.filled.tsv",
+      "byteLength": 509110,
+      "sha256": "ff189272d8783714f23727a60641b067f8a875c7278d244337ed5e51dc786a10"
+    }
+  },
+  "canonical": {
+    "schemaVersion": "pptx-nova-tabler-icon-pack/v1",
+    "byteLength": 2563806,
+    "sha256": "a70fcdf3989901e6247583a4195e5ffeeed080e0849e20b4d4be6c3f32a50f2c",
+    "iconCount": 6563,
+    "counts": {
+      "outline": 5509,
+      "filled": 1054
+    }
+  },
+  "license": {
+    "spdx": "MIT",
+    "file": "icon-license",
+    "sha256": "b740a1d46122672da62833e97f7e7c8a13fa85cbc7445b584b297cc00dde93db"
+  },
+  "sample": {
+    "style": "outline",
+    "name": "presentation",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 4l18 0\"/><path d=\"M4 4v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-10\"/><path d=\"M12 16l0 4\"/><path d=\"M9 20l6 0\"/><path d=\"M8 12l3 -3l2 2l3 -3\"/></svg>"
+  }
+}

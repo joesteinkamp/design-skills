@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-fonts="archivo geist">        <!-- geist only for the light numerals -->
+<head>
+<meta charset="utf-8">
+<title>poster</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<script src="/kit/lib/fit.js"></script>
+<link rel="stylesheet" href="bitmap-editorial.css">
+<script src="bitmap-editorial.js"></script>
+<style>
+  /* A box of parts, not a layout. The sheet is 1080 x 1350. Nothing below has its place yet: bitmap-editorial.md's
+     steps decide. Keep ONE grid, ONE headline voice, ONE second layer, ONE or TWO lights and at most ONE mark family;
+     delete the rest. Positions are px on the canvas. Layers, bottom to top, in this order: paper, tint shape, second
+     layer, picture, bloom, grid, headline, marks, small type, the sheet's wear, grain. */
+  .pic { position: absolute; display: block; }
+</style>
+</head>
+<body>
+<!-- THE SHEET: one tint class (salmon | teal | pink | mint | red); add "wash" and put the wash hex in ground for a
+     tinted paper (teal #E7F5F5, pink #F4EEF2, mint #E2E8E6, salmon #F7EFEB). On white, ground is #FDFDFC. -->
+<print-canvas class="teal" w="1080" h="1350" ground="#FDFDFC" ground-texture="flat">
+
+  <!-- 1 THE TINT SHAPE (optional): a graded panel (the sheet's or the headline's full height, strong at its foot),
+       a soft disc behind the picture, or a flat disc behind a black cut-out.
+  <div class="panel" style="left:0px;top:0px;width:220px;height:1350px;--from:to top;--fade:0.1"></div>
+  <div class="disc soft" style="left:0px;top:0px;width:380px;height:380px"></div>
+  -->
+
+  <!-- 2 THE SECOND LAYER (one): a second picture in one to four grid cells, printed by bitmap.py like the main one
+       (never continuous tone), each cell its own crop; or a block of small text or code set behind the picture.
+  <img class="pic" src="pic/second.png" style="left:0px;top:0px;width:270px;height:270px">
+  -->
+
+  <!-- 3 THE PICTURE: bitmap.py's PNG (transparent paper, grain on, --ink the tint's picture ink), at the size it was
+       made for (its 2x px / 2), running off the edges, or standing on its own plain ground.
+  <img class="pic" data-step="1" src="pic/main.png" style="left:0px;top:0px;width:0px;height:0px">
+  -->
+
+  <!-- 4 THE BLOOM (one light; the others are classes below): grain light over the picture behind the subject.
+  <be-bloom w="520" h="520" a="0.8" seed="9" style="left:0px;top:0px"></be-bloom>
+  -->
+
+  <!-- 5 THE GRID, over the picture, multiplied: keep ONE. Lines run edge to edge, across the picture and through the
+       small type; never cut round a block. Over a dark full-bleed photo: blend="normal" and a light color.
+  <be-grid kind="paper" cell="90" marks="2"></be-grid>                                  graph paper, 12 squares across
+  <be-grid kind="module" cols="4" rows="4" margin="34" pair="10"></be-grid>             quarters, inner lines doubled
+  <be-grid kind="parts" xs="0.2,0.4,0.6,0.8" ys="0.2,0.4,0.6,0.8" dash="14 4 2 4"></be-grid>   fifths, dash-dot
+  -->
+
+  <!-- 6 THE HEADLINE: ONE voice (bitmap-editorial.md, step 1), crossing the picture or its tint shape, worn.
+       Capitals and numerals: ink-clean, with a <be-wear> exactly over its box, both inside one <div class="worn">
+       (numerals: share 0.02 to 0.04). Two lines of different lengths: two .fit spans, one per line (a .stack tracks
+       both to one width). Its own seed on every sheet. Pixel capitals may take halo; a script word takes smear
+       (add "red" after ink-clean for a red one).
+  <div class="worn">
+    <span class="fit h-cond ink-clean" data-x="0" data-w="0" data-y="0" data-step="3">WORD</span>
+    <span class="fit h-cond ink-clean" data-x="0" data-w="0" data-y="0" data-step="3">WORDS</span>
+    <be-wear w="0" h="0" share="0.08" scratch="2" seed="3" style="left:0px;top:0px"></be-wear>
+  </div>
+  <span class="script smear ink-clean red" style="position:absolute;left:0;top:0;font-size:0px" data-step="3">Word</span>
+  -->
+
+  <!-- 7 THE ONE MARK FAMILY (optional): over the picture, never alone in an empty field, worn or dragged:
+  <print-orn name="arrow" dir="ne" size="160" class="ink-clean" style="left:0px;top:0px" data-step="5"></print-orn>
+  <print-orn name="crosshair" kind="ring" size="300" stroke="3" class="ink-clean red smear" style="left:0px;top:0px" data-step="5"></print-orn>
+  -->
+
+  <!-- 8 THE SMALL BLOCKS, 5 to 10, 19 px on a 1.35 pitch, over the grid: lines run through them. One or more on the
+       picture (on its lights; white on its darks with class "rev knock", never ink-clean). Blocks at the margin start
+       on the margin line; the rest sit at their own distances from the lines. The paragraph's setting (.just, .mid,
+       plain, .pix) changes from sheet to sheet. The date: one form, its ordinal raised.
+  <div class="label wide ink-clean" style="left:0px;top:0px" data-step="4">Label</div>
+  <div class="label ink-clean" style="right:0px;top:0px;text-align:right" data-step="4">21<sup class="ord">st</sup> March, 2027</div>
+  <p class="txt just ink-clean" style="left:0px;top:0px;width:0px" data-step="4">Twenty-five to forty words in the designer's own voice.</p>
+  <div class="brackets label caps ink-clean" style="left:0px;top:0px" data-step="4">ONE PHRASE.</div>
+  -->
+
+  <!-- 9 THE SHEET'S WEAR, after the small type: a few of its letters break too.
+  <be-wear w="1080" h="1350" share="0.01" scratch="2" seed="21" style="left:0px;top:0px"></be-wear>
+  -->
+
+  <!-- 10 THE GRAIN, last child: one fine grain over everything.
+  <be-grain amount="12" size="1.5"></be-grain>
+  -->
+</print-canvas>
+</body>
+</html>

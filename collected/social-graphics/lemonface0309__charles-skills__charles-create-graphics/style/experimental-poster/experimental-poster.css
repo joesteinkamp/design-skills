@@ -1,0 +1,108 @@
+/* Experimental poster: the palette and the voices of type. Sizes are CSS px on the template's 810-wide canvas;
+   experimental-poster.md gives every size as a share of the width, so the look carries to any sheet.
+   One face from the kit: <html data-fonts="archivo">. Archivo's cap height is 0.686 em, so cap % of the width =
+   font-size x 0.686 / sheet width.
+   The picture is ONE PNG from treat.py, and the only place texture lives. Flats are flat fills; the type is clean.
+   Nothing here lays grain, a gradient, a shadow, a glow or a rough ink edge on the sheet. */
+:root {
+  /* ---- grounds: one per piece ---- */
+  /* dark grounds are charcoal, L 0.26 to 0.35, never #000 (03, 09, 15, 21, 23, 27, 37, 43, 48) */
+  --charcoal: #2A2A2A;        /* oklch(0.285 0.000 0) */
+  --charcoal-warm: #2D2B25;   /* oklch(0.288 0.010 86) */
+  --charcoal-cool: #2F3638;   /* oklch(0.326 0.010 219) */
+  --charcoal-teal: #2E3D3D;   /* oklch(0.348 0.020 192) */
+  --graphite: #3F3E3E;        /* oklch(0.365 0.001 346): a grey ground, 17 */
+  /* pale grounds: white (7 of 18) or white tinted toward the piece's hue (11 of 18) */
+  --white: #FFFFFF;
+  --paper-warm: #FEFDF7;      /* oklch(0.993 0.008 102) */
+  --paper-mint: #F0FEFD;      /* oklch(0.987 0.015 190) */
+  --paper-ice: #EDFDFB;       /* oklch(0.982 0.017 188) */
+  --paper-pink: #FCF4F4;      /* oklch(0.974 0.008 20) */
+  --mint-pale: #DCF1ED;       /* oklch(0.942 0.023 181) */
+  --grey-pale: #E4E2E0;       /* oklch(0.914 0.003 74) */
+  --grey-cool: #E4E8E9;       /* oklch(0.928 0.005 222) */
+  --grey-blue: #D2E0E1;       /* oklch(0.897 0.016 200) */
+  --grey-warm: #D0CECC;       /* oklch(0.853 0.003 51) */
+  --mauve-grey: #C6BCBE;      /* oklch(0.804 0.013 0) */
+  --skin: #CFB5A6;            /* oklch(0.791 0.037 52) */
+
+  /* ---- the one hue: choose ONE family per piece, for a colour ground, a flat part or the type ---- */
+  --red: #E1001E;             /* oklch(0.573 0.233 26)  the set's red: grounds 11, 31; stars 01, 04 */
+  --red-deep: #A0072F;        /* oklch(0.450 0.177 17)  16 */
+  --red-dark: #B9061A;        /* oklch(0.496 0.199 26)  28 */
+  --wine: #401223;            /* oklch(0.264 0.075 1)   24, a dark ground in the red family */
+  --pink: #DD4F77;            /* oklch(0.630 0.180 7)   35 */
+  --pink-hot: #D54F84;        /* oklch(0.621 0.175 359) 15 */
+  --lemon: #FCFF0C;           /* oklch(0.965 0.211 111) 05 */
+  --lemon-soft: #FCFE6A;      /* oklch(0.969 0.168 110) 37 */
+  --cyan: #56FDF7;            /* oklch(0.909 0.136 191) 10 */
+  --sky: #36A3D5;             /* oklch(0.676 0.121 233) 38 */
+  --ultramarine: #03089D;     /* oklch(0.321 0.214 265) 45 */
+  --mint: #71F5D7;            /* oklch(0.888 0.125 176) 49 */
+  --mint-deep: #60D6B0;       /* oklch(0.798 0.121 169) 40 */
+  --green: #59B44C;           /* oklch(0.691 0.166 141) 19 */
+
+  /* ---- ink ---- */
+  --ink: #1F1E1E;             /* type on pale: near-black, L 0.23 (the kit refuses #000 type) */
+  --ink-white: #FFFFFF;       /* type on dark, on a colour ground or on a burned picture */
+}
+
+print-canvas { font-synthesis: none; }
+print-canvas * { box-sizing: border-box; }
+
+/* ---- the picture: one, from treat.py ---- */
+.ep-pic { position: absolute; display: block; object-fit: cover; }
+.ep-bleed { left: 0; top: 0; width: 100%; height: 100%; }
+
+/* ---- flat parts: none to three, never one added to have one; each one flat colour with a hard edge ---- */
+.ep-flat { position: absolute; }
+.ep-band { position: absolute; left: 0; width: 100%; }                 /* across the head or the foot */
+.ep-panel { position: absolute; }                                      /* a window or a block of colour */
+.ep-disc { position: absolute; border-radius: 50%; }
+.ep-ring { position: absolute; border-radius: 50%; border: 1px solid currentColor; }
+.ep-orn { position: absolute; display: block; line-height: 0; }        /* print-orn and print-barcode */
+.ep-orn svg { display: block; }
+
+/* ---- type: one family (Archivo), regular, set tight, leaded solid or tighter ---- */
+.ep { position: absolute; margin: 0; white-space: nowrap; font-family: "Archivo", sans-serif; font-stretch: 100%;
+      font-weight: 400; letter-spacing: 0; line-height: 0.9; font-kerning: normal; }
+/* the line of feeling at display size: REGULAR (6 of 10 tagged lines; 1 medium, 3 bold at giant or stacked sizes).
+   Archivo 360 has Helvetica Neue Regular's stem (0.12 of the cap); 500 is Helvetica Neue Medium's (0.16).
+   Tight, never fused: the set's lines run from 0 (35's capitals) to -0.08 em (28's lower case at cap 4.9 to 6.7% W,
+   34's capitals at 4.6%) against Archivo, measured by the gaps between their letters. Under cap 4% W the
+   copy's H.264 pass closes a gap under 1 px: round 1's three lines at -0.08 em (cap 2.0 to 2.8% W) fused ("tracked so
+   tight the letters fuse"), so .ep-head is -0.04 em and .ep-tight (-0.08) is for lines at cap 4% W or more.
+   A critic on an earlier piece: "a heavier regular grotesk with default tracking and open spacing": never 0. */
+.ep-head { font-weight: 360; letter-spacing: -0.04em; line-height: 0.86; }
+.ep-bold { font-weight: 700; letter-spacing: -0.04em; }
+/* a giant word, one line or one word, reaching within 3% of a trim or off it: bold at normal width (21, 43, 44; 13's
+   deboss), regular for a line of words (.ep-giant.ep-reg: 29, 33, 35), condensed on 2 of 10 only (.ep-giant.ep-cond:
+   05, 32). Round 1's critic on a bold condensed giant word: "the designer's big words are regular-weight wide caps" */
+.ep-giant { font-weight: 700; font-stretch: 100%; letter-spacing: -0.03em; line-height: 0.76; }
+.ep-giant.ep-reg { font-weight: 360; }
+.ep-giant.ep-cond { font-weight: 800; font-stretch: 68%; letter-spacing: -0.01em; line-height: 0.74; }
+/* stacked capitals: lines 9 to 16% of the cap height apart (11, 23, 43) or touching (33, 38) */
+.ep-stack { text-transform: uppercase; line-height: 0.76; letter-spacing: -0.04em; }   /* add .ep-tight at cap 4% W or more */
+.ep-stack.touch { line-height: 0.69; }
+/* lines at cap 4% W or more only: 28's lower case, 34's capitals (-0.08 em against Archivo) */
+.ep.ep-tight { letter-spacing: -0.08em; }
+/* small type: the whisper and the facts, regular, never spaced out */
+.ep-small { font-weight: 400; line-height: 1; }
+.ep-light { font-weight: 300; }
+.ep-caps { text-transform: uppercase; }
+/* up a side: reads upward; place it by its bottom-left corner */
+.ep-turn { transform: rotate(-90deg); transform-origin: 0 0; }
+
+/* ---- the credits row: 2 to 5 cells, label over value; bare on 27 of the 41 rows, split by 1 px bars on 14 ----
+   Set solid: the value's baseline 1.1 to 1.4 cap heights below the label's (11: 1.10, 19: 1.33, 29: 1.36), its
+   capitals almost touching the label's baseline. line-height 0.9 with no gap is 1.31 (a critic on an earlier piece:
+   "open leading"; check.py's row_pitch). */
+.ep-row { position: absolute; display: flex; align-items: flex-start; margin: 0; font-family: "Archivo", sans-serif;
+          font-stretch: 100%; letter-spacing: 0; line-height: 0.9; white-space: nowrap; }
+.ep-cell { display: flex; flex-direction: column; gap: 0; padding: 0 0.6em; border-left: 1px solid currentColor; }
+.ep-cell:first-child { padding-left: 0; border-left: 0; }
+.ep-cell:last-child { padding-right: 0; }    /* so the row's ink ends at its trim distance */
+.ep-cell b { font-weight: 400; }             /* the label: regular */
+.ep-cell span { font-weight: 300; }          /* the value: light */
+.ep-row.bare .ep-cell { border-left: 0; padding: 0 1.1em 0 0; }   /* the row without bars (27 of the 41) */
+.ep-row.bare .ep-cell:last-child { padding-right: 0; }

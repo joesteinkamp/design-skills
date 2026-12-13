@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-fonts="newsreader" data-seed="4">
+<head>
+<meta charset="utf-8">
+<title>stamp</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<style>
+  /* A PLATE stamp (the stamp reference, "The issue"): a colour plate in a keyline. One stamp on its ground. The canvas is 1080 x 1350; every size below is in those px.
+     The stamp is 600 x 900 (37% of the canvas). Margin of bare paper inside the teeth: 34 px.
+     Type hangs from the frame's corners (class "hang" + tl, tr, bl, br, tc or bc). Nothing here is a layout to keep:
+     place the picture, render, read the "bare paper at the frame's corners" line, and give each block the corner
+     that is empty. When no corner is empty, give the type a band: shorten .picture to 70 to 80% of the frame's height
+     and add <div class="band ink-clean" style="top: ...px"></div> under it. Layers are marked data-step (1 picture, 2 colour, 3 headline, 4 small type, 5 ornaments,
+     6 texture): `render --steps` writes one image per step. */
+  :root { --ink: oklch(0.21 0.025 70); --ground: #0c0b0a; }
+  #stamp { left: 240px; top: 225px; --inset: 56px; }
+  .keyline { left: 34px; top: 34px; width: 532px; height: 832px; opacity: 0.7; }
+  .picture { left: 35px; top: 35px; width: 530px; height: 830px; overflow: hidden; }
+
+  .title { font-size: 58px; line-height: 0.99; letter-spacing: -0.022em; font-variation-settings: "opsz" 72; }
+  .value { font-size: 66px; line-height: 0.8; letter-spacing: -0.02em; font-variation-settings: "opsz" 72; }
+  .value sup { font-size: 0.48em; vertical-align: 0.74em; margin-left: 0.05em; line-height: 0; }
+  .tiny { font-size: 12.5px; line-height: 1.6; letter-spacing: 0.24em; font-variation-settings: "opsz" 8; font-weight: 500; }
+  .tiny .rule { width: 22px; margin-bottom: 12px; }
+  .hang.tr .tiny .rule, .hang.br .tiny .rule { margin-left: auto; margin-right: 0.26em; }
+  .band { left: 34px; right: 34px; border-top: 1px solid currentColor; opacity: 0.7; }
+  .imprint { bottom: 10px; font-size: 12px; letter-spacing: 0.2em; font-variation-settings: "opsz" 8; font-weight: 500; opacity: 0.85; }
+  .imprint.l { left: 35px; } .imprint.r { right: 35px; margin-right: -0.2em; }
+</style>
+</head>
+<body>
+<print-canvas w="1080" h="1350" ground="var(--ground)">
+  <print-stamp id="stamp" w="600" h="900" perf="30" hole="0.58" paper="#F3EAD9" shadow="none" offset="3 2">
+    <div class="picture" data-step="1" data-layer="picture">
+      <!-- <img class="plate" src="pic/plate.png" alt="" data-focus="0.5 0.5" data-zoom="1.5" data-at="50% 62%"> -->
+    </div>
+    <div class="keyline ink-clean" data-step="5" data-layer="ornaments"></div>
+    <div class="hang tl">
+      <h1 class="title serif ink" data-step="3" data-layer="headline">Two<br>words</h1>
+      <p class="tiny serif ink caps" data-step="4" data-layer="small"><span class="rule"></span>What is<br>in the<br>picture</p>
+    </div>
+    <div class="hang tr">
+      <div class="value serif ink lining" data-step="3" data-layer="headline">27<sup>¢</sup></div>
+      <p class="tiny serif ink caps" data-step="4" data-layer="small">Postage</p>
+    </div>
+    <p class="imprint l serif ink caps" data-step="4" data-layer="small">Its maker</p>
+    <p class="imprint r serif ink caps" data-step="4" data-layer="small">Place, year</p>
+  </print-stamp>
+  <print-grain amount="0.05" size="1" data-step="6" data-layer="texture"></print-grain>
+</print-canvas>
+</body>
+</html>

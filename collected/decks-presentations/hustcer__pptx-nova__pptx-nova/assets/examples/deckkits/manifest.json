@@ -1,0 +1,2171 @@
+{
+  "schemaVersion": "pptx-nova-deckkit-examples/v1",
+  "description": "Committed user-facing DeckKit showcase decks for pptx-nova.",
+  "updateCommand": "just deckkit-examples",
+  "checkCommand": "just deckkit-examples check",
+  "source": {
+    "visualIndex": "pptx-nova/benchmarks/visual/index.json",
+    "deckkitCatalog": "pptx-nova/assets/deckkits/catalog.json"
+  },
+  "contactSheet": {
+    "format": "webp",
+    "quality": 86,
+    "source": "xdoc contact-sheet.png converted with cwebp or ImageMagick"
+  },
+  "examples": [
+    {
+      "id": "consulting-dark",
+      "deckkit": "consulting-dark",
+      "caseId": "consulting-dark.golden-roadshow",
+      "kind": "golden",
+      "readiness": "production",
+      "version": "2.3.0",
+      "title": "A clearer path from signal to scale",
+      "bestFor": [
+        "roadshow",
+        "investor update",
+        "executive consulting",
+        "技术路演",
+        "product-platform",
+        "engineering-platform"
+      ],
+      "defaultFor": [],
+      "files": {
+        "deck": {
+          "path": "consulting-dark/deck.pptx",
+          "bytes": 34627,
+          "sha256": "05d6c2c0ce87421112ad538cb4fadee3294fb6c1dffff56033652fc27b105bd0"
+        },
+        "contactSheet": {
+          "path": "consulting-dark/contact-sheet.webp",
+          "bytes": 608160,
+          "sha256": "eccc5673f08bb6dba5cd130276f6d78d98842f9d9d2937c6e268a7e70b0fa509",
+          "quality": 86
+        },
+        "content": {
+          "path": "consulting-dark/content.json",
+          "bytes": 11373,
+          "sha256": "050fa1de3a268a83847ef6852fdf650939e3b8bdf9ae01fa856bedddd5780458"
+        },
+        "brief": {
+          "path": "consulting-dark/brief.md",
+          "bytes": 745,
+          "sha256": "990b3e71cf9ce3a9c26741c9212a6ff4c34b35227bacd09274e427507153c7bd"
+        },
+        "summary": {
+          "path": "consulting-dark/summary.json",
+          "bytes": 2786,
+          "sha256": "32e992a74accd856b67e8f20c1770f8345afe9e44e175c192d4d151f54f68e30"
+        }
+      },
+      "validation": {
+        "valid": true,
+        "errors": 0,
+        "warnings": 0,
+        "fitDiagnostics": 0,
+        "blockingFitDiagnostics": 0
+      },
+      "patch": {
+        "schemaVersion": "pptx-patch/v1",
+        "ops": 1009
+      },
+      "vision": {
+        "status": "success",
+        "slideCount": 10,
+        "issueCount": 0,
+        "autoFixable": 0,
+        "bySeverity": {
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "lowBuckets": {
+          "total": 0,
+          "styleAllowed": 0,
+          "baselineKnown": 0,
+          "new": 0,
+          "changed": 0,
+          "resolved": 0,
+          "reviewable": 0,
+          "baselineUnavailable": false,
+          "baselineUpdated": false
+        },
+        "lowByFamily": {},
+        "newLowByFamily": {},
+        "changedLowByFamily": {},
+        "baseline": {
+          "schemaVersion": "pptx-nova-vision-baseline/v1",
+          "fingerprintVersion": "pptx-nova-vision-fingerprint/v1",
+          "path": "pptx-nova/benchmarks/visual/baselines/consulting-dark.golden-roadshow.vision-baseline.json",
+          "available": true,
+          "issueCount": 0
+        },
+        "stylePolicy": {
+          "schemaVersion": "pptx-nova-vision-style-policy/v1",
+          "source": "catalog.qualityProfile",
+          "minFontPt": 10,
+          "labelFontPt": 10,
+          "sourceFontPt": 10,
+          "note": "Contract-driven typography with a 10pt floor; actual render review remains required."
+        },
+        "newLowSamples": [],
+        "changedLowSamples": [],
+        "resolvedLowSamples": []
+      }
+    },
+    {
+      "id": "mckinsey-blue",
+      "deckkit": "mckinsey-blue",
+      "caseId": "mckinsey-blue.golden-loyalty",
+      "kind": "golden",
+      "readiness": "production",
+      "version": "2.1.0",
+      "title": "Kimsoong Customer Loyalty Programme",
+      "bestFor": [
+        "customer strategy",
+        "loyalty programme",
+        "executive consulting",
+        "McKinsey-style management deck"
+      ],
+      "defaultFor": [
+        "McKinsey-style consulting",
+        "customer loyalty strategy",
+        "management briefing"
+      ],
+      "files": {
+        "deck": {
+          "path": "mckinsey-blue/deck.pptx",
+          "bytes": 52739,
+          "sha256": "fc4a1df3657e4bb78f9efc5ce3bcad37c17b9e1a6eb9414f78acadf7789fdfdc"
+        },
+        "contactSheet": {
+          "path": "mckinsey-blue/contact-sheet.webp",
+          "bytes": 799726,
+          "sha256": "2ecc6811c3b9a7f2806da1326be328e4754eda4bfedda711d65c77d46a0e70fb",
+          "quality": 86
+        },
+        "content": {
+          "path": "mckinsey-blue/content.json",
+          "bytes": 20657,
+          "sha256": "c2d43d7bba39c7c05776c64ccf6060dd75334f1da0a23580512ad6095686344c"
+        },
+        "brief": {
+          "path": "mckinsey-blue/brief.md",
+          "bytes": 742,
+          "sha256": "1b409870133558dc2ee10af018c4e062613d0d8f0a3eccbe18ba78382a7b0f15"
+        },
+        "summary": {
+          "path": "mckinsey-blue/summary.json",
+          "bytes": 2770,
+          "sha256": "e0728450bb987e54712a20ebbcfde6f316cc52df88a07abb409434cf4203e3cc"
+        }
+      },
+      "validation": {
+        "valid": true,
+        "errors": 0,
+        "warnings": 0,
+        "fitDiagnostics": 0,
+        "blockingFitDiagnostics": 0
+      },
+      "patch": {
+        "schemaVersion": "pptx-patch/v1",
+        "ops": 1661
+      },
+      "vision": {
+        "status": "success",
+        "slideCount": 8,
+        "issueCount": 0,
+        "autoFixable": 0,
+        "bySeverity": {
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "lowBuckets": {
+          "total": 0,
+          "styleAllowed": 0,
+          "baselineKnown": 0,
+          "new": 0,
+          "changed": 0,
+          "resolved": 0,
+          "reviewable": 0,
+          "baselineUnavailable": false,
+          "baselineUpdated": false
+        },
+        "lowByFamily": {},
+        "newLowByFamily": {},
+        "changedLowByFamily": {},
+        "baseline": {
+          "schemaVersion": "pptx-nova-vision-baseline/v1",
+          "fingerprintVersion": "pptx-nova-vision-fingerprint/v1",
+          "path": "pptx-nova/benchmarks/visual/baselines/mckinsey-blue.golden-loyalty.vision-baseline.json",
+          "available": true,
+          "issueCount": 0
+        },
+        "stylePolicy": {
+          "schemaVersion": "pptx-nova-vision-style-policy/v1",
+          "source": "catalog.qualityProfile",
+          "minFontPt": 10,
+          "labelFontPt": 10,
+          "sourceFontPt": 10,
+          "note": "Contract-driven typography with a 10pt floor; actual render review remains required."
+        },
+        "newLowSamples": [],
+        "changedLowSamples": [],
+        "resolvedLowSamples": []
+      }
+    },
+    {
+      "id": "swiss-grid",
+      "deckkit": "swiss-grid",
+      "caseId": "swiss-grid.golden-lecture",
+      "kind": "golden",
+      "readiness": "production",
+      "version": "2.1.0",
+      "title": "网格系统",
+      "bestFor": [
+        "design education",
+        "typography lecture",
+        "visual design history",
+        "editorial systems",
+        "minimal comparison tables",
+        "Swiss-style presentation"
+      ],
+      "defaultFor": [],
+      "files": {
+        "deck": {
+          "path": "swiss-grid/deck.pptx",
+          "bytes": 53217,
+          "sha256": "9a02fdcdf541c37f8ed413ae6de40aabbcde43679cfe8caf72cb4c7a84b26b0e"
+        },
+        "contactSheet": {
+          "path": "swiss-grid/contact-sheet.webp",
+          "bytes": 725156,
+          "sha256": "c554b714e8f4fa29f5f80969d9611471e76fda23a95e690f1d378125a72d4627",
+          "quality": 86
+        },
+        "content": {
+          "path": "swiss-grid/content.json",
+          "bytes": 18533,
+          "sha256": "888abb74bf3d1913c1f267e750eb0e33cb23555971fbfae7db3f9679421c2ca8"
+        },
+        "brief": {
+          "path": "swiss-grid/brief.md",
+          "bytes": 736,
+          "sha256": "d9f07b8e6114c9791b46be3f364e597c74bf21dcef1dba01754ab58ef79b6efb"
+        },
+        "summary": {
+          "path": "swiss-grid/summary.json",
+          "bytes": 2730,
+          "sha256": "03f0cdf8290831ae3232147d2786c62621ac39f96a3e652a93fc03ccc52cf0d0"
+        }
+      },
+      "validation": {
+        "valid": true,
+        "errors": 0,
+        "warnings": 0,
+        "fitDiagnostics": 0,
+        "blockingFitDiagnostics": 0
+      },
+      "patch": {
+        "schemaVersion": "pptx-patch/v1",
+        "ops": 1912
+      },
+      "vision": {
+        "status": "success",
+        "slideCount": 15,
+        "issueCount": 0,
+        "autoFixable": 0,
+        "bySeverity": {
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "lowBuckets": {
+          "total": 0,
+          "styleAllowed": 0,
+          "baselineKnown": 0,
+          "new": 0,
+          "changed": 0,
+          "resolved": 0,
+          "reviewable": 0,
+          "baselineUnavailable": false,
+          "baselineUpdated": false
+        },
+        "lowByFamily": {},
+        "newLowByFamily": {},
+        "changedLowByFamily": {},
+        "baseline": {
+          "schemaVersion": "pptx-nova-vision-baseline/v1",
+          "fingerprintVersion": "pptx-nova-vision-fingerprint/v1",
+          "path": "pptx-nova/benchmarks/visual/baselines/swiss-grid.golden-lecture.vision-baseline.json",
+          "available": true,
+          "issueCount": 0
+        },
+        "stylePolicy": {
+          "schemaVersion": "pptx-nova-vision-style-policy/v1",
+          "source": "catalog.qualityProfile",
+          "minFontPt": 10,
+          "labelFontPt": 10,
+          "sourceFontPt": 10,
+          "note": "Contract-driven typography with a 10pt floor; actual render review remains required."
+        },
+        "newLowSamples": [],
+        "changedLowSamples": [],
+        "resolvedLowSamples": []
+      }
+    },
+    {
+      "id": "broadside",
+      "deckkit": "broadside",
+      "caseId": "broadside.golden-html",
+      "kind": "golden",
+      "readiness": "production",
+      "version": "2.1.0",
+      "title": "public ideas made real",
+      "bestFor": [
+        "brand manifesto",
+        "founder vision deck",
+        "magazine or cultural pitch",
+        "design talk",
+        "bilingual EN/CN editorial deck",
+        "campaign launch",
+        "product-platform"
+      ],
+      "defaultFor": [],
+      "files": {
+        "deck": {
+          "path": "broadside/deck.pptx",
+          "bytes": 42815,
+          "sha256": "72e119aae3ff10bc3f237b87f8e50c9a0b12323463957b6f9cb531b1a6d083dc"
+        },
+        "contactSheet": {
+          "path": "broadside/contact-sheet.webp",
+          "bytes": 553824,
+          "sha256": "8806f2233f6771d8c357b7d257b4ebfa0ca8ca0e7497f8f25750c9bf4a34eff5",
+          "quality": 86
+        },
+        "content": {
+          "path": "broadside/content.json",
+          "bytes": 10033,
+          "sha256": "9e63fdc4587e28672e903ca32bb3682c3c55a2eda47a832344f50783aab3958c"
+        },
+        "brief": {
+          "path": "broadside/brief.md",
+          "bytes": 753,
+          "sha256": "74fd524d5fef0ebb11f467578ccb8ff037ccd32f9a6fde6bf932b748b0d552da"
+        },
+        "summary": {
+          "path": "broadside/summary.json",
+          "bytes": 2725,
+          "sha256": "c2813c2a96fe899c7a29f5107f84e9c6e94d476ebd5268f8199b9ee44c980ded"
+        }
+      },
+      "validation": {
+        "valid": true,
+        "errors": 0,
+        "warnings": 0,
+        "fitDiagnostics": 0,
+        "blockingFitDiagnostics": 0
+      },
+      "patch": {
+        "schemaVersion": "pptx-patch/v1",
+        "ops": 1162
+      },
+      "vision": {
+        "status": "success",
+        "slideCount": 16,
+        "issueCount": 0,
+        "autoFixable": 0,
+        "bySeverity": {
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "lowBuckets": {
+          "total": 0,
+          "styleAllowed": 0,
+          "baselineKnown": 0,
+          "new": 0,
+          "changed": 0,
+          "resolved": 0,
+          "reviewable": 0,
+          "baselineUnavailable": false,
+          "baselineUpdated": false
+        },
+        "lowByFamily": {},
+        "newLowByFamily": {},
+        "changedLowByFamily": {},
+        "baseline": {
+          "schemaVersion": "pptx-nova-vision-baseline/v1",
+          "fingerprintVersion": "pptx-nova-vision-fingerprint/v1",
+          "path": "pptx-nova/benchmarks/visual/baselines/broadside.golden-html.vision-baseline.json",
+          "available": true,
+          "issueCount": 0
+        },
+        "stylePolicy": {
+          "schemaVersion": "pptx-nova-vision-style-policy/v1",
+          "source": "catalog.qualityProfile",
+          "minFontPt": 10,
+          "labelFontPt": 10,
+          "sourceFontPt": 10,
+          "note": "Contract-driven typography with a 10pt floor; actual render review remains required."
+        },
+        "newLowSamples": [],
+        "changedLowSamples": [],
+        "resolvedLowSamples": []
+      }
+    },
+    {
+      "id": "cartesian",
+      "deckkit": "cartesian",
+      "caseId": "cartesian.golden-html",
+      "kind": "golden",
+      "readiness": "production",
+      "version": "2.1.0",
+      "title": "Cartesian",
+      "bestFor": [
+        "minimal strategy narrative",
+        "editorial business review",
+        "board discussion",
+        "research readout",
+        "quiet data presentation"
+      ],
+      "defaultFor": [],
+      "files": {
+        "deck": {
+          "path": "cartesian/deck.pptx",
+          "bytes": 29805,
+          "sha256": "eb72d29a05333c27f4b05fab99b908bc6b02cd9c4f373de5f83680a16a3ecbdb"
+        },
+        "contactSheet": {
+          "path": "cartesian/contact-sheet.webp",
+          "bytes": 306272,
+          "sha256": "376c27c45a24aad721a0d4fecf59081816b1b49c26476498ca1decc4a2d22349",
+          "quality": 86
+        },
+        "content": {
+          "path": "cartesian/content.json",
+          "bytes": 6121,
+          "sha256": "8902dfcfa334ebfc07ae6c9eb217649bf8c182312bb1bbaf36495c7e9d2cd6cd"
+        },
+        "brief": {
+          "path": "cartesian/brief.md",
+          "bytes": 709,
+          "sha256": "0271f69dc45fde99799b8f12e9637d44f7f79ca62214e46e09517bb99707d69d"
+        },
+        "summary": {
+          "path": "cartesian/summary.json",
+          "bytes": 2709,
+          "sha256": "848de4388fa22ee869797579db69e6deaa210723b34c06eaa003ac544977297c"
+        }
+      },
+      "validation": {
+        "valid": true,
+        "errors": 0,
+        "warnings": 0,
+        "fitDiagnostics": 0,
+        "blockingFitDiagnostics": 0
+      },
+      "patch": {
+        "schemaVersion": "pptx-patch/v1",
+        "ops": 464
+      },
+      "vision": {
+        "status": "success",
+        "slideCount": 10,
+        "issueCount": 0,
+        "autoFixable": 0,
+        "bySeverity": {
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "lowBuckets": {
+          "total": 0,
+          "styleAllowed": 0,
+          "baselineKnown": 0,
+          "new": 0,
+          "changed": 0,
+          "resolved": 0,
+          "reviewable": 0,
+          "baselineUnavailable": false,
+          "baselineUpdated": false
+        },
+        "lowByFamily": {},
+        "newLowByFamily": {},
+        "changedLowByFamily": {},
+        "baseline": {
+          "schemaVersion": "pptx-nova-vision-baseline/v1",
+          "fingerprintVersion": "pptx-nova-vision-fingerprint/v1",
+          "path": "pptx-nova/benchmarks/visual/baselines/cartesian.golden-html.vision-baseline.json",
+          "available": true,
+          "issueCount": 0
+        },
+        "stylePolicy": {
+          "schemaVersion": "pptx-nova-vision-style-policy/v1",
+          "source": "catalog.qualityProfile",
+          "minFontPt": 10,
+          "labelFontPt": 10,
+          "sourceFontPt": 10,
+          "note": "Contract-driven typography with a 10pt floor; actual render review remains required."
+        },
+        "newLowSamples": [],
+        "changedLowSamples": [],
+        "resolvedLowSamples": []
+      }
+    },
+    {
+      "id": "long-table",
+      "deckkit": "long-table",
+      "caseId": "long-table.golden-html",
+      "kind": "golden",
+      "readiness": "production",
+      "version": "2.1.0",
+      "title": "LONG TABLE",
+      "bestFor": [
+        "hospitality brand",
+        "food and beverage editorial deck",
+        "event series showcase",
+        "cultural supper club",
+        "lifestyle launch"
+      ],
+      "defaultFor": [],
+      "files": {
+        "deck": {
+          "path": "long-table/deck.pptx",
+          "bytes": 25550,
+          "sha256": "16ca7ed71de521d916489de91c97c7dec317cbb4c384963eb0527ff433cc5a5d"
+        },
+        "contactSheet": {
+          "path": "long-table/contact-sheet.webp",
+          "bytes": 484542,
+          "sha256": "31b8615271bc190ddbd3fd8c622369a18df2d41f3b1366bf65dbafab89f3f067",
+          "quality": 86
+        },
+        "content": {
+          "path": "long-table/content.json",
+          "bytes": 6790,
+          "sha256": "1681aeb1010a10d751e99ccfb09216c2f24176e11e713ece5db83a48850e9d6a"
+        },
+        "brief": {
+          "path": "long-table/brief.md",
+          "bytes": 712,
+          "sha256": "07fa236fe7d3d5298adf6480225e3611ede1c4974e24bd907df891e358405a61"
+        },
+        "summary": {
+          "path": "long-table/summary.json",
+          "bytes": 2715,
+          "sha256": "dc3313fcb71cbe01d2b70e21b2d2f1f03a0136f71a7d3b1cf19f822c08dad103"
+        }
+      },
+      "validation": {
+        "valid": true,
+        "errors": 0,
+        "warnings": 0,
+        "fitDiagnostics": 0,
+        "blockingFitDiagnostics": 0
+      },
+      "patch": {
+        "schemaVersion": "pptx-patch/v1",
+        "ops": 637
+      },
+      "vision": {
+        "status": "success",
+        "slideCount": 8,
+        "issueCount": 0,
+        "autoFixable": 0,
+        "bySeverity": {
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "lowBuckets": {
+          "total": 0,
+          "styleAllowed": 0,
+          "baselineKnown": 0,
+          "new": 0,
+          "changed": 0,
+          "resolved": 0,
+          "reviewable": 0,
+          "baselineUnavailable": false,
+          "baselineUpdated": false
+        },
+        "lowByFamily": {},
+        "newLowByFamily": {},
+        "changedLowByFamily": {},
+        "baseline": {
+          "schemaVersion": "pptx-nova-vision-baseline/v1",
+          "fingerprintVersion": "pptx-nova-vision-fingerprint/v1",
+          "path": "pptx-nova/benchmarks/visual/baselines/long-table.golden-html.vision-baseline.json",
+          "available": true,
+          "issueCount": 0
+        },
+        "stylePolicy": {
+          "schemaVersion": "pptx-nova-vision-style-policy/v1",
+          "source": "catalog.qualityProfile",
+          "minFontPt": 10,
+          "labelFontPt": 10,
+          "sourceFontPt": 10,
+          "note": "Contract-driven typography with a 10pt floor; actual render review remains required."
+        },
+        "newLowSamples": [],
+        "changedLowSamples": [],
+        "resolvedLowSamples": []
+      }
+    },
+    {
+      "id": "biennale-yellow",
+      "deckkit": "biennale-yellow",
+      "caseId": "biennale-yellow.golden-html",
+      "kind": "golden",
+      "readiness": "production",
+      "version": "2.1.0",
+      "title": "Aurora Programme",
+      "bestFor": [
+        "cultural institution programme",
+        "festival and biennale deck",
+        "editorial annual report",
+        "museum exhibition narrative",
+        "arts residency showcase"
+      ],
+      "defaultFor": [],
+      "files": {
+        "deck": {
+          "path": "biennale-yellow/deck.pptx",
+          "bytes": 32666,
+          "sha256": "24c4be54e21d6acbd3af5d4833993fea2646b7b3548c6e07ddfeedc3f0831a37"
+        },
+        "contactSheet": {
+          "path": "biennale-yellow/contact-sheet.webp",
+          "bytes": 529348,
+          "sha256": "fe387cdbe61a86d715904e9903087a90f2d4a46ba58d94d78fcab2508ed4c894",
+          "quality": 86
+        },
+        "content": {
+          "path": "biennale-yellow/content.json",
+          "bytes": 8976,
+          "sha256": "38094a42a27d2429f49763d409e5754e988d66ae6a9a7a7e41d553f32a2d3fba"
+        },
+        "brief": {
+          "path": "biennale-yellow/brief.md",
+          "bytes": 756,
+          "sha256": "dc6d115ccc7b2e12251b568dbe05ef1c08950b74592a09070b4a9c89cfa07be6"
+        },
+        "summary": {
+          "path": "biennale-yellow/summary.json",
+          "bytes": 2751,
+          "sha256": "b80a19ea9570998bc3aab1bf4b1238d43a02d1678ff498a7176339ef51b95688"
+        }
+      },
+      "validation": {
+        "valid": true,
+        "errors": 0,
+        "warnings": 0,
+        "fitDiagnostics": 0,
+        "blockingFitDiagnostics": 0
+      },
+      "patch": {
+        "schemaVersion": "pptx-patch/v1",
+        "ops": 505
+      },
+      "vision": {
+        "status": "success",
+        "slideCount": 9,
+        "issueCount": 0,
+        "autoFixable": 0,
+        "bySeverity": {
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "lowBuckets": {
+          "total": 0,
+          "styleAllowed": 0,
+          "baselineKnown": 0,
+          "new": 0,
+          "changed": 0,
+          "resolved": 0,
+          "reviewable": 0,
+          "baselineUnavailable": false,
+          "baselineUpdated": false
+        },
+        "lowByFamily": {},
+        "newLowByFamily": {},
+        "changedLowByFamily": {},
+        "baseline": {
+          "schemaVersion": "pptx-nova-vision-baseline/v1",
+          "fingerprintVersion": "pptx-nova-vision-fingerprint/v1",
+          "path": "pptx-nova/benchmarks/visual/baselines/biennale-yellow.golden-html.vision-baseline.json",
+          "available": true,
+          "issueCount": 0
+        },
+        "stylePolicy": {
+          "schemaVersion": "pptx-nova-vision-style-policy/v1",
+          "source": "catalog.qualityProfile",
+          "minFontPt": 10,
+          "labelFontPt": 10,
+          "sourceFontPt": 10,
+          "note": "Contract-driven typography with a 10pt floor; actual render review remains required."
+        },
+        "newLowSamples": [],
+        "changedLowSamples": [],
+        "resolvedLowSamples": []
+      }
+    },
+    {
+      "id": "black-gold",
+      "deckkit": "black-gold",
+      "caseId": "black-gold.golden-design",
+      "kind": "golden",
+      "readiness": "production",
+      "version": "0.2.0",
+      "title": "Q1 2026 Embodied AI Venture Capital Monitor",
+      "bestFor": ["investment research", "financial periodical", "evidence-led executive briefing"],
+      "defaultFor": [],
+      "files": {
+        "deck": {
+          "path": "black-gold/deck.pptx",
+          "bytes": 43766,
+          "sha256": "f9e4ba243468df74e33d9f14f2aa786d706078d5d5d89895458c45d056baa814"
+        },
+        "contactSheet": {
+          "path": "black-gold/contact-sheet.webp",
+          "bytes": 457988,
+          "sha256": "69a1c1bb3222d3515daaecf928b8b626d747b3f503f17c447dd98f66e8317aa0",
+          "quality": 86
+        },
+        "content": {
+          "path": "black-gold/content.json",
+          "bytes": 11153,
+          "sha256": "416ec3f439bff89b9cca67fa906e6427889ab4a6127c9d9bbde1a40aa54d38b3"
+        },
+        "brief": {
+          "path": "black-gold/brief.md",
+          "bytes": 707,
+          "sha256": "5f2d369dbe373d4a44dc4dc6ab91438e6ff333aabc37acbaabd9850cbe50f5b0"
+        },
+        "summary": {
+          "path": "black-gold/summary.json",
+          "bytes": 2754,
+          "sha256": "201b04e1201d2b3687b514020c6cb8b20c5285ba7dfcaa5273df732d63ff2870"
+        }
+      },
+      "validation": {
+        "valid": true,
+        "errors": 0,
+        "warnings": 0,
+        "fitDiagnostics": 0,
+        "blockingFitDiagnostics": 0
+      },
+      "patch": {
+        "schemaVersion": "pptx-patch/v1",
+        "ops": 582
+      },
+      "vision": {
+        "status": "success",
+        "slideCount": 8,
+        "issueCount": 0,
+        "autoFixable": 0,
+        "bySeverity": {
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "lowBuckets": {
+          "total": 0,
+          "styleAllowed": 0,
+          "baselineKnown": 0,
+          "new": 0,
+          "changed": 0,
+          "resolved": 0,
+          "reviewable": 0,
+          "baselineUnavailable": false,
+          "baselineUpdated": false
+        },
+        "lowByFamily": {},
+        "newLowByFamily": {},
+        "changedLowByFamily": {},
+        "baseline": {
+          "schemaVersion": "pptx-nova-vision-baseline/v1",
+          "fingerprintVersion": "pptx-nova-vision-fingerprint/v1",
+          "path": "pptx-nova/benchmarks/visual/baselines/black-gold.golden-design.vision-baseline.json",
+          "available": true,
+          "issueCount": 0
+        },
+        "stylePolicy": {
+          "schemaVersion": "pptx-nova-vision-style-policy/v1",
+          "source": "catalog.qualityProfile",
+          "minFontPt": 10,
+          "labelFontPt": 10,
+          "sourceFontPt": 10,
+          "note": "Contract-driven typography with a 10pt floor; actual render review remains required."
+        },
+        "newLowSamples": [],
+        "changedLowSamples": [],
+        "resolvedLowSamples": []
+      }
+    },
+    {
+      "id": "green-slate",
+      "deckkit": "green-slate",
+      "caseId": "green-slate.golden-design",
+      "kind": "golden",
+      "readiness": "production",
+      "version": "0.2.0",
+      "title": "Service transformation Value follows adoption",
+      "bestFor": [
+        "dark strategy report",
+        "operating-model assessment",
+        "transformation roadmap",
+        "methodology and evidence briefing"
+      ],
+      "defaultFor": [],
+      "files": {
+        "deck": {
+          "path": "green-slate/deck.pptx",
+          "bytes": 44638,
+          "sha256": "edf00e4b49e4fe0386e095a2f668a1516a3c2852729e1922353e441d7feb0b73"
+        },
+        "contactSheet": {
+          "path": "green-slate/contact-sheet.webp",
+          "bytes": 605132,
+          "sha256": "f1ab869ad34d3750ed5631e7c9bd545c5e184b8645df24d42028f79508dc7bc4",
+          "quality": 86
+        },
+        "content": {
+          "path": "green-slate/content.json",
+          "bytes": 18275,
+          "sha256": "a3e568263f85d0318de593e4b72d33ed16e5f98de338e7f661968fa4b09b655b"
+        },
+        "brief": {
+          "path": "green-slate/brief.md",
+          "bytes": 746,
+          "sha256": "16b7240a31331c3273ff4896ffa416bab6745bcbeed379444b98f03c926b46f5"
+        },
+        "summary": {
+          "path": "green-slate/summary.json",
+          "bytes": 2763,
+          "sha256": "d9a85fcbeafc10b01d26c794149cb2e3f220272724699b623306571885affbe4"
+        }
+      },
+      "validation": {
+        "valid": true,
+        "errors": 0,
+        "warnings": 0,
+        "fitDiagnostics": 0,
+        "blockingFitDiagnostics": 0
+      },
+      "patch": {
+        "schemaVersion": "pptx-patch/v1",
+        "ops": 922
+      },
+      "vision": {
+        "status": "success",
+        "slideCount": 12,
+        "issueCount": 0,
+        "autoFixable": 0,
+        "bySeverity": {
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "lowBuckets": {
+          "total": 0,
+          "styleAllowed": 0,
+          "baselineKnown": 0,
+          "new": 0,
+          "changed": 0,
+          "resolved": 0,
+          "reviewable": 0,
+          "baselineUnavailable": false,
+          "baselineUpdated": false
+        },
+        "lowByFamily": {},
+        "newLowByFamily": {},
+        "changedLowByFamily": {},
+        "baseline": {
+          "schemaVersion": "pptx-nova-vision-baseline/v1",
+          "fingerprintVersion": "pptx-nova-vision-fingerprint/v1",
+          "path": "pptx-nova/benchmarks/visual/baselines/green-slate.golden-design.vision-baseline.json",
+          "available": true,
+          "issueCount": 0
+        },
+        "stylePolicy": {
+          "schemaVersion": "pptx-nova-vision-style-policy/v1",
+          "source": "catalog.qualityProfile",
+          "minFontPt": 10,
+          "labelFontPt": 10,
+          "sourceFontPt": 10,
+          "note": "Contract-driven typography with a 10pt floor; actual render review remains required."
+        },
+        "newLowSamples": [],
+        "changedLowSamples": [],
+        "resolvedLowSamples": []
+      }
+    },
+    {
+      "id": "clear-value",
+      "deckkit": "clear-value",
+      "caseId": "clear-value.golden-design",
+      "kind": "golden",
+      "readiness": "production",
+      "version": "0.2.0",
+      "title": "Clear value Evidence before conviction",
+      "bestFor": [
+        "Institutional research and annual reports",
+        "Serif white-page evidence boards",
+        "Scenario, allocation and decision records"
+      ],
+      "defaultFor": [],
+      "files": {
+        "deck": {
+          "path": "clear-value/deck.pptx",
+          "bytes": 59053,
+          "sha256": "addbac49090f2cca30bf607a216454bc88b225a46d6ec12fc255748c63aa4175"
+        },
+        "contactSheet": {
+          "path": "clear-value/contact-sheet.webp",
+          "bytes": 757620,
+          "sha256": "d0ca45d79fee8329ac8ee34aa054cbdb3416ebc077dea3cdc6d8b651810f2aa2",
+          "quality": 86
+        },
+        "content": {
+          "path": "clear-value/content.json",
+          "bytes": 26716,
+          "sha256": "783c7da45e0c0d56847fa07e35be44aa6b0b6b02fa7b297ba584a0daef94a486"
+        },
+        "brief": {
+          "path": "clear-value/brief.md",
+          "bytes": 750,
+          "sha256": "4248945e07c16f93c123fa8e5bbcb90572e247c37778d3011f1a5b95d7e28195"
+        },
+        "summary": {
+          "path": "clear-value/summary.json",
+          "bytes": 2756,
+          "sha256": "8ad8115922283ac537f6517589ff4828a2bc69c927d85ca1c96b616fbadbb2c5"
+        }
+      },
+      "validation": {
+        "valid": true,
+        "errors": 0,
+        "warnings": 0,
+        "fitDiagnostics": 0,
+        "blockingFitDiagnostics": 0
+      },
+      "patch": {
+        "schemaVersion": "pptx-patch/v1",
+        "ops": 876
+      },
+      "vision": {
+        "status": "success",
+        "slideCount": 12,
+        "issueCount": 0,
+        "autoFixable": 0,
+        "bySeverity": {
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "lowBuckets": {
+          "total": 0,
+          "styleAllowed": 0,
+          "baselineKnown": 0,
+          "new": 0,
+          "changed": 0,
+          "resolved": 0,
+          "reviewable": 0,
+          "baselineUnavailable": false,
+          "baselineUpdated": false
+        },
+        "lowByFamily": {},
+        "newLowByFamily": {},
+        "changedLowByFamily": {},
+        "baseline": {
+          "schemaVersion": "pptx-nova-vision-baseline/v1",
+          "fingerprintVersion": "pptx-nova-vision-fingerprint/v1",
+          "path": "pptx-nova/benchmarks/visual/baselines/clear-value.golden-design.vision-baseline.json",
+          "available": true,
+          "issueCount": 0
+        },
+        "stylePolicy": {
+          "schemaVersion": "pptx-nova-vision-style-policy/v1",
+          "source": "catalog.qualityProfile",
+          "minFontPt": 10,
+          "labelFontPt": 10,
+          "sourceFontPt": 10,
+          "note": "Contract-driven typography with a 10pt floor; actual render review remains required."
+        },
+        "newLowSamples": [],
+        "changedLowSamples": [],
+        "resolvedLowSamples": []
+      }
+    },
+    {
+      "id": "clear-impact",
+      "deckkit": "clear-impact",
+      "caseId": "clear-impact.golden-impact",
+      "kind": "golden",
+      "readiness": "production",
+      "version": "0.2.0",
+      "title": "Impact report",
+      "bestFor": ["impact report", "operating review", "sustainability report", "工作汇报"],
+      "defaultFor": [],
+      "files": {
+        "deck": {
+          "path": "clear-impact/deck.pptx",
+          "bytes": 40449,
+          "sha256": "1ec143bddf0b409d570c46e5eb423bf5ba8b38800fc76589b33126f56e905ab8"
+        },
+        "contactSheet": {
+          "path": "clear-impact/contact-sheet.webp",
+          "bytes": 697094,
+          "sha256": "777e509e4401e6528fb85820f0a84069f8f9ef9382e0b92336a2e33eee0b68cf",
+          "quality": 86
+        },
+        "content": {
+          "path": "clear-impact/content.json",
+          "bytes": 17630,
+          "sha256": "4b67f32256dfb44472c4159c3e0ca3178ebec91c08cb7d7461f73b33c8906175"
+        },
+        "brief": {
+          "path": "clear-impact/brief.md",
+          "bytes": 679,
+          "sha256": "91e89ebf2130c1bbb797ccef7d8315567ae527f45a19db7a0a542f62371e0f54"
+        },
+        "summary": {
+          "path": "clear-impact/summary.json",
+          "bytes": 2748,
+          "sha256": "e08636f670418399baa6aded58819673d625a198ffa8070754d4c7d38f8fa61a"
+        }
+      },
+      "validation": {
+        "valid": true,
+        "errors": 0,
+        "warnings": 0,
+        "fitDiagnostics": 0,
+        "blockingFitDiagnostics": 0
+      },
+      "patch": {
+        "schemaVersion": "pptx-patch/v1",
+        "ops": 1338
+      },
+      "vision": {
+        "status": "success",
+        "slideCount": 12,
+        "issueCount": 0,
+        "autoFixable": 0,
+        "bySeverity": {
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "lowBuckets": {
+          "total": 0,
+          "styleAllowed": 0,
+          "baselineKnown": 0,
+          "new": 0,
+          "changed": 0,
+          "resolved": 0,
+          "reviewable": 0,
+          "baselineUnavailable": false,
+          "baselineUpdated": false
+        },
+        "lowByFamily": {},
+        "newLowByFamily": {},
+        "changedLowByFamily": {},
+        "baseline": {
+          "schemaVersion": "pptx-nova-vision-baseline/v1",
+          "fingerprintVersion": "pptx-nova-vision-fingerprint/v1",
+          "path": "pptx-nova/benchmarks/visual/baselines/clear-impact.golden-impact.vision-baseline.json",
+          "available": true,
+          "issueCount": 0
+        },
+        "stylePolicy": {
+          "schemaVersion": "pptx-nova-vision-style-policy/v1",
+          "source": "catalog.qualityProfile",
+          "minFontPt": 10.5,
+          "labelFontPt": 10.5,
+          "sourceFontPt": 10.5,
+          "note": "Contract-driven typography with a 10.5pt floor; actual render review remains required."
+        },
+        "newLowSamples": [],
+        "changedLowSamples": [],
+        "resolvedLowSamples": []
+      }
+    },
+    {
+      "id": "warm-clay",
+      "deckkit": "warm-clay",
+      "caseId": "warm-clay.golden-workshop",
+      "kind": "golden",
+      "readiness": "production",
+      "version": "0.2.0",
+      "title": "A season of making, measured with care",
+      "bestFor": ["work report", "programme review", "craft editorial", "工作汇报"],
+      "defaultFor": [],
+      "files": {
+        "deck": {
+          "path": "warm-clay/deck.pptx",
+          "bytes": 32426,
+          "sha256": "6290be447fafe9c347563991aef4dda0f807dca4db41ad583be93fdcedc9b584"
+        },
+        "contactSheet": {
+          "path": "warm-clay/contact-sheet.webp",
+          "bytes": 419274,
+          "sha256": "e34ed532d860fe904238c1d0cb96214cb422d0e9ca7e685d42a93a0d6dee69b7",
+          "quality": 86
+        },
+        "content": {
+          "path": "warm-clay/content.json",
+          "bytes": 11997,
+          "sha256": "9cfec2f22552650a590fbced0cde2621c23388e18ce953a8a775433b35788cad"
+        },
+        "brief": {
+          "path": "warm-clay/brief.md",
+          "bytes": 687,
+          "sha256": "f26c41c80c5e8eede5a26261776015c0078150e71fe008d6dacbe72ef6067a01"
+        },
+        "summary": {
+          "path": "warm-clay/summary.json",
+          "bytes": 2757,
+          "sha256": "8c054eff8c5b506e230e22f549732b51fec29e6b2fa0584e605132084b20623d"
+        }
+      },
+      "validation": {
+        "valid": true,
+        "errors": 0,
+        "warnings": 0,
+        "fitDiagnostics": 0,
+        "blockingFitDiagnostics": 0
+      },
+      "patch": {
+        "schemaVersion": "pptx-patch/v1",
+        "ops": 882
+      },
+      "vision": {
+        "status": "success",
+        "slideCount": 8,
+        "issueCount": 0,
+        "autoFixable": 0,
+        "bySeverity": {
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "lowBuckets": {
+          "total": 0,
+          "styleAllowed": 0,
+          "baselineKnown": 0,
+          "new": 0,
+          "changed": 0,
+          "resolved": 0,
+          "reviewable": 0,
+          "baselineUnavailable": false,
+          "baselineUpdated": false
+        },
+        "lowByFamily": {},
+        "newLowByFamily": {},
+        "changedLowByFamily": {},
+        "baseline": {
+          "schemaVersion": "pptx-nova-vision-baseline/v1",
+          "fingerprintVersion": "pptx-nova-vision-fingerprint/v1",
+          "path": "pptx-nova/benchmarks/visual/baselines/warm-clay.golden-workshop.vision-baseline.json",
+          "available": true,
+          "issueCount": 0
+        },
+        "stylePolicy": {
+          "schemaVersion": "pptx-nova-vision-style-policy/v1",
+          "source": "catalog.qualityProfile",
+          "minFontPt": 10.5,
+          "labelFontPt": 10.5,
+          "sourceFontPt": 10.5,
+          "note": "Contract-driven typography with a 10.5pt floor; actual render review remains required."
+        },
+        "newLowSamples": [],
+        "changedLowSamples": [],
+        "resolvedLowSamples": []
+      }
+    },
+    {
+      "id": "amber-ledger",
+      "deckkit": "amber-ledger",
+      "caseId": "amber-ledger.golden-operations",
+      "kind": "golden",
+      "readiness": "production",
+      "version": "0.3.0",
+      "title": "Annual operations report",
+      "bestFor": [
+        "annual report",
+        "board review",
+        "operational performance",
+        "年度经营汇报",
+        "董事会报告"
+      ],
+      "defaultFor": [],
+      "files": {
+        "deck": {
+          "path": "amber-ledger/deck.pptx",
+          "bytes": 37681,
+          "sha256": "425c8f8f6b2003cbd6f6674a335eb3cff859d71138c1e36429b67201636b7891"
+        },
+        "contactSheet": {
+          "path": "amber-ledger/contact-sheet.webp",
+          "bytes": 500234,
+          "sha256": "3d4c33575110926c206d55ef46d7c3d2b51d1b5f9aa5306a8b415d6ff949992b",
+          "quality": 86
+        },
+        "content": {
+          "path": "amber-ledger/content.json",
+          "bytes": 13786,
+          "sha256": "9f7404d965734d8180e56c5799545a53bd68e63aed3e21e588d4bb482035b8b4"
+        },
+        "brief": {
+          "path": "amber-ledger/brief.md",
+          "bytes": 713,
+          "sha256": "7055290df3e94b855f2bd6d633470eecddf6eb061a30fc25b39bc46d97f11511"
+        },
+        "summary": {
+          "path": "amber-ledger/summary.json",
+          "bytes": 2767,
+          "sha256": "5c03ea85ab76c2f69dfbb59a9b37facb430e6a1d9d5e4ec21b212869f97746b4"
+        }
+      },
+      "validation": {
+        "valid": true,
+        "errors": 0,
+        "warnings": 0,
+        "fitDiagnostics": 0,
+        "blockingFitDiagnostics": 0
+      },
+      "patch": {
+        "schemaVersion": "pptx-patch/v1",
+        "ops": 858
+      },
+      "vision": {
+        "status": "success",
+        "slideCount": 8,
+        "issueCount": 0,
+        "autoFixable": 0,
+        "bySeverity": {
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "lowBuckets": {
+          "total": 0,
+          "styleAllowed": 0,
+          "baselineKnown": 0,
+          "new": 0,
+          "changed": 0,
+          "resolved": 0,
+          "reviewable": 0,
+          "baselineUnavailable": false,
+          "baselineUpdated": false
+        },
+        "lowByFamily": {},
+        "newLowByFamily": {},
+        "changedLowByFamily": {},
+        "baseline": {
+          "schemaVersion": "pptx-nova-vision-baseline/v1",
+          "fingerprintVersion": "pptx-nova-vision-fingerprint/v1",
+          "path": "pptx-nova/benchmarks/visual/baselines/amber-ledger.golden-operations.vision-baseline.json",
+          "available": true,
+          "issueCount": 0
+        },
+        "stylePolicy": {
+          "schemaVersion": "pptx-nova-vision-style-policy/v1",
+          "source": "catalog.qualityProfile",
+          "minFontPt": 10.5,
+          "labelFontPt": 10.5,
+          "sourceFontPt": 10.5,
+          "note": "Contract-driven typography with a 10.5pt floor; actual render review remains required."
+        },
+        "newLowSamples": [],
+        "changedLowSamples": [],
+        "resolvedLowSamples": []
+      }
+    },
+    {
+      "id": "midnight-pulse",
+      "deckkit": "midnight-pulse",
+      "caseId": "midnight-pulse.golden-operations",
+      "kind": "golden",
+      "readiness": "production",
+      "version": "0.2.0",
+      "title": "Volume grew; efficiency needs a reset",
+      "bestFor": [
+        "operations review",
+        "performance diagnosis",
+        "project governance",
+        "运营复盘",
+        "项目治理"
+      ],
+      "defaultFor": [],
+      "files": {
+        "deck": {
+          "path": "midnight-pulse/deck.pptx",
+          "bytes": 59367,
+          "sha256": "466fed1e0f27bfc2cd7147e0d06683038c9623ec263db2f88df7284944668df3"
+        },
+        "contactSheet": {
+          "path": "midnight-pulse/contact-sheet.webp",
+          "bytes": 471386,
+          "sha256": "1e46e56b60bef63a64ae025f4feba76966114c343a795a844011610d720417e0",
+          "quality": 86
+        },
+        "content": {
+          "path": "midnight-pulse/content.json",
+          "bytes": 13556,
+          "sha256": "04c47200e8b562afbcbd0b33ad28fd66f04e880fca4bfe690ed437da65bd34d3"
+        },
+        "brief": {
+          "path": "midnight-pulse/brief.md",
+          "bytes": 732,
+          "sha256": "c7d58d4c2cae665133b8f8bef4d270c9db874a5bc1b2c300ea6990385e18196c"
+        },
+        "summary": {
+          "path": "midnight-pulse/summary.json",
+          "bytes": 2795,
+          "sha256": "69c0088b671d1819869b4a8e9324f635d855771a157b5392a7d51546cb317670"
+        }
+      },
+      "validation": {
+        "valid": true,
+        "errors": 0,
+        "warnings": 0,
+        "fitDiagnostics": 0,
+        "blockingFitDiagnostics": 0
+      },
+      "patch": {
+        "schemaVersion": "pptx-patch/v1",
+        "ops": 1118
+      },
+      "vision": {
+        "status": "success",
+        "slideCount": 8,
+        "issueCount": 0,
+        "autoFixable": 0,
+        "bySeverity": {
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "lowBuckets": {
+          "total": 0,
+          "styleAllowed": 0,
+          "baselineKnown": 0,
+          "new": 0,
+          "changed": 0,
+          "resolved": 0,
+          "reviewable": 0,
+          "baselineUnavailable": false,
+          "baselineUpdated": false
+        },
+        "lowByFamily": {},
+        "newLowByFamily": {},
+        "changedLowByFamily": {},
+        "baseline": {
+          "schemaVersion": "pptx-nova-vision-baseline/v1",
+          "fingerprintVersion": "pptx-nova-vision-fingerprint/v1",
+          "path": "pptx-nova/benchmarks/visual/baselines/midnight-pulse.golden-operations.vision-baseline.json",
+          "available": true,
+          "issueCount": 0
+        },
+        "stylePolicy": {
+          "schemaVersion": "pptx-nova-vision-style-policy/v1",
+          "source": "catalog.qualityProfile",
+          "minFontPt": 10.5,
+          "labelFontPt": 10.5,
+          "sourceFontPt": 10.5,
+          "note": "Contract-driven typography with a 10.5pt floor; actual render review remains required."
+        },
+        "newLowSamples": [],
+        "changedLowSamples": [],
+        "resolvedLowSamples": []
+      }
+    },
+    {
+      "id": "sky-compass",
+      "deckkit": "sky-compass",
+      "caseId": "sky-compass.golden-operations",
+      "kind": "golden",
+      "readiness": "default",
+      "version": "0.3.0",
+      "title": "Community support Operations review",
+      "bestFor": [
+        "operating review",
+        "service performance",
+        "project progress",
+        "decision brief",
+        "运营复盘",
+        "项目进度"
+      ],
+      "defaultFor": [],
+      "files": {
+        "deck": {
+          "path": "sky-compass/deck.pptx",
+          "bytes": 46528,
+          "sha256": "0fe7e5eadcc204f86746a54b35323caf24846e6a2cf324d63ecfa77c672c9827"
+        },
+        "contactSheet": {
+          "path": "sky-compass/contact-sheet.webp",
+          "bytes": 828684,
+          "sha256": "fc6043c443abda23c4b3bde2997e3ae9798784791503160e4840c7147b95f913",
+          "quality": 86
+        },
+        "content": {
+          "path": "sky-compass/content.json",
+          "bytes": 19026,
+          "sha256": "405dcd2ba99f812d053527c5bd6f8e302ee94c884d966833021d714895e42e6f"
+        },
+        "brief": {
+          "path": "sky-compass/brief.md",
+          "bytes": 730,
+          "sha256": "d5736e93649555531d53053c58e25e614184bb9966a88c357965ceb50ebeb8b5"
+        },
+        "summary": {
+          "path": "sky-compass/summary.json",
+          "bytes": 2776,
+          "sha256": "2c3ba5dc07095a271de638cb2384d8e446234dfa690e3ae93def90beb836a45c"
+        }
+      },
+      "validation": {
+        "valid": true,
+        "errors": 0,
+        "warnings": 0,
+        "fitDiagnostics": 0,
+        "blockingFitDiagnostics": 0
+      },
+      "patch": {
+        "schemaVersion": "pptx-patch/v1",
+        "ops": 1368
+      },
+      "vision": {
+        "status": "success",
+        "slideCount": 12,
+        "issueCount": 0,
+        "autoFixable": 0,
+        "bySeverity": {
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "lowBuckets": {
+          "total": 0,
+          "styleAllowed": 0,
+          "baselineKnown": 0,
+          "new": 0,
+          "changed": 0,
+          "resolved": 0,
+          "reviewable": 0,
+          "baselineUnavailable": false,
+          "baselineUpdated": false
+        },
+        "lowByFamily": {},
+        "newLowByFamily": {},
+        "changedLowByFamily": {},
+        "baseline": {
+          "schemaVersion": "pptx-nova-vision-baseline/v1",
+          "fingerprintVersion": "pptx-nova-vision-fingerprint/v1",
+          "path": "pptx-nova/benchmarks/visual/baselines/sky-compass.golden-operations.vision-baseline.json",
+          "available": true,
+          "issueCount": 0
+        },
+        "stylePolicy": {
+          "schemaVersion": "pptx-nova-vision-style-policy/v1",
+          "source": "catalog.qualityProfile",
+          "minFontPt": 10.5,
+          "labelFontPt": 10.5,
+          "sourceFontPt": 10.5,
+          "note": "Contract-driven typography with a 10.5pt floor; actual render review remains required."
+        },
+        "newLowSamples": [],
+        "changedLowSamples": [],
+        "resolvedLowSamples": []
+      }
+    },
+    {
+      "id": "violet-momentum",
+      "deckkit": "violet-momentum",
+      "caseId": "violet-momentum.golden-operations",
+      "kind": "golden",
+      "readiness": "production",
+      "version": "0.3.0",
+      "title": "Fleet operations review and next-quarter priorities",
+      "bestFor": [
+        "operating review",
+        "quarterly performance",
+        "project progress",
+        "evidence-led decisions"
+      ],
+      "defaultFor": [],
+      "files": {
+        "deck": {
+          "path": "violet-momentum/deck.pptx",
+          "bytes": 36504,
+          "sha256": "956d642d876ed7c05ab80b77700f94bb6deb1aaf522ad564b2d92049e0210ea6"
+        },
+        "contactSheet": {
+          "path": "violet-momentum/contact-sheet.webp",
+          "bytes": 526398,
+          "sha256": "d064e020fe6797fe4c2464b6b9b2442cd5f99a632c3a0140051a14ed861b095d",
+          "quality": 86
+        },
+        "content": {
+          "path": "violet-momentum/content.json",
+          "bytes": 13191,
+          "sha256": "98810d8164ad8d988051f1b0904e6767c7e26016ee820969859f5b362d5ae5db"
+        },
+        "brief": {
+          "path": "violet-momentum/brief.md",
+          "bytes": 743,
+          "sha256": "82685861ac3ad716b7fd4f76ac4f8f3288086290019dbeef54933b9e83b45a9f"
+        },
+        "summary": {
+          "path": "violet-momentum/summary.json",
+          "bytes": 2816,
+          "sha256": "4e2f69fadae2549293333fccbdca55a035714c61449820e0a5c9f4ea0a66de09"
+        }
+      },
+      "validation": {
+        "valid": true,
+        "errors": 0,
+        "warnings": 0,
+        "fitDiagnostics": 0,
+        "blockingFitDiagnostics": 0
+      },
+      "patch": {
+        "schemaVersion": "pptx-patch/v1",
+        "ops": 1023
+      },
+      "vision": {
+        "status": "success",
+        "slideCount": 10,
+        "issueCount": 0,
+        "autoFixable": 0,
+        "bySeverity": {
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "lowBuckets": {
+          "total": 0,
+          "styleAllowed": 0,
+          "baselineKnown": 0,
+          "new": 0,
+          "changed": 0,
+          "resolved": 0,
+          "reviewable": 0,
+          "baselineUnavailable": false,
+          "baselineUpdated": false
+        },
+        "lowByFamily": {},
+        "newLowByFamily": {},
+        "changedLowByFamily": {},
+        "baseline": {
+          "schemaVersion": "pptx-nova-vision-baseline/v1",
+          "fingerprintVersion": "pptx-nova-vision-fingerprint/v1",
+          "path": "pptx-nova/benchmarks/visual/baselines/violet-momentum.golden-operations.vision-baseline.json",
+          "available": true,
+          "issueCount": 0
+        },
+        "stylePolicy": {
+          "schemaVersion": "pptx-nova-vision-style-policy/v1",
+          "source": "catalog.qualityProfile",
+          "minFontPt": 11.5,
+          "labelFontPt": 11.5,
+          "sourceFontPt": 11.5,
+          "note": "Contract-driven typography with a 11.5pt floor; actual render review remains required."
+        },
+        "newLowSamples": [],
+        "changedLowSamples": [],
+        "resolvedLowSamples": []
+      }
+    },
+    {
+      "id": "teal-journal",
+      "deckkit": "teal-journal",
+      "caseId": "teal-journal.golden-handbook",
+      "kind": "golden",
+      "readiness": "default",
+      "version": "1.3.0",
+      "title": "VISIT ONCE, RETURN ALL YEAR.",
+      "bestFor": [
+        "editorial handbook",
+        "destination review",
+        "community programme",
+        "campaign report",
+        "旅行手册",
+        "年度复盘"
+      ],
+      "defaultFor": [],
+      "files": {
+        "deck": {
+          "path": "teal-journal/deck.pptx",
+          "bytes": 34748,
+          "sha256": "167136555258e858ecf599b4a63d35ae3393317fdc0df721a9cd085b7aaaa184"
+        },
+        "contactSheet": {
+          "path": "teal-journal/contact-sheet.webp",
+          "bytes": 595954,
+          "sha256": "cbbb817ef7569bae2300827ba43e8f318fc9b76d85d3d06a029ab9e38118d700",
+          "quality": 86
+        },
+        "content": {
+          "path": "teal-journal/content.json",
+          "bytes": 12953,
+          "sha256": "207a066367ce7d33a1b2df3c911fef70bd0a98438dd9f12802f6bd61c0b4476b"
+        },
+        "brief": {
+          "path": "teal-journal/brief.md",
+          "bytes": 728,
+          "sha256": "55f32187e9bcd62def7f0d71ba1807abbe7428ec61ed7f0d547492ae6565920c"
+        },
+        "summary": {
+          "path": "teal-journal/summary.json",
+          "bytes": 2768,
+          "sha256": "947a35c9ec62e460153ef8fc98a6ab19b0f960234b4bb83b41c0801e0650273d"
+        }
+      },
+      "validation": {
+        "valid": true,
+        "errors": 0,
+        "warnings": 0,
+        "fitDiagnostics": 0,
+        "blockingFitDiagnostics": 0
+      },
+      "patch": {
+        "schemaVersion": "pptx-patch/v1",
+        "ops": 1050
+      },
+      "vision": {
+        "status": "success",
+        "slideCount": 8,
+        "issueCount": 0,
+        "autoFixable": 0,
+        "bySeverity": {
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "lowBuckets": {
+          "total": 0,
+          "styleAllowed": 0,
+          "baselineKnown": 0,
+          "new": 0,
+          "changed": 0,
+          "resolved": 0,
+          "reviewable": 0,
+          "baselineUnavailable": false,
+          "baselineUpdated": false
+        },
+        "lowByFamily": {},
+        "newLowByFamily": {},
+        "changedLowByFamily": {},
+        "baseline": {
+          "schemaVersion": "pptx-nova-vision-baseline/v1",
+          "fingerprintVersion": "pptx-nova-vision-fingerprint/v1",
+          "path": "pptx-nova/benchmarks/visual/baselines/teal-journal.golden-handbook.vision-baseline.json",
+          "available": true,
+          "issueCount": 0
+        },
+        "stylePolicy": {
+          "schemaVersion": "pptx-nova-vision-style-policy/v1",
+          "source": "catalog.qualityProfile",
+          "minFontPt": 10.5,
+          "labelFontPt": 10.5,
+          "sourceFontPt": 10.5,
+          "note": "Contract-driven typography with a 10.5pt floor; actual render review remains required."
+        },
+        "newLowSamples": [],
+        "changedLowSamples": [],
+        "resolvedLowSamples": []
+      }
+    },
+    {
+      "id": "blue-research",
+      "deckkit": "blue-research",
+      "caseId": "blue-research.golden-learning",
+      "kind": "golden",
+      "readiness": "production",
+      "version": "0.2.0",
+      "title": "Community Learning Service Network Outlook",
+      "bestFor": [
+        "research report",
+        "comparative evidence",
+        "service operations",
+        "蓝色研究报告",
+        "运营对比"
+      ],
+      "defaultFor": [],
+      "files": {
+        "deck": {
+          "path": "blue-research/deck.pptx",
+          "bytes": 41462,
+          "sha256": "506f61f4c897054a88c4666384e9d779663f754472d834a2b2b081da45bf556f"
+        },
+        "contactSheet": {
+          "path": "blue-research/contact-sheet.webp",
+          "bytes": 766954,
+          "sha256": "4cc655119993aecf0864628b9e4df74c3ad502be72406bfebd2d7640bb5f7294",
+          "quality": 86
+        },
+        "content": {
+          "path": "blue-research/content.json",
+          "bytes": 17598,
+          "sha256": "0b41def005aba2fca37500068296ac248c7ee3b28a861e3b281896860f3acc3b"
+        },
+        "brief": {
+          "path": "blue-research/brief.md",
+          "bytes": 736,
+          "sha256": "a780d6297b52b71519e843dcae058af28ce64b8948421ce42a46a7780d9d89ea"
+        },
+        "summary": {
+          "path": "blue-research/summary.json",
+          "bytes": 2789,
+          "sha256": "661d94f0986b6393a52abdff05ba5d24f3d5a8af464eeb5d77584397b5955a84"
+        }
+      },
+      "validation": {
+        "valid": true,
+        "errors": 0,
+        "warnings": 0,
+        "fitDiagnostics": 0,
+        "blockingFitDiagnostics": 0
+      },
+      "patch": {
+        "schemaVersion": "pptx-patch/v1",
+        "ops": 1236
+      },
+      "vision": {
+        "status": "success",
+        "slideCount": 10,
+        "issueCount": 0,
+        "autoFixable": 0,
+        "bySeverity": {
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "lowBuckets": {
+          "total": 0,
+          "styleAllowed": 0,
+          "baselineKnown": 0,
+          "new": 0,
+          "changed": 0,
+          "resolved": 0,
+          "reviewable": 0,
+          "baselineUnavailable": false,
+          "baselineUpdated": false
+        },
+        "lowByFamily": {},
+        "newLowByFamily": {},
+        "changedLowByFamily": {},
+        "baseline": {
+          "schemaVersion": "pptx-nova-vision-baseline/v1",
+          "fingerprintVersion": "pptx-nova-vision-fingerprint/v1",
+          "path": "pptx-nova/benchmarks/visual/baselines/blue-research.golden-learning.vision-baseline.json",
+          "available": true,
+          "issueCount": 0
+        },
+        "stylePolicy": {
+          "schemaVersion": "pptx-nova-vision-style-policy/v1",
+          "source": "catalog.qualityProfile",
+          "minFontPt": 10.5,
+          "labelFontPt": 10.5,
+          "sourceFontPt": 10.5,
+          "note": "Contract-driven typography with a 10.5pt floor; actual render review remains required."
+        },
+        "newLowSamples": [],
+        "changedLowSamples": [],
+        "resolvedLowSamples": []
+      }
+    },
+    {
+      "id": "pink-script",
+      "deckkit": "pink-script",
+      "caseId": "pink-script.golden-editorial",
+      "kind": "golden",
+      "readiness": "production",
+      "version": "1.1.0",
+      "title": "After",
+      "bestFor": [
+        "editorial feature",
+        "luxury launch",
+        "creator brand",
+        "research keynote",
+        "编辑式品牌提案"
+      ],
+      "defaultFor": [],
+      "files": {
+        "deck": {
+          "path": "pink-script/deck.pptx",
+          "bytes": 38848,
+          "sha256": "ff4c34ee12e7a0f5d717add82a0ac75eeea7f1820fd33613eb48e9568d13ef61"
+        },
+        "contactSheet": {
+          "path": "pink-script/contact-sheet.webp",
+          "bytes": 459086,
+          "sha256": "f1f47734b0394757f14bd498ea65e51af1c559bbc86a91cdd6ba4b713bb3a071",
+          "quality": 86
+        },
+        "content": {
+          "path": "pink-script/content.json",
+          "bytes": 9533,
+          "sha256": "5b153a4c0d258c6134f4b1e7f2de02b7314fc2e04dc72049167b45aa9ac3c832"
+        },
+        "brief": {
+          "path": "pink-script/brief.md",
+          "bytes": 690,
+          "sha256": "62c658384ebb69839e6a84c9f4b5e9eb4319b2696e92430c09e682ae160813f1"
+        },
+        "summary": {
+          "path": "pink-script/summary.json",
+          "bytes": 2742,
+          "sha256": "a2d4a08382222f2608d5efaeb44e9c872e2fddbd34e4ebe249b93f6308a91bd7"
+        }
+      },
+      "validation": {
+        "valid": true,
+        "errors": 0,
+        "warnings": 0,
+        "fitDiagnostics": 0,
+        "blockingFitDiagnostics": 0
+      },
+      "patch": {
+        "schemaVersion": "pptx-patch/v1",
+        "ops": 1467
+      },
+      "vision": {
+        "status": "success",
+        "slideCount": 9,
+        "issueCount": 0,
+        "autoFixable": 0,
+        "bySeverity": {
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "lowBuckets": {
+          "total": 0,
+          "styleAllowed": 0,
+          "baselineKnown": 0,
+          "new": 0,
+          "changed": 0,
+          "resolved": 0,
+          "reviewable": 0,
+          "baselineUnavailable": false,
+          "baselineUpdated": false
+        },
+        "lowByFamily": {},
+        "newLowByFamily": {},
+        "changedLowByFamily": {},
+        "baseline": {
+          "schemaVersion": "pptx-nova-vision-baseline/v1",
+          "fingerprintVersion": "pptx-nova-vision-fingerprint/v1",
+          "path": "pptx-nova/benchmarks/visual/baselines/pink-script.golden-editorial.vision-baseline.json",
+          "available": true,
+          "issueCount": 0
+        },
+        "stylePolicy": {
+          "schemaVersion": "pptx-nova-vision-style-policy/v1",
+          "source": "catalog.qualityProfile",
+          "minFontPt": 10.5,
+          "labelFontPt": 10.5,
+          "sourceFontPt": 10.5,
+          "note": "Contract-driven typography with a 10.5pt floor; actual render review remains required."
+        },
+        "newLowSamples": [],
+        "changedLowSamples": [],
+        "resolvedLowSamples": []
+      }
+    },
+    {
+      "id": "paper-scholar",
+      "deckkit": "paper-scholar",
+      "caseId": "paper-scholar.golden-learning",
+      "kind": "golden",
+      "readiness": "default",
+      "version": "1.1.0",
+      "title": "Small routines build durable recall",
+      "bestFor": [
+        "research courseware",
+        "methods teaching",
+        "evidence report",
+        "study review",
+        "研究课件",
+        "证据报告"
+      ],
+      "defaultFor": [],
+      "files": {
+        "deck": {
+          "path": "paper-scholar/deck.pptx",
+          "bytes": 41059,
+          "sha256": "79d4d167714c04ed7851b91a8f5d7185f749804409ae17e95d7c773a6b0f3ebd"
+        },
+        "contactSheet": {
+          "path": "paper-scholar/contact-sheet.webp",
+          "bytes": 545570,
+          "sha256": "89230389f44068cc97c04e3443a073bd9a04c6bd8434087d86ffdddf839d06ce",
+          "quality": 86
+        },
+        "content": {
+          "path": "paper-scholar/content.json",
+          "bytes": 10204,
+          "sha256": "b2a77700e1c96df29c1e52fba8b09cff684e1cac74599261cb232dc264f14b96"
+        },
+        "brief": {
+          "path": "paper-scholar/brief.md",
+          "bytes": 729,
+          "sha256": "b01b64043c2352902d665e08e5fcf91614c8158abf1841a5b5aade27dd43b79c"
+        },
+        "summary": {
+          "path": "paper-scholar/summary.json",
+          "bytes": 2778,
+          "sha256": "3bc04c920916a1c1b429e149fbf5762f7f242b777d396488fecc6c1099f98766"
+        }
+      },
+      "validation": {
+        "valid": true,
+        "errors": 0,
+        "warnings": 0,
+        "fitDiagnostics": 0,
+        "blockingFitDiagnostics": 0
+      },
+      "patch": {
+        "schemaVersion": "pptx-patch/v1",
+        "ops": 879
+      },
+      "vision": {
+        "status": "success",
+        "slideCount": 8,
+        "issueCount": 0,
+        "autoFixable": 0,
+        "bySeverity": {
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "lowBuckets": {
+          "total": 0,
+          "styleAllowed": 0,
+          "baselineKnown": 0,
+          "new": 0,
+          "changed": 0,
+          "resolved": 0,
+          "reviewable": 0,
+          "baselineUnavailable": false,
+          "baselineUpdated": false
+        },
+        "lowByFamily": {},
+        "newLowByFamily": {},
+        "changedLowByFamily": {},
+        "baseline": {
+          "schemaVersion": "pptx-nova-vision-baseline/v1",
+          "fingerprintVersion": "pptx-nova-vision-fingerprint/v1",
+          "path": "pptx-nova/benchmarks/visual/baselines/paper-scholar.golden-learning.vision-baseline.json",
+          "available": true,
+          "issueCount": 0
+        },
+        "stylePolicy": {
+          "schemaVersion": "pptx-nova-vision-style-policy/v1",
+          "source": "catalog.qualityProfile",
+          "minFontPt": 10.5,
+          "labelFontPt": 10.5,
+          "sourceFontPt": 10.5,
+          "note": "Contract-driven typography with a 10.5pt floor; actual render review remains required."
+        },
+        "newLowSamples": [],
+        "changedLowSamples": [],
+        "resolvedLowSamples": []
+      }
+    },
+    {
+      "id": "editorial-forest",
+      "deckkit": "editorial-forest",
+      "caseId": "editorial-forest.golden-editorial",
+      "kind": "golden",
+      "readiness": "candidate",
+      "version": "0.2.0",
+      "title": "Quarterly Review 2026",
+      "bestFor": ["editorial review", "research recap", "studio update"],
+      "defaultFor": [],
+      "files": {
+        "deck": {
+          "path": "editorial-forest/deck.pptx",
+          "bytes": 28327,
+          "sha256": "699d14df23a5d5bce0236c8eb7741ebe5ab4a32bf52f901ed294202eb3cab2e7"
+        },
+        "contactSheet": {
+          "path": "editorial-forest/contact-sheet.webp",
+          "bytes": 447064,
+          "sha256": "91d77a2f398d02333b8bb11b848ccf5b007990470075560dc155e62517e79827",
+          "quality": 86
+        },
+        "content": {
+          "path": "editorial-forest/content.json",
+          "bytes": 7120,
+          "sha256": "d307240e9b5524dd7d4d1657138803a05154328ac3c663256e328b35e5bca3d4"
+        },
+        "brief": {
+          "path": "editorial-forest/brief.md",
+          "bytes": 678,
+          "sha256": "4983c051d49c184ae8ca8c36e4a98b42ab46567fb0b3b7a8f658b8da90c118ae"
+        },
+        "summary": {
+          "path": "editorial-forest/summary.json",
+          "bytes": 2718,
+          "sha256": "e8347fa72c365681f0accc99c528592422dc00d810119853ec9c218bfef8a3f9"
+        }
+      },
+      "validation": {
+        "valid": true,
+        "errors": 0,
+        "warnings": 0,
+        "fitDiagnostics": 0,
+        "blockingFitDiagnostics": 0
+      },
+      "patch": {
+        "schemaVersion": "pptx-patch/v1",
+        "ops": 596
+      },
+      "vision": {
+        "status": "success",
+        "slideCount": 9,
+        "issueCount": 0,
+        "autoFixable": 0,
+        "bySeverity": {
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "lowBuckets": {
+          "total": 0,
+          "styleAllowed": 0,
+          "baselineKnown": 0,
+          "new": 0,
+          "changed": 0,
+          "resolved": 0,
+          "reviewable": 0,
+          "baselineUnavailable": true,
+          "baselineUpdated": false
+        },
+        "lowByFamily": {},
+        "newLowByFamily": {},
+        "changedLowByFamily": {},
+        "baseline": {
+          "schemaVersion": "",
+          "fingerprintVersion": "",
+          "path": "pptx-nova/benchmarks/visual/baselines/editorial-forest.golden-editorial.vision-baseline.json",
+          "available": false,
+          "issueCount": 0
+        },
+        "stylePolicy": {
+          "schemaVersion": "pptx-nova-vision-style-policy/v1",
+          "source": "catalog.qualityProfile",
+          "minFontPt": 11,
+          "labelFontPt": 11,
+          "sourceFontPt": 11,
+          "note": "Contract-driven typography with a 11pt floor; actual render review remains required."
+        },
+        "newLowSamples": [],
+        "changedLowSamples": [],
+        "resolvedLowSamples": []
+      }
+    },
+    {
+      "id": "monochrome",
+      "deckkit": "monochrome",
+      "caseId": "monochrome.golden-library",
+      "kind": "golden",
+      "readiness": "candidate",
+      "version": "0.2.0",
+      "title": "Community reading A service ledger",
+      "bestFor": ["research synthesis", "literary report", "policy brief", "bilingual editorial"],
+      "defaultFor": [],
+      "files": {
+        "deck": {
+          "path": "monochrome/deck.pptx",
+          "bytes": 44881,
+          "sha256": "3d13e4a87b23bd8197a3f6f2fef8fbcbf26431986045f297cc701388988b7d9b"
+        },
+        "contactSheet": {
+          "path": "monochrome/contact-sheet.webp",
+          "bytes": 462624,
+          "sha256": "2ca221e032bca02e7513e9b292a808b2ffb3b6d9ae69f672c6e79f2a952a4067",
+          "quality": 86
+        },
+        "content": {
+          "path": "monochrome/content.json",
+          "bytes": 10000,
+          "sha256": "80531ab6a38f4b44ad8b33364838df839e2eb1214241e03eac181e1ed65ba961"
+        },
+        "brief": {
+          "path": "monochrome/brief.md",
+          "bytes": 696,
+          "sha256": "8cd0e277189401c0200640c5c434cf970d16047381af6653efc6267ec882e180"
+        },
+        "summary": {
+          "path": "monochrome/summary.json",
+          "bytes": 2701,
+          "sha256": "f5c5a3ced2c6c01acbe60d0980afa21c910ead385219c017da6f2bb6d40174d3"
+        }
+      },
+      "validation": {
+        "valid": true,
+        "errors": 0,
+        "warnings": 0,
+        "fitDiagnostics": 0,
+        "blockingFitDiagnostics": 0
+      },
+      "patch": {
+        "schemaVersion": "pptx-patch/v1",
+        "ops": 1072
+      },
+      "vision": {
+        "status": "success",
+        "slideCount": 16,
+        "issueCount": 0,
+        "autoFixable": 0,
+        "bySeverity": {
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "lowBuckets": {
+          "total": 0,
+          "styleAllowed": 0,
+          "baselineKnown": 0,
+          "new": 0,
+          "changed": 0,
+          "resolved": 0,
+          "reviewable": 0,
+          "baselineUnavailable": true,
+          "baselineUpdated": false
+        },
+        "lowByFamily": {},
+        "newLowByFamily": {},
+        "changedLowByFamily": {},
+        "baseline": {
+          "schemaVersion": "",
+          "fingerprintVersion": "",
+          "path": "pptx-nova/benchmarks/visual/baselines/monochrome.golden-library.vision-baseline.json",
+          "available": false,
+          "issueCount": 0
+        },
+        "stylePolicy": {
+          "schemaVersion": "pptx-nova-vision-style-policy/v1",
+          "source": "catalog.qualityProfile",
+          "minFontPt": 10.5,
+          "labelFontPt": 10.5,
+          "sourceFontPt": 10.5,
+          "note": "Contract-driven typography with a 10.5pt floor; actual render review remains required."
+        },
+        "newLowSamples": [],
+        "changedLowSamples": [],
+        "resolvedLowSamples": []
+      }
+    }
+  ]
+}

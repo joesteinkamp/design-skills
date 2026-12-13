@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-fonts="geist martian-mono" data-mg-face="mono" data-seed="7">
+<head>
+<meta charset="utf-8">
+<title>motion blur sports poster: FOOT</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<link rel="stylesheet" href="style.css">
+<script src="style.js"></script>
+<style>
+  /* LAYOUT FOOT (the numeral at the foot). 1080 x 1242 CSS px. Every part is a PLACEHOLDER: fill it with the piece's
+     own data or delete it. Mirror the whole layout (left for right) when the athlete travels toward the top right.
+     - The numeral in a BOTTOM corner, its ink on the side and bottom margins (cap 26% W), over the athlete's legs, the
+       implement or the athlete's own shadow, never on empty ground, the face or white kit.
+     - The opposite top corner holds one column, 20-21% W, from the top margin to 55-62% of the height: a series code
+       lockup (a label, Geist 500 cap 1.6% W tracked +0.1em; the code, Geist 700 cap 7.4% W; a mono label), then a
+       ruled table (mg-table: an outer box, a divider, 5-7 rows on a pitch of 3.5% W), a bracketed status box (a label,
+       two mono lines, a short hatch), and a numbered state list with round markers (mg-phases mode="list").
+     - Beside the numeral on the foot, bottoms on the bottom margin: a certification lockup (a word in Geist 400, cap
+       2% W, two mono lines, a hatch rule 17% W long) and a small upright globe (about 10% W) with its coordinates and
+       IATA city code beside it.
+     - The athlete's head and the top of the move fill the rest; the middle of the sheet stays bare. */
+  #num  { left: var(--m); bottom: 56px; }
+  #col  { right: var(--m); top: var(--mt); width: 224px; }
+  #cert { left: 600px; bottom: 62px; }   /* 3% W or more clear of the numeral's ink */
+  #geo  { right: var(--m); bottom: 70px; }
+</style>
+</head>
+<body>
+<print-canvas w="1080" h="1242" ground="#1a1c1e" ground-texture="flat">
+  <!-- the photograph: film.py fit, (smear), grade -> pic/graded.png. After the render, film.py finish prints the type into it -->
+  <div class="wrap"><img src="pic/graded.png" alt=""></div>
+
+  <!-- the numeral at the foot: two figures, Geist 750, cap 26% of the width -->
+  <div id="num" class="numeral" data-text="00" data-ink-h="280"></div>
+
+  <!-- the column in the opposite top corner -->
+  <div id="col" class="mg-stack" style="gap:0">
+    <div class="t" style="font-weight:500;font-size:25px;letter-spacing:0.1em">LABEL</div>
+    <div class="code" style="font-weight:700;font-size:113px;letter-spacing:-0.01em;margin-top:4px">X0</div>
+    <div class="m" style="font-size:15px;margin-top:6px">A MONO LABEL</div>
+    <print-orn name="mg-table" w="224" font="14" row="38" split="0.4" rows="KEY=VALUE|KEY=VALUE|KEY=VALUE|KEY=VALUE|KEY=VALUE" stroke="1.5" style="margin-top:38px"></print-orn>
+    <div class="corners" style="position:relative;--arm:12px;width:224px;box-sizing:border-box;padding:10px 18px 10px;margin-top:28px;display:flex;flex-direction:column;gap:4px">
+      <div class="t" style="font-weight:500;font-size:15px">LABEL</div>
+      <div class="mg-row" style="justify-content:space-between;align-self:stretch">
+        <div class="m" style="line-height:16px">KEY: VALUE<br>KEY: VALUE</div>
+        <div class="hatch" style="width:40px;height:9px"></div>
+      </div>
+    </div>
+    <div class="t" style="font-weight:500;font-size:15px;margin-top:28px">LABEL</div>
+    <print-orn name="mg-phases" mode="list" w="224" font="12" labels="ONE|TWO|THREE|FOUR|FIVE" at="3" stroke="1.5" style="margin-top:12px"></print-orn>
+  </div>
+
+  <!-- the foot beside the numeral: a certification lockup and a small globe with its place -->
+  <div id="cert" class="mg-stack" style="gap:8px">
+    <div class="t" style="font-weight:400;font-size:31px;letter-spacing:0.02em">WORD +</div>
+    <div class="m" style="line-height:17px">A SHORT LINE<br>A SECOND LINE</div>
+    <print-orn name="mg-hatch" size="9" w="184" stroke="1.5" frame="0" style="margin-top:22px"></print-orn>
+  </div>
+  <div id="geo" class="mg-row" style="gap:14px;align-items:flex-start">
+    <print-orn name="mg-globe" size="112" lat="0" lon="0" stroke="2"></print-orn>
+    <div class="m" style="line-height:19px;margin-top:22px">00.0000° N<br>00.0000° E<br><br>XXX | XXX</div>
+  </div>
+</print-canvas>
+</body>
+</html>

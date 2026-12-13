@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-fonts="geist martian-mono" data-mg-face="grot" data-seed="7">
+<head>
+<meta charset="utf-8">
+<title>motion blur sports poster: FORM</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<link rel="stylesheet" href="style.css">
+<script src="style.js"></script>
+<style>
+  /* LAYOUT FORM. 1080 x 1242 CSS px. A black scrim at 50%, inset 7.1% W (77 px) left and right and 9.9% W (107 px)
+     top and bottom, corner brackets at its corners. Inside, 3.0% W (32 px) of padding, then a three-column form in
+     .form caps (Geist 600, rows cap 1.1% W, pitch 2.2% W): three columns, at 10% W, 45-50% W and 78-84% W of the
+     sheet, keys then values on a tab. Each head (.h) a size smaller than its rows (cap 1.0% W) with 6 px more before
+     them. Four bands down the scrim, their tops near 15%, 40%, 63% and 80% of the height, and EVERY band fills all
+     three columns (a band of one column leaves the panel's right two-thirds empty: caught in round 4). No row crosses
+     the face: the head sits in a gap between bands or columns. No rule under any head, no display line.
+     Bottom right inside the scrim: three pictograms (mg-figure: FILLED figures with tapered limbs, 5-7% W tall), three
+     successive phases of the move on one baseline, no rules between them; a 2 px rule under them, then a tiny caption
+     tracked wide at the left in your own words (.foot-cap) and the arrow alone at the right. No numeral. The
+     picture's grade is measured on pic/graded.png (--photo): the scrim halves it. */
+  #scrim { left: 77px; right: 77px; top: 107px; bottom: 107px; }
+  #c1 { left: 108px; top: 186px; } #c2 { left: 508px; top: 186px; } #c3 { left: 866px; top: 186px; }
+  #s2a { left: 108px; top: 497px; } #s2b { left: 508px; top: 497px; } #s2c { left: 866px; top: 497px; }
+  #s3a { left: 108px; top: 782px; } #s3b { left: 508px; top: 782px; } #s3c { left: 866px; top: 782px; }
+  #s4a { left: 108px; top: 994px; } #s4b { left: 508px; top: 994px; }
+  #pict { right: 109px; bottom: 139px; }
+</style>
+</head>
+<body>
+<print-canvas w="1080" h="1242" ground="#1a1c1e" ground-texture="flat">
+  <div class="wrap"><img src="pic/graded.png" alt=""></div>
+  <div id="scrim" class="scrim corners"></div>
+  <div id="c1" class="form"><span class="h">TO</span>
+<span class="k">NAME</span>VALUE
+<span class="k">LINE</span>VALUE</div>
+  <div id="c2" class="form"><span class="h">REF</span>
+<span class="k">KEY</span>VALUE</div>
+  <div id="c3" class="form"><span class="h">QTY</span>
+001</div>
+  <div id="s2a" class="form"><span class="h">DETAILS</span>
+<span class="k">KEY</span>VALUE
+<span class="k">KEY</span>VALUE</div>
+  <div id="s2b" class="form"><span class="h">CODE</span>
+VALUE
+VALUE</div>
+  <div id="s2c" class="form"><span class="h">CHECK</span>
+OK
+OK</div>
+  <div id="s3a" class="form"><span class="h">CONTACT</span>
+LINE
+LINE</div>
+  <div id="s3b" class="form"><span class="h">ACCOUNT</span>
+<span class="k">KEY</span>VALUE
+<span class="k">KEY</span>VALUE</div>
+  <div id="s3c" class="form"><span class="h">REF</span>
+VALUE</div>
+  <div id="s4a" class="form"><span class="h">NOTES</span>
+LINE
+LINE</div>
+  <div id="s4b" class="form"><span class="h">HANDLING</span>
+LINE
+LINE</div>
+  <div id="pict" class="mg-stack" style="align-items:stretch;gap:8px">
+    <div class="mg-row" style="gap:34px;align-items:flex-end">
+      <!-- three phases of one move (here a runner: push, flight, landing), each 11 joints: head, neck, hip, elbow, hand,
+           elbow, hand, knee, foot, knee, foot. Redraw the joints for your sport's move. -->
+      <print-orn name="mg-figure" size="64" w="52" joints="0.6,0.08;0.54,0.19;0.42,0.5;0.66,0.33;0.76,0.22;0.36,0.34;0.26,0.44;0.66,0.62;0.62,0.84;0.3,0.72;0.1,0.95"></print-orn>
+      <print-orn name="mg-figure" size="64" w="52" joints="0.6,0.1;0.53,0.21;0.44,0.52;0.4,0.35;0.3,0.44;0.64,0.34;0.74,0.24;0.4,0.7;0.22,0.8;0.66,0.68;0.7,0.92"></print-orn>
+      <print-orn name="mg-figure" size="64" w="52" joints="0.58,0.06;0.53,0.18;0.47,0.5;0.62,0.32;0.7,0.24;0.4,0.33;0.36,0.45;0.58,0.7;0.52,0.95;0.38,0.7;0.3,0.86"></print-orn>
+    </div>
+    <div class="hair" style="border-top-width:2px"></div>
+    <div class="mg-row" style="justify-content:space-between;align-items:center"><span class="foot-cap">CAPTION</span><span class="foot-cap" style="letter-spacing:0">&rarr;</span></div>
+  </div>
+</print-canvas>
+</body>
+</html>

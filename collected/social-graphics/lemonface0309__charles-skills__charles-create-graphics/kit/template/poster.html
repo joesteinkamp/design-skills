@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" data-fonts="archivo jetbrains-mono" data-seed="4">
+<head>
+<meta charset="utf-8">
+<title>poster</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<style>
+  /* A full-sheet poster, 1214 x 2048 (his shape). For 3:4 use w="1080" h="1440"; for a tutorial step use w="642" h="856"
+     and scale every size below by 0.529. Margins are 4 to 6% of the width: here 64 px.
+     Layers: 1 picture, 2 colour, 3 headline, 4 small type, 5 ornaments, 6 texture. */
+  :root { --ink: oklch(0.20 0.004 108); --paper: #E6E2D9; --m: 64px; }
+  .sheet { inset: 0; }
+  .headline { left: var(--m); top: 58px; font-size: 236px; line-height: 0.80; letter-spacing: -0.005em; text-transform: uppercase; }
+  .number { right: var(--m); top: 58px; font-size: 80px; line-height: 0.8; }
+  .list { left: var(--m); top: 770px; font-size: 50px; line-height: 1.12; text-transform: uppercase; }
+  .foot { left: var(--m); bottom: 70px; font-size: 37px; line-height: 1.25; text-transform: uppercase; }
+  .mark { right: var(--m); bottom: 66px; }
+</style>
+</head>
+<body>
+<print-canvas w="1214" h="2048">
+  <print-paper class="sheet" color="var(--paper)">
+    <!-- 1 picture: <print-photo src="pic/photo.jpg" mode="grain" style="left:0;top:520px;width:1214px;height:1200px" data-step="1" data-layer="picture"></print-photo> -->
+    <!-- 2 colour: <print-gradient class="fill" stops="0:#0b0a09, 0.55:#f2551c, 1:#eedcc8" angle="72" data-step="2" data-layer="colour"></print-gradient> -->
+    <h1 class="headline grot-x ink-press" data-step="3" data-layer="headline">Two<br>words</h1>
+    <div class="number mono ink" data-step="4" data-layer="small">01</div>
+    <p class="list mono ink" data-step="4" data-layer="small">One<br>word<br>a line</p>
+    <p class="foot mono ink" data-step="4" data-layer="small">A place<br>and a year</p>
+    <print-orn class="mark ink" name="rings" n="2" size="130" stroke="3" data-step="5" data-layer="ornaments"></print-orn>
+  </print-paper>
+  <print-grain amount="0.09" size="1.2" data-step="6" data-layer="texture"></print-grain>
+</print-canvas>
+</body>
+</html>

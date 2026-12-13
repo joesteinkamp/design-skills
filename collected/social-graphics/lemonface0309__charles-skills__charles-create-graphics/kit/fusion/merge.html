@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The reveal: two source cards become the poster</title>
+<!--
+  A page for moment.mjs. Two source cards sit side by side. On t = 0 they become the poster in ONE move: the
+  rectangle round them narrows and grows taller at once (its area about the same) until it is the poster's box, and
+  the poster's own box travels from where a lock puts it to its place on the same curve, so they arrive together and
+  nothing lands and then slides. Both cards are wiped off from the gap toward their outer edges by `seam`, while the
+  move is still fast; where the rectangle is still wider than the poster's box, that margin is the poster's own edge
+  colour, closing in. At rest by `move`; nothing moves after. One rectangle at every instant, nothing bare inside it,
+  and the page is clear outside it, so render it with --alpha to lay it over footage.
+
+  When one card's picture is IN the poster (register.py finds where), give `lock` and `S`: the poster is then drawn
+  registered to that card, so its picture lies exactly over the card's picture and the two travel as one. The eye
+  follows one picture from the card into the poster. Crop that card from INSIDE the poster's own crop of its source
+  (register.py's s between 0.6 and 0.95, the card's square wholly inside the poster): a card that shows more than the
+  poster leaves bare corners as it goes. At s = slot / poster width the picture keeps its size the whole way.
+
+  node <kit>/fusion/moment.mjs <kit>/fusion/merge.html --out <dir>/out/merge --w 1000 --h 640 --dur 2.4 --alpha \
+       --set a=/abs/card-a.png --set b=/abs/card-b.png --set poster=/abs/piece.png \
+       --set A=110,170,360 --set B=530,170,360 --set P=275,16,450,600 [--set lock=b --set S=0.80,0.17,0.04]
+
+  Query (lengths in the stage's CSS px):
+    a, b, poster   pictures (absolute paths or URLs). Square files for the cards; the poster at its own shape
+    A, B           each card's slot: left,top,size
+    P              the poster's box: left,top,width,height
+    lock           a | b : the card whose picture is in the poster
+    S              where that card lies on the poster: s,tx,ty with poster = s * card + (tx, ty), the card measured
+                   in card widths (0..1) and the poster in poster widths (so its height is 4/3 on a 3:4 sheet).
+                   register.py prints it
+    move           seconds until everything is at rest (0.35)
+    seam           seconds until both cards are gone (0.2). `meet` is the old name, still read
+    ease           the curve, as cubic-bezier numbers x1,y1,x2,y2 (0.3,0.1,0.2,1: moving on frame 1, no slam, a soft
+                   landing). The seam uses the same curve over its own time
+    lockfx         wipe | fade : how the locked card leaves the poster already under it (wipe, the default; a fade
+                   read as a double exposure to a motion judge)
+    delay          seconds before it starts (0)
+    shutter        motion blur while anything moves: the share of a frame's time the shutter is open (0.35; more
+                   smears the type at the moment of merging), averaged over 16 samples. moment.mjs passes fps
+    only           a | ab | poster : draw that state still, whatever t is (for the stills before and after the clip)
+-->
+<style>
+  html, body { margin: 0; background: transparent; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const q = new URLSearchParams(location.search);
+const num = (k, d) => (q.has(k) ? parseFloat(q.get(k)) : d);
+const list = (k, d) => (q.has(k) ? q.get(k).split(',').map(parseFloat) : d);
+const W = innerWidth, H = innerHeight, DPR = devicePixelRatio || 1;
+const cv = document.getElementById('c'); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); cv.style.width = W + 'px'; cv.style.height = H + 'px';
+const ctx = cv.getContext('2d', { willReadFrequently: true }); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+const [ax, ay, as] = list('A', [110, 170, 360]), [bx, by, bs] = list('B', [530, 170, 360]), [px, py, pw, ph] = list('P', [275, 16, 450, 600]);
+const SEAM = num('seam', num('meet', 0.2)), MOVE = num('move', 0.35), DELAY = num('delay', 0), ONLY = q.get('only');
+const LOCK = q.get('lock'), S = list('S', null);
+const SHUTTER = num('shutter', 0.35), FPS = num('fps', 30), SAMPLES = 16;
+const src = (v) => (/^(https?:|file:|data:|blob:)/.test(v) ? v : 'file://' + encodeURI(v));
+// Pictures come in as blobs, so the canvas stays readable (the shutter's average reads its pixels back).
+const load = async (k) => {
+  const r = await fetch(src(q.get(k)));
+  if (!r.ok && r.status !== 0) throw new Error('cannot load ' + q.get(k));
+  return createImageBitmap(await r.blob());
+};
+let IA, IB, IP;
+let EDGE = { l: 'rgb(0,0,0)', r: 'rgb(0,0,0)' };
+// The poster's own colour down each side (the median of its outermost columns): while the rectangle is still wider
+// than the poster's box, the margin between them takes that colour, so it reads as the poster's sheet closing in.
+function edges(im) {
+  const c = document.createElement('canvas'); c.width = 64; c.height = 128; const g = c.getContext('2d');
+  g.drawImage(im, 0, 0, 64, 128); const d = g.getImageData(0, 0, 64, 128).data;
+  const med = (x0, x1) => { const r = [], gg = [], b = []; for (let y = 0; y < 128; y++) for (let x = x0; x < x1; x++) { const i = (y * 64 + x) * 4; r.push(d[i]); gg.push(d[i + 1]); b.push(d[i + 2]); }
+    const m = (a) => a.sort((p, q) => p - q)[a.length >> 1]; return `rgb(${m(r)},${m(gg)},${m(b)})`; };
+  return { l: med(0, 2), r: med(62, 64) };
+}
+window.ready = Promise.all([load('a'), load('b'), load('poster')]).then(([a, b, p]) => { IA = a; IB = b; IP = p; EDGE = edges(p); });
+
+const lerp = (a, b, t) => a + (b - a) * t;
+const clamp = (v) => Math.min(1, Math.max(0, v));
+// One cubic-bezier curve, solved for x by Newton's method then bisection.
+const [X1, Y1, X2, Y2] = list('ease', [0.3, 0.1, 0.2, 1]);
+const bz = (a1, a2, t) => 3 * a1 * t * (1 - t) * (1 - t) + 3 * a2 * t * t * (1 - t) + t * t * t;
+const dbz = (a1, a2, t) => 3 * a1 * (1 - t) * (1 - t) + 6 * (a2 - a1) * t * (1 - t) + 3 * (1 - a2) * t * t;
+function ease(x) {
+  x = clamp(x); if (x === 0 || x === 1) return x;
+  let t = x;
+  for (let i = 0; i < 8; i++) { const d = bz(X1, X2, t) - x, s = dbz(X1, X2, t); if (Math.abs(d) < 1e-6) break; if (Math.abs(s) < 1e-6) break; t = clamp(t - d / s); }
+  let lo = 0, hi = 1;
+  for (let i = 0; i < 30 && Math.abs(bz(X1, X2, t) - x) > 1e-6; i++) { if (bz(X1, X2, t) < x) lo = t; else hi = t; t = (lo + hi) / 2; }
+  return bz(Y1, Y2, t);
+}
+
+function cover(im, x, y, w, h) {           // im cut to the box's shape round its centre, then drawn into it
+  const s = Math.max(w / im.width, h / im.height), sw = w / s, sh = h / s;
+  ctx.drawImage(im, (im.width - sw) / 2, (im.height - sh) / 2, sw, sh, x, y, w, h);
+}
+const clipTo = (r, fn) => { if (r[2] <= 0 || r[3] <= 0) return; ctx.save(); ctx.beginPath(); ctx.rect(r[0], r[1], r[2], r[3]); ctx.clip(); fn(); ctx.restore(); };
+
+// The poster's own box. Locked: it starts where the locked card's picture puts it (so the two pictures coincide) and
+// travels to P on the same curve as the rectangle, its size changing by ratio so it never bulges.
+function posterBox(e) {
+  if (!LOCK || !S) return [px, py, pw, ph];
+  const [s, tx, ty] = S, [cx, cy, cs] = LOCK === 'a' ? [ax, ay, as] : [bx, by, bs];
+  const w0 = cs / s, x0 = cx - (tx / s) * cs, y0 = cy - (ty / s) * cs, h0 = w0 * ph / pw;   // poster = s * card + t, turned round
+  const w = w0 * Math.pow(pw / w0, e), hgt = w * ph / pw;
+  const mx = lerp(x0 + w0 / 2, px + pw / 2, e), my = lerp(y0 + h0 / 2, py + ph / 2, e);
+  return [mx - w / 2, my - hgt / 2, w, hgt];
+}
+// The locked card's own picture, drawn through the poster's box so it stays exactly under the poster's picture.
+function lockedCard(im, box) {
+  const [s, tx, ty] = S, k = box[2];                                                // one poster width, in stage px
+  // snapped to the device-pixel grid: a hair of float error otherwise resamples the card, and frame 0 stops matching
+  // the two-card still (a whole card off by a few levels, its edges by 28)
+  const snap = (v) => Math.round(v * DPR) / DPR;
+  const x0 = snap(box[0] + tx * k), y0 = snap(box[1] + ty * k), x1 = snap(box[0] + (tx + s) * k), y1 = snap(box[1] + (ty + s) * k);
+  ctx.drawImage(im, x0, y0, x1 - x0, y1 - y0);
+}
+
+function draw(t) {
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H); ctx.globalAlpha = 1;
+  if (ONLY === 'a' || ONLY === 'ab') { cover(IA, ax, ay, as, as); if (ONLY === 'ab') cover(IB, bx, by, bs, bs); return; }
+  const u = ONLY === 'poster' ? MOVE : Math.max(0, t - DELAY);
+  const e = ease(u / MOVE), es = ease(u / SEAM);
+  // ONE curve: the rectangle goes from the pair's outline to the poster's box (it narrows and grows taller at once,
+  // its area about the same), and the poster's own box travels from where the lock puts it to P, both on e. They
+  // arrive together, so the poster never lands and then slides.
+  const ux0 = Math.min(ax, bx), uy0 = Math.min(ay, by), ux1 = Math.max(ax + as, bx + bs), uy1 = Math.max(ay + as, by + bs);
+  const el = lerp(ux0, px, e), er = lerp(ux1, px + pw, e), top = lerp(uy0, py, e), bot = lerp(uy1, py + ph, e), side = bot - top;
+  const box = posterBox(e), [cl, ct, cw] = box, cr = cl + cw;
+  const locked = LOCK && S, fx = q.get('lockfx') || 'wipe';
+  const poster = () => ctx.drawImage(IP, ...box);
+  const fill = (x0, x1, col) => { if (x1 > x0) { ctx.fillStyle = col; ctx.fillRect(x0, top, x1 - x0, side); } };
+  // Both cards leave by `seam`, while the move is still fast: each is wiped from the gap toward its outer edge. Where
+  // the rectangle is still wider than the poster's box, the margin is the poster's own edge colour, closing on e.
+  const seam0 = (ax + as + bx) / 2;
+  let inL = seam0, inR = seam0;
+  if (locked) { const f0 = cl + S[1] * cw, f1 = f0 + S[0] * cw; if (LOCK === 'b') inL = inR = f0; else inL = inR = f1; }
+  const sl = lerp(inL, el, es), sr = lerp(inR, er, es);              // the seam's two edges
+  // the poster, inside its own box and the rectangle, from the seam's left edge to its right edge (all of it, under
+  // a locked card); then the margins in its edge colours; then the cards outside the seam
+  const pl = Math.max(locked && LOCK === 'a' ? el : sl, cl), pr = Math.min(locked && LOCK === 'b' ? er : sr, cr);
+  clipTo([pl, top, pr - pl, side], poster);
+  fill(sl, Math.min(cl, sr), EDGE.l); fill(Math.max(cr, sl), sr, EDGE.r);
+  if (locked && LOCK === 'a') {
+    if (fx === 'fade') { if (es < 1) { ctx.globalAlpha = 1 - es; clipTo([el, top, inL - el, side], () => lockedCard(IA, box)); ctx.globalAlpha = 1; } }
+    else clipTo([el, top, sl - el, side], () => lockedCard(IA, box));
+  } else clipTo([el, top, sl - el, side], () => cover(IA, el, top, side, side));
+  if (locked && LOCK === 'b') {
+    if (fx === 'fade') { if (es < 1) { ctx.globalAlpha = 1 - es; clipTo([inR, top, er - inR, side], () => lockedCard(IB, box)); ctx.globalAlpha = 1; } }
+    else clipTo([sr, top, er - sr, side], () => lockedCard(IB, box));
+  } else clipTo([sr, top, er - sr, side], () => cover(IB, er - side, top, side, side));
+}
+
+// A frame is the average of what the shutter saw: SAMPLES drawings spread over SHUTTER of the frame's time. They are
+// summed as floats with colour weighted by its alpha (an 8-bit canvas adding sixteen sixteenths leaves sixteen levels of
+// grey). Only while something moves; a still frame is drawn once, so it stays exact.
+let sum = null;
+window.seek = (t) => {
+  const moving = !ONLY && SHUTTER > 0 && t > DELAY && t - DELAY < MOVE + 1 / FPS;
+  if (!moving) { draw(t); return; }
+  const n = cv.width * cv.height * 4;
+  if (!sum) sum = new Float32Array(n); else sum.fill(0);
+  for (let k = 0; k < SAMPLES; k++) {
+    draw(Math.max(0, t - (SHUTTER / FPS) * (1 - (k + 0.5) / SAMPLES)));       // the shutter closes ON the frame's time
+    const d = ctx.getImageData(0, 0, cv.width, cv.height).data;
+    for (let i = 0; i < n; i += 4) { const al = d[i + 3]; if (al) { sum[i] += d[i] * al; sum[i + 1] += d[i + 1] * al; sum[i + 2] += d[i + 2] * al; sum[i + 3] += al; } }
+  }
+  const out = ctx.createImageData(cv.width, cv.height), o = out.data;
+  for (let i = 0; i < n; i += 4) { const al = sum[i + 3]; if (al) { o[i] = sum[i] / al; o[i + 1] = sum[i + 1] / al; o[i + 2] = sum[i + 2] / al; o[i + 3] = al / SAMPLES; } }   // a clamped array rounds to nearest itself
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.putImageData(out, 0, 0);
+};
+</script>
+</body>
+</html>
