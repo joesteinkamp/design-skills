@@ -1,0 +1,125 @@
+/* charles-print kit: base styles. A piece is one <print-canvas> holding paper, picture, type and ornaments.
+   Sizes are CSS px on the canvas (1080 x 1350 for a stamp on its ground); the renderer multiplies by --scale. */
+
+:root {
+  --ink: oklch(0.21 0.02 60);          /* warm near-black: printed black is never #000 */
+  --paper: #F3EAD9;
+  --serif: 'Newsreader', 'Times New Roman', serif;
+  --serif-fine: 'Cormorant Garamond', 'Newsreader', serif;
+  --grot: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --word: 'Anton', 'Archivo', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --jp: 'Noto Sans JP', 'Hiragino Sans', sans-serif;
+  --jp-mincho: 'Shippori Mincho', 'Hiragino Mincho ProN', serif;
+}
+
+html, body { margin: 0; padding: 0; background: #6f6f6f; }
+body { -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; font-kerning: normal; }
+
+print-canvas { display: block; position: relative; overflow: hidden; color: var(--ink); }
+print-canvas > .pc-ground { position: absolute; inset: 0; width: 100%; height: 100%; }
+print-canvas > * { position: absolute; }
+
+/* ---- the stamp ---- */
+print-stamp { display: block; position: absolute; }
+print-stamp.center { left: 50%; top: 50%; translate: -50% -50%; }
+.ps-shadow { position: absolute; inset: 0; }
+.ps-shadow-soft { filter: drop-shadow(0 0.7px 0.6px rgba(74, 52, 30, 0.32)) drop-shadow(1.5px 5px 7px rgba(74, 52, 30, 0.15)) drop-shadow(3px 13px 20px rgba(74, 52, 30, 0.10)); }
+.ps-shadow-lift { filter: drop-shadow(0 0.8px 0.7px rgba(74, 52, 30, 0.34)) drop-shadow(3px 9px 12px rgba(74, 52, 30, 0.18)) drop-shadow(6px 22px 34px rgba(74, 52, 30, 0.14)); }
+.ps-shadow-none { filter: none; }
+.ps-shadow-dark { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.5)) drop-shadow(2px 8px 16px rgba(0, 0, 0, 0.35)); }
+.ps-paper { position: absolute; inset: 0; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; isolation: isolate; overflow: hidden; }
+.ps-tex { position: absolute; inset: 0; }
+.ps-body { position: absolute; inset: 0; }
+.ps-body > * { position: absolute; }
+print-cell { display: block; position: absolute; }
+print-cell > * { position: absolute; }
+
+/* ---- paper, gradient, grain blocks ---- */
+print-paper, print-gradient { display: block; position: absolute; overflow: hidden; isolation: isolate; }
+print-paper > canvas.pp-tex, print-gradient > canvas.pg-tex { position: absolute; inset: 0; }
+print-paper > *, print-gradient > * { position: absolute; }
+print-photo { display: block; position: absolute; overflow: hidden; }
+print-grain { display: block; position: absolute; inset: 0; pointer-events: none; }
+print-grain > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fill { inset: 0; width: 100%; height: 100%; }
+
+/* ---- ink: how type and marks sit on paper ---- */
+.ink { color: var(--ink); mix-blend-mode: multiply; filter: url(#print-ink); }
+.ink-press { color: var(--ink); mix-blend-mode: multiply; filter: url(#print-ink-press); }
+.ink-worn { color: var(--ink); mix-blend-mode: multiply; filter: url(#print-ink-worn); }
+.ink-field { mix-blend-mode: multiply; filter: url(#print-ink-field); }
+.ink-clean { color: var(--ink); mix-blend-mode: multiply; }
+.knock { mix-blend-mode: normal; }                /* light type reversed out of a dark field: no multiply */
+.knock.ink, .knock.ink-press, .knock.ink-worn, .knock.ink-field { mix-blend-mode: normal; }
+
+/* One ink printed a hair off register: put it on a flat colour shape or a second-colour word, never on small type. */
+.misreg { translate: 1.6px -1.1px; }
+
+/* A scanned plate or engraving whose own paper has been lifted to white (print.mjs plate): it sinks into our paper. */
+img.plate, .plate { mix-blend-mode: multiply; }
+img { display: block; }
+
+/* ---- type roles (families load from the kit's font cache; see fonts.json) ---- */
+.serif { font-family: var(--serif); font-optical-sizing: auto; font-weight: 400; }
+.serif-fine { font-family: var(--serif-fine); font-weight: 500; }
+.grot { font-family: var(--grot); font-weight: 600; }
+.grot-x { font-family: var(--grot); font-stretch: 62%; font-weight: 900; }
+.grot-w { font-family: var(--grot); font-stretch: 125%; font-weight: 900; }
+.word { font-family: var(--word); font-weight: 400; }
+.mono { font-family: var(--mono); font-weight: 500; }
+.jp { font-family: var(--jp); font-weight: 900; }
+.jp-mincho { font-family: var(--jp-mincho); font-weight: 400; }
+.caps { text-transform: uppercase; letter-spacing: 0.24em; }
+.vertical { writing-mode: vertical-rl; text-orientation: upright; }
+.turn { writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap; }      /* Latin type turned to read up a side */
+.lining { font-variant-numeric: lining-nums; }
+.oldstyle { font-variant-numeric: oldstyle-nums; }
+.tnum { font-variant-numeric: tabular-nums; }
+h1, h2, h3, p { margin: 0; font-weight: inherit; }
+
+/* ---- type hung from the frame (corner anchoring) ----
+   A block of type hangs from one corner or edge of the frame and grows away from it, so moving a block to another
+   corner is one word: tl, tr, bl, br (corners), tc, bc (centred on the top or bottom edge). --inset is the distance
+   from the stamp's edge to the type: the margin plus about 22 px. */
+.hang { display: flex; flex-direction: column; gap: var(--hang-gap, 16px); max-width: 64%; }
+.hang.tl { left: var(--inset, 56px); top: var(--inset, 56px); align-items: flex-start; text-align: left; }
+.hang.tr { right: var(--inset, 56px); top: var(--inset, 56px); align-items: flex-end; text-align: right; }
+.hang.bl { left: var(--inset, 56px); bottom: var(--inset, 56px); align-items: flex-start; text-align: left; }
+.hang.br { right: var(--inset, 56px); bottom: var(--inset, 56px); align-items: flex-end; text-align: right; }
+.hang.tc { left: var(--inset, 56px); right: var(--inset, 56px); top: var(--inset, 56px); align-items: center; text-align: center; max-width: none; }
+.hang.bc { left: var(--inset, 56px); right: var(--inset, 56px); bottom: var(--inset, 56px); align-items: center; text-align: center; max-width: none; }
+.hang.tr .caps, .hang.br .caps { margin-right: -0.26em; }      /* tracking adds a space after the last letter */
+.hang.tc .caps, .hang.bc .caps { margin-right: -0.26em; }
+
+/* Period faces (fonts.json). Pick by the picture's date and process, not by habit: a stamp's face is the first
+   thing that says when and how it was printed. List the face in <html data-fonts="..."> as well. */
+.garamond { font-family: 'EB Garamond', var(--serif); font-weight: 500; }
+.fell { font-family: 'IM Fell English', var(--serif); font-weight: 400; }
+.fell-sc { font-family: 'IM Fell English SC', 'IM Fell English', var(--serif); font-weight: 400; }
+.caslon { font-family: 'Libre Caslon Text', var(--serif); font-weight: 400; }
+.bodoni { font-family: 'Bodoni Moda', var(--serif); font-optical-sizing: auto; font-weight: 400; }
+.oldstd { font-family: 'Old Standard TT', var(--serif); font-weight: 400; }
+
+/* ---- small parts ---- */
+.rule { display: block; height: 0; width: 1.7em; border-top: 1px solid currentColor; }
+.keyline { box-sizing: border-box; border: 1px solid currentColor; pointer-events: none; }
+
+/* Frames: what separates the picture from the margin. Put one class on the frame element (the template's .keyline
+   div) or on the picture box. Each belongs to a way of printing (see the stamp reference, "The issue").
+   frame-double  an engraved frame: a heavy rule and a hairline inside it, both in the stamp's ink
+   frame-band    a solid band of ink round the picture, wide enough to carry type reversed out of it (--band, 16 px)
+   frame-none    no line at all: the picture's own edge is the frame (gravure, self-adhesive) */
+.frame-double { box-sizing: border-box; border: 2.5px solid currentColor; outline: 0.8px solid currentColor; outline-offset: -6.3px; pointer-events: none; }
+.frame-band { box-sizing: border-box; border: var(--band, 16px) solid currentColor; pointer-events: none; }
+.frame-none { border: 0; outline: 0; }
+/* A tablet: a solid block of ink that carries a name reversed out in paper colour. Never a value in a small solid
+   square: that reads as an app badge. A value goes in a roundel: a ring and a hairline inside it, like the frame. */
+.tablet { background: currentColor; display: flex; align-items: center; justify-content: center; }
+.tablet > * { color: var(--paper); }
+.roundel { box-sizing: border-box; border: 2px solid currentColor; outline: 0.8px solid currentColor; outline-offset: -5.5px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+print-orn, print-barcode, print-postmark { display: inline-block; line-height: 0; }
+print-orn svg, print-barcode svg, print-postmark svg { display: block; }
+
+/* ---- steps and layers (set by the renderer) ---- */
+.print-hidden { visibility: hidden !important; }

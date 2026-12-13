@@ -1,0 +1,20 @@
+{
+  "note": "The pieces this family is measured against: three public posts by Alex Socoloff (@socoloffalex on X, produx.design). `print.mjs refs` downloads them into the cache for study and for the blind check. They are never copied into a skill, a piece or an image model's references.",
+  "posts": [
+    { "id": "2121893933638668422", "name": "stamps", "count": 15, "size": [1080, 1350] },
+    { "id": "2122258126208684402", "name": "brutalism", "count": 10, "size": [1214, 2048] },
+    { "id": "2077780228076630120", "name": "sports", "count": 4, "size": [1781, 2048] }
+  ],
+  "routes": {
+    "botanical": ["stamps-04", "stamps-09", "stamps-14"],
+    "classical": ["stamps-01", "stamps-08", "stamps-11", "stamps-12", "stamps-15"],
+    "space-age": ["stamps-03", "stamps-06", "stamps-13", "brutalism-10"],
+    "japanese-swiss": ["stamps-07", "brutalism-03", "stamps-05"],
+    "neo-swiss": ["brutalism-01", "brutalism-02", "brutalism-04", "brutalism-05", "brutalism-06", "brutalism-07", "brutalism-08", "brutalism-09", "stamps-02", "stamps-10"],
+    "sports": ["sports-01", "sports-02", "sports-03", "sports-04"]
+  },
+  "formats": {
+    "stamp": ["stamps-01", "stamps-02", "stamps-03", "stamps-04", "stamps-05", "stamps-06", "stamps-07", "stamps-08", "stamps-09", "stamps-10", "stamps-11", "stamps-12", "stamps-13", "stamps-14", "stamps-15"],
+    "poster": ["brutalism-01", "brutalism-02", "brutalism-03", "brutalism-04", "brutalism-05", "brutalism-06", "brutalism-07", "brutalism-08", "brutalism-09", "brutalism-10", "sports-01", "sports-02", "sports-03", "sports-04"]
+  }
+}

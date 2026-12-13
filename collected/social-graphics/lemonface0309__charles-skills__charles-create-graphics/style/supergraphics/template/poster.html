@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-fonts="jost fraunces archivo">
+<head>
+<meta charset="utf-8">
+<title>poster</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<link rel="stylesheet" href="super.css">
+<style>
+  /* A box of parts, not a layout. The sheet is 1240 x 1754. supergraphics.md step 1 picks ONE device and step 3 makes
+     its picture; step 6 gives each block of type a place in the room the device leaves, on the 64 px margin (--m).
+     Keep one sheet, one device and the voice that goes with it; delete the rest. Nothing below has a position.
+     Steps: 1 the device, 3 the headline, 4 the facts and small parts, 6 texture. */
+</style>
+</head>
+<body>
+<!-- THE SHEET: keep ONE. Give seed its own number on every sheet of a set, so no two show the same paper.
+     Cream card: -->
+<print-canvas w="1240" h="1754" ground="#efe3c9" ground-texture="paper" seed="5">
+  <print-paper class="fill" color="#efe3c9" fibre="1.2" mottle="1.2" seed="5"></print-paper>
+<!-- Black card (one sheet of a set at most): drop the print-paper line above and open the canvas with
+<print-canvas w="1240" h="1754" ground="#1d1511" ground-texture="card" seed="5">
+     then every ink below also takes "knock", and every word "on-card". -->
+
+  <!-- THE DEVICE: keep ONE (steps 1 and 3). On black card it also takes "knock".
+  <div class="device ink-field misreg"><img src="pic/bend.svg" alt=""></div>
+  <div class="device ink-field misreg"><img src="pic/arc.svg" alt=""></div>
+  <div class="echo ink-field" style="left:0;top:0;width:1240px;height:1440px"><img src="pic/echo.png" alt=""></div>
+  -->
+
+  <!-- THE HEADLINE: the voice its device calls for (step 5), in .ink-press on cream, .ink-clean knock on-card on black.
+  <div class="model ink-press" style="font-size:540px;color:var(--vermilion)">A-00</div>
+  <div class="soft ink-press" style="font-size:92px">Name of<br><em>the festival</em></div>
+  <div class="speed ink-clean knock on-card" style="font-size:332px">Two<br>words</div>
+  -->
+
+  <!-- THE FACTS: tracked caps, the reader's facts at 42 px (steps 6 and 7). One block, placed where the device leaves room.
+  <p class="tracked facts ink"><b>The date</b><br>The place<br>One more fact</p>
+  <p class="soft line ink" style="font-size:56px">One sentence that says what it is.</p>
+  -->
+
+  <print-grain amount="0.10" size="1.2"></print-grain>
+</print-canvas>
+</body>
+</html>

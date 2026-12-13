@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-fonts="eb-garamond" data-seed="4">
+<head>
+<meta charset="utf-8">
+<title>botanical poster, lines on a dark sheet</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<link rel="stylesheet" href="knock.css">
+<style>
+  /* LINES ON DARK (botanical-poster.md, "Compose on the sheet"; finishes.md, "Foil"): an
+     engraving as lines on a dark sheet, its bloom whole, its stem and leaves running off the foot, the headline
+     behind the top of the bloom. COVER 1080 x 1440. With the data-finish attributes it is stamped in foil; take
+     all six off and add class="knock ink" with a light colour for a plate printed in one pale ink.
+     Change, in this order: data-fonts and the face class to the plate's period (botanical.md, step 6); the
+     picture's three data-* numbers; then run `python3 -I <skill>/style/botanical/knock.py <dir> lines` (it writes
+     knock.css, which cuts the headline where the bloom crosses it); the light, on the bloom; the words. */
+  :root { --ink: oklch(0.21 0.025 70); --sheet: #100f0d; --light: #E6DCC8; --m: 60px; }
+  .sheet, .picture, .behind { inset: 0; }
+  .picture { overflow: hidden; }
+  .behind > * { position: absolute; }
+  .headline { left: var(--m); top: 50px; margin: 0; font-size: 132px; line-height: 1.1; font-style: italic; font-weight: 500; letter-spacing: -0.03em; }
+  .hang { --inset: var(--m); --hang-gap: 10px; }
+  .sc { font-size: 22px; line-height: 1.56; letter-spacing: 0.16em; font-weight: 600; text-transform: uppercase; color: var(--light); margin: 0; }
+  .it { font-size: 25px; line-height: 1.24; font-style: italic; font-weight: 500; color: var(--light); margin: 0; }
+  .hang.tr { top: 64px; }
+  .hang.tr .sc { margin-right: -0.16em; }
+  .left { left: var(--m); top: 1150px; }
+  .right { right: var(--m); top: 1182px; text-align: right; }
+</style>
+</head>
+<body>
+<print-canvas w="1080" h="1440" ground="var(--sheet)">
+  <print-paper class="sheet" color="var(--sheet)" specks="0" hairs="0.2" data-step="2" data-layer="colour"></print-paper>
+  <div class="behind" data-step="3" data-layer="headline">
+    <h1 class="headline garamond" data-finish="foil-flat" data-finish-light="0.46 0.33">A statement<br>of the name</h1>
+  </div>
+  <div class="picture" data-step="1" data-layer="picture" data-finish="foil" data-finish-light="0.46 0.33" data-finish-gain="1.45" data-finish-floor="0.06">
+    <!-- <img src="pic/lines.png" alt="" data-focus="0.45 0.86" data-zoom="0.98" data-at="51% 100%"> -->
+  </div>
+  <div class="hang tr">
+    <p class="sc garamond knock ink" data-step="4" data-layer="small">Its maker exc.<br>The book<br>Year<br>Class, number</p>
+  </div>
+  <div class="left"><p class="it garamond knock ink" data-step="4" data-layer="small">fig. I<br>The plate&rsquo;s own name</p></div>
+  <div class="right"><p class="it garamond knock ink" data-step="4" data-layer="small">one fact of the name,<br>in a sentence</p></div>
+  <print-grain amount="0.05" size="1" data-step="6" data-layer="texture"></print-grain>
+</print-canvas>
+</body>
+</html>

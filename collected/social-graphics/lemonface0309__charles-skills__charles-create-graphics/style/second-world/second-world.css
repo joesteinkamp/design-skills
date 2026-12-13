@@ -1,0 +1,39 @@
+/* Second world: the parts every sheet shares. Copy it beside piece.html with second-world.js and fonts/.
+
+   The page (pic/world.png, made by second-world.py) covers the whole sheet: the photograph, its cut edge, the paper
+   and the pen drawing are all in it. The caption is the sheet's only type, set here in a print hand, so it stays
+   live. Every size is a share of the sheet's short side and every position a share of its width or height, so a
+   sheet of any shape takes the same values. */
+
+@font-face { font-family: "The Girl Next Door"; src: url("fonts/TheGirlNextDoor.ttf"); font-display: block; }
+
+print-canvas {
+  --paper: #F2EAD8;      /* oklch(0.938 0.025 89): the set's median cream; second-world.py fix brings the page to it.
+                            The set's run #ECDECE (0.908 0.026 73) to #F5EEE4 (0.952 0.015 77) */
+  --pen: #1E170E;        /* oklch(0.21 0.018 79): the warm black of the set's pen and handwriting (L 0.17 to 0.30,
+                            chroma 0.014 to 0.024): never #000 */
+
+  /* the caption's hand: one size, one weight, as shares of the sheet's short side (second-world.js turns them into
+     px). The set's x-heights are 0.008 to 0.012, its lines 0.035 to 0.051 apart, its letters about half an
+     x-height apart and its words 1.5 to 2 x-heights apart */
+  --x: 0.010;            /* x-height (an o's height) */
+  --pitch: 0.043;        /* baseline to baseline */
+  --tilt: 0deg;          /* how far the caption rises to the right: 0 to 18 deg (the set: 0.5, 0.5, 4, 6 and 18.5) */
+  font-synthesis: none;
+}
+print-canvas * { box-sizing: border-box; }
+
+/* the page: the whole sheet, edge to edge */
+img.world { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; max-width: none; }
+
+/* the caption: unjoined print in one felt-tip weight, warm black, sentence case, ending in a full stop. Its left and
+   top (in %, of the sheet's width and height) are the first line's start; it turns about its left end. Its size,
+   line pitch and stroke weight are set by second-world.js from --x and --pitch */
+.hand { position: absolute; font-family: "The Girl Next Door"; font-weight: 400; --ink: var(--pen); color: var(--pen);
+        -webkit-text-stroke-color: var(--pen); letter-spacing: 0.09em; word-spacing: 0.22em;
+        white-space: nowrap; transform-origin: 0 50%; transform: rotate(calc(-1 * var(--tilt))); }
+.hand .l { display: inline-block; }                     /* each letter, placed by second-world.js */
+.hand .l.cap { transform-origin: 50% 74%; }             /* a capital grows from the baseline */
+.hand .l.stop { margin-left: 0.42em; }                  /* the full stop, set a space after the last letter */
+.hand .in { display: inline-block; width: var(--indent, 2.4em); }   /* a line's indent: <span class="in"></span> */
+.hand svg.stroke { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; }

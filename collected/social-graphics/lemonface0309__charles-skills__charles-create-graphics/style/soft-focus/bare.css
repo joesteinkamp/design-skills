@@ -1,0 +1,36 @@
+/* Soft focus, the bare way: the parts every sheet shares. Sizes are CSS px on the 1080 x 1350 sheet (4:5).
+   Faces: <html data-fonts="geist">. This sits beside the screened way's soft.css: a sheet loads one of them.
+   Everything is placed on the sheet's vertical axis (.axis); give each block its top or bottom in the page's <style>. */
+
+:root {
+  --white: #f6f5f0;                      /* warm off-white: every word and the mark (the set: #F3F5F3 to #FEFEFC) */
+  --white-dim: rgba(246, 245, 240, 0.74); /* a second line, quieter (the set: 70 to 76% white) */
+  --ink: #3d352d;                        /* only a word on the palest sky, where white would vanish (one piece) */
+  --sans: "Geist", "Helvetica Neue", Arial, sans-serif;            /* the one voice: a regular neo-grotesk */
+}
+print-canvas { font-family: var(--sans); color: var(--white); font-synthesis: none; }
+print-canvas * { box-sizing: border-box; }
+
+/* the photograph: what bare.py wrote, edge to edge. Nothing else covers it. */
+.photo { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---- placement: one vertical axis ---- */
+.axis { left: 0; right: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
+/* layout A's group: the mark, then the line, 42 px from the mark's foot to the line's cap top (the set: 42 to 43) */
+.group { gap: 37px; }
+
+/* ---- the type: a caption in one voice, set plainly. Never bold, a serif, tracked capitals, a shadow or a glow ---- */
+/* the line: cap height 17.7 px (1.64% of the width; the set's 17 to 18 px), regular, sentence case, ends with a full stop */
+.line  { font-weight: 400; font-size: 25px; line-height: 1; letter-spacing: -0.004em; white-space: nowrap; }
+/* the name at the foot: one step smaller (the set: cap height 15 px against the line's 17.5) */
+.name  { font-weight: 400; font-size: 21px; line-height: 1; letter-spacing: 0; white-space: nowrap; }
+/* a registered sign, when it is a brand: <span class="reg">®</span>. Scaled, not set small, so the kit's check doesn't
+   count it as unreadable type (the set's is 0.4 of the name's size, raised to its cap height) */
+.reg { display: inline-block; transform: translate(0.08em, -0.34em) scale(0.42); transform-origin: 0 50%; margin-right: -0.52em; }
+/* capitals, only for layout B's one word over a definition (r11): the line's size, barely tracked (the set: +0.02 em) */
+.caps  { font-weight: 400; font-size: 21px; letter-spacing: 0.02em; text-transform: uppercase; line-height: 1.3; white-space: nowrap; }
+.dim   { color: var(--white-dim); }
+.ink   { color: var(--ink); }
+
+/* ---- the one mark: bare.js draws it (<bare-mark>) in --white: layout A 20 to 26% of the width, layout D 24 to 40% ---- */
+bare-mark { color: var(--white); }

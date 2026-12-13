@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-fonts="geist">
+<head>
+<meta charset="utf-8">
+<title>poster</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<link rel="stylesheet" href="soft.css">
+<script src="soft.js"></script>
+<style>
+  /* A box of parts, not a layout: 1080 x 1440, one margin (--m, 60px). The parts below have NO position.
+     soft-focus.md step 4 decides where the headline goes from the ground; step 5 whether there is glass.
+     Give each block its left/top/right/bottom here, delete what the sheet has nothing true to put in.
+     Five type sizes at most: the headline, a sub line, the facts, the labels, and one more if the idea needs it. */
+  .say { font-size: 190px; }               /* the headline: 110 to 190px, three lines at most */
+</style>
+</head>
+<body>
+<!-- ground="..." is only the colour shown until the picture loads: the ground's middle colour. Keep ground-texture="flat":
+     this look has no paper. -->
+<print-canvas w="1080" h="1440" ground="#c9c4dc" ground-texture="flat">
+  <img class="ground" src="pic/ground.png" alt="">
+
+  <!-- under white type at the foot, only if the ground is light there: <div class="seat" style="--seat: 16, 50, 24"></div> -->
+  <!-- under ink labels at the head, only if the ground is dark or busy there: <div class="veil"></div> -->
+
+  <div class="label"><sf-mark name="bloom" size="36"></sf-mark><span class="slash">/</span>Whose it is</div>
+  <div class="label">What it is</div>
+
+  <h1 class="head say">The plain<br>title</h1>
+  <p class="sub">One line that says what to expect</p>
+
+  <!-- the glass, only when step 5 finds one (a pane here; border-radius: 50% makes a disc). Type that belongs on it goes inside it.
+  <div class="glass" style="left:170px;top:250px;width:740px;height:940px;--glass-low:rgba(244,234,255,0.44);--glass-deep:rgba(80,40,150,0.12);--glass-shadow:rgba(48,14,110,0.62)">
+    <div class="sheen"></div>
+  </div> -->
+
+  <div class="hair"></div>
+  <div class="fact">When</div>
+  <div class="fact">Where</div>
+  <div class="fact">What it costs</div>
+</print-canvas>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-fonts="bodoni-moda" data-seed="4">
+<head>
+<meta charset="utf-8">
+<title>die-cut stamp</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<style>
+  /* A self-adhesive stamp of today (the stamp reference, "The issue"): a wavy die-cut edge instead of holes, warm
+     white paper, an even margin, and the plate filling the stamp on a tinted field of its own colour, with no header
+     band and no window (a band of type over a picture window was called "the stock layout of name, value, credit
+     line and image window" twice). The type is set ON the picture, on the bare paper it leaves: the title block in
+     one corner, the value in another, no more than two. One Didone (Bodoni Moda) for every word: the title big, at a
+     low optical size so its hairlines survive a phone, the line under it in the italic, the value as bare figures.
+     A cultivar's name goes in single quotes ('Achievement'). The field is a pale tint of a colour from the plate
+     (lightness 0.88 to 0.93, chroma 0.03 to 0.06), never cream or pale yellow: that reads as the scan's own paper.
+     The stamp is 600 x 900; boxes are insets, so --shape keeps them. Place the picture so it leaves two corners of
+     paper (or one wide band), render, read "bare paper at the frame's corners", and hang the two blocks there. */
+  :root { --ink: oklch(0.21 0.025 70); --paper: #F6F3EC; --ground: oklch(0.44 0.13 28); }
+  #stamp { left: 240px; top: 225px; --inset: 50px; --hang-gap: 8px; color: var(--ink); }
+  .panel { inset: 28px; }
+  .picture { inset: 28px; overflow: hidden; }
+  .title { font-size: 60px; line-height: 1.02; letter-spacing: -0.015em; font-weight: 500; font-variation-settings: "opsz" 28; }
+  .title i { font-style: italic; }
+  .small { font-size: 17px; line-height: 1.25; font-style: italic; font-weight: 500; font-variation-settings: "opsz" 11; }
+  .value { font-size: 56px; line-height: 0.8; letter-spacing: -0.02em; font-weight: 500; font-variation-settings: "opsz" 28; }
+</style>
+</head>
+<body>
+<print-canvas w="1080" h="1350" ground="var(--ground)">
+  <print-stamp id="stamp" w="600" h="900" perf="26" kind="serpentine" paper="#F6F3EC" shadow="dark">
+    <print-paper class="panel" color="oklch(0.91 0.045 30)" specks="0" data-step="2" data-layer="colour"></print-paper>
+    <div class="picture" data-step="1" data-layer="picture">
+      <!-- <img class="plate" src="pic/plate.png" alt="" data-focus="0.5 0.5" data-zoom="1.1" data-at="50% 60%"> -->
+    </div>
+    <div class="hang tl">
+      <h1 class="title bodoni ink" data-step="3" data-layer="headline">Title</h1>
+      <p class="small bodoni ink" data-step="4" data-layer="small">Genus species, raised by whom, year</p>
+    </div>
+    <div class="hang br">
+      <div class="value bodoni ink lining" data-step="3" data-layer="headline">73</div>
+    </div>
+  </print-stamp>
+  <print-grain amount="0.04" size="1" data-step="6" data-layer="texture"></print-grain>
+</print-canvas>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-fonts="archivo jetbrains-mono" data-seed="9">
+<head>
+<meta charset="utf-8">
+<title>space-age stamp, a slit of a gradient</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<link rel="stylesheet" href="style.css">
+<script src="style.js"></script>
+<style>
+  /* SLIT: a photograph that is itself a gradient (the limb at sunset, an eclipse, a plume), shown in colour through a
+     window 22 to 36% of the stamp's width under heavy grain, on bone paper; the type names its colours.
+     Slit stamp 453 x 1056 on 1080 x 1350 (33% of the canvas). The ground is the photograph's own cool colour, deepened
+     (lightness 0.30 to 0.40), or black. A box of parts, not a layout: the labels' heights are read off the picture.
+     The press (new.mjs --press) set the value's face and finish and the labels' face. */
+  :root { --ink: oklch(0.20 0.012 70); --ground: #133A6B; }
+  #stamp { left: 313px; top: 147px; }
+  .slit { left: 34px; top: 34px; width: 140px; height: 988px; overflow: hidden; background: #050609; }
+  .slit img { position: absolute; }
+  .value { left: 198px; top: 44px; font-size: 138px; line-height: 0.74; letter-spacing: -0.02em; }
+  .value.quote { font-size: 96px; letter-spacing: -0.04em; }
+  .title { left: 199px; top: 158px; font-size: 26px; line-height: 1.02; }
+  .tiny { font-size: 14px; line-height: 1.45; white-space: nowrap; }
+  .lab { left: 174px; display: flex; gap: 9px; align-items: flex-start; }      /* the leader STARTS at the window's edge (34 + 140), then the name */
+  .lab .lead { width: 18px; margin-top: 8px; flex: none; border-top: 1px solid currentColor; }
+  .imprint { left: 200px; bottom: 32px; }
+</style>
+</head>
+<body>
+<print-canvas w="1080" h="1350" ground="var(--ground)">
+  <print-stamp id="stamp" w="453" h="1056" perf="34" hole="0.58" paper="#EFE7D6" shadow="dark">
+    <!-- 1 picture: data-focus = the brightest point of the gradient; data-zoom until its colours fill 60 to 80% of the window's height
+         (a window that is mostly black reads as a black bar on a phone) -->
+    <div class="slit" data-step="1">
+      <img src="pic/photo.jpg" alt="" data-focus="0.5 0.5" data-zoom="12" data-at="50% 52%">
+      <print-grain amount="0.3" size="1.4" blend="overlay"></print-grain>
+    </div>
+
+    <div class="value VFACE FINISH on-paper" data-step="3">00</div>
+    <h1 class="title SMALL SINK" data-step="3">What the<br>number counts</h1>
+
+    <!-- 4 one label a colour, each `top` set to the height of its band at the window's right edge -->
+    <p class="lab tiny SMALL SINK" style="top:475px" data-step="4"><span class="lead"></span><span>What this colour is<br>its number</span></p>
+
+    <p class="imprint tiny SMALL SINK" data-step="4">The photograph's number<br>date · NASA</p>
+  </print-stamp>
+  <print-grain amount="0.05" size="1" data-step="6"></print-grain>
+</print-canvas>
+</body>
+</html>

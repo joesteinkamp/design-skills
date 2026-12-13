@@ -1,0 +1,72 @@
+/* Night glow: the parts every sheet shares. Sizes are CSS px on a 1080 x 1440 sheet (3:4).
+   Faces: <html data-fonts="archivo bodoni-moda">; every small word is Helvetica, a face macOS has (the originals' own:
+   a flat-topped t, level ends on the s and r; never Arial); the script (WindSong) and the marker load from fonts/
+   beside this file. Type every apostrophe and quote straight (' "), as the originals do, the script's and title's too.
+   The picture comes from glow.py in layers, in this order: pic/ground.png fills the sheet; the ghost word, if any,
+   lies on it; pic/subject.png (a cut-out light on a transparent sheet) lies over both; the type goes on last. */
+@font-face { font-family: "WindSong"; src: url("fonts/WindSong-Regular.ttf"); }
+@font-face { font-family: "Permanent Marker"; src: url("fonts/PermanentMarker-Regular.ttf"); }
+
+:root {
+  --type: #f4f5f8;                     /* every small word: white at full strength, leaned toward the ground's hue (oklch 0.97, chroma 0.006) */
+  --hair: rgba(244, 245, 248, 0.30);   /* hairlines: --type at 30% */
+  --ghost: #2b2a33;                    /* the ghost word: screened on, it lifts a band at L 0.2 by 0.16 and one at L 0.3 by 0.13 */
+  --m: 44px;                           /* the one margin: 4% of the width */
+}
+print-canvas { font-family: "Helvetica", "Helvetica Neue", sans-serif; color: var(--type); font-synthesis: none; }
+print-canvas * { box-sizing: border-box; }
+.pic { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---- type: small and quiet; one title voice per sheet ---- */
+/* captions: Helvetica in sentence case, cap 1.3 to 1.5% of the width, close beside the subject or the title */
+.cap { position: absolute; font-weight: 400; font-size: 21px; line-height: 1.18; letter-spacing: 0; white-space: nowrap; }
+.cap i { font-style: italic; }                                   /* one word in a caption, same weight */
+.cap.lead { padding-left: 0.85em; text-indent: -0.85em; }        /* starts "// ", the next line stepped in under its first word */
+.cap .box { font-weight: 700; font-style: italic; color: #111; background: var(--type); padding: 0 0.12em; }   /* the last word reversed out of a tight box */
+/* labels: caps, 0 to 2 a sheet, on the margin where the picture leaves room */
+.lbl { position: absolute; font-weight: 400; font-size: 15px; line-height: 1.2; letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap; }
+.lbl.t { top: var(--m); } .lbl.b { bottom: var(--m); }
+.lbl.l { left: var(--m); } .lbl.r { right: var(--m); text-align: right; } .lbl.c { left: 0; right: 0; text-align: center; }
+.lbl.up { writing-mode: vertical-rl; transform: rotate(180deg); }   /* a label running up the side, read from the foot */
+/* tracked caps: a title or a date line, tracking 0.25 to 1.6em */
+.trk { position: absolute; font-weight: 400; font-size: 22px; line-height: 1; letter-spacing: 1.1em; text-transform: uppercase; white-space: nowrap; }
+.trk.c { left: 0; right: 0; text-align: center; padding-left: 1.1em; }   /* centred: pay the last letter's tracking back on the left; keep it equal to the letter-spacing */
+/* a paragraph: the sheet's longest words, set small as texture, ragged or justified, in one column */
+.para { position: absolute; margin: 0; font-weight: 400; font-size: 14px; line-height: 1.25; }
+.para.j { text-align: justify; }
+/* script: a fast signature hand of even stroke weight, wide and low, laid ACROSS the ghost word or the picture, never
+   alone: WindSong slanted a further 10 degrees, as the set's two lean (Creativity Takes Time, Where Love Blooms). Grey
+   over a grey ghost word (`.scr.grey`) or white. One line, or two (`<br>`) with the second larger and starting under
+   the first one's end: set the second line in a `<span class="big">`. */
+.scr { position: absolute; font-family: "WindSong", cursive; font-weight: 400; font-size: 96px; line-height: 1.05; white-space: nowrap; transform: skewX(-10deg); transform-origin: left bottom; -webkit-text-stroke: 0.006em currentColor; }
+.scr.grey { color: #717175; }                                    /* L 0.55: Creativity's grey script */
+.scr .big { display: inline-block; font-size: 1.35em; margin-left: 1.2em; }
+/* marker: one hand-brushed word, with a small grotesk sentence beside it. Set the two inside one .brushline, which
+   tucks the sentence against the word's last stroke (the set: 0.4 to 1.7% of the width away) with its last baseline
+   on the word's foot; place the .brushline, never the two apart. */
+.brush { position: absolute; font-family: "Permanent Marker", cursive; font-weight: 400; font-size: 124px; line-height: 0.9; white-space: nowrap; text-transform: uppercase; }
+.brushline { position: absolute; display: flex; align-items: flex-end; gap: 8px; white-space: nowrap; }
+.brushline .brush, .brushline .cap { position: static; }
+.brushline .cap { margin-bottom: 4px; }
+/* a small serif title block: a tracked line above, the title below, centred */
+.srf { position: absolute; font-family: "Bodoni Moda", serif; font-weight: 600; text-transform: uppercase; text-align: center; line-height: 1.15; white-space: nowrap; }
+.srf small { display: block; font-size: 0.62em; font-weight: 400; letter-spacing: 0.38em; padding-left: 0.38em; }   /* pays back the last letter's tracking, so it centres */
+/* ghost word: Archivo 900, heavy, on a plain dark band of the ground, cut by the sheet's edge, under the subject. `screen`
+   lifts the band by --ghost, so the ground's grain, dust and scratches run through the letters as they do in the
+   originals (grain inside their ghost words: σ 13 to 15); an opaque word would be the one flat patch on the sheet.
+   On a grey sheet, give --ghost a light grey and the class `dark`, which multiplies it in instead. */
+.ghost { position: absolute; font-family: "Archivo", sans-serif; font-weight: 900; font-stretch: 100%; line-height: 0.8; letter-spacing: -0.04em; color: var(--ghost); white-space: nowrap; text-transform: uppercase; mix-blend-mode: screen; }
+.ghost.dark { mix-blend-mode: multiply; }
+.ghost.flip { transform: rotate(180deg); }
+
+/* ---- marks: hairlines only, never a filled shape except glass ---- */
+.ring { position: absolute; border: 1.5px solid var(--hair); border-radius: 50%; }
+.hair { position: absolute; background: var(--hair); }
+.hair.h { height: 1px; } .hair.v { width: 1px; }
+/* a crosshair: two 1 px rules crossing, each 20 to 60 px long */
+.cross { position: absolute; width: 0; height: 0; }
+.cross::before, .cross::after { content: ""; position: absolute; background: var(--hair); }
+.cross::before { left: calc(var(--s, 40px) / -2); width: var(--s, 40px); top: 0; height: 1px; }
+.cross::after { top: calc(var(--s, 40px) / -2); height: var(--s, 40px); left: 0; width: 1px; }
+/* frosted glass: a dark see-through pane with a 1 px edge */
+.glass { position: absolute; background: rgba(6, 8, 12, 0.45); backdrop-filter: blur(7px) brightness(0.8); border: 1px solid rgba(255, 255, 255, 0.2); }

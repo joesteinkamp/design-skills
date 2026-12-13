@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-fonts="anton jost michroma archivo jetbrains-mono">
+<head>
+<meta charset="utf-8">
+<title>Magazine cover</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<script src="/kit/lib/fit.js"></script>
+<script src="magazine-cover.js"></script>
+<link rel="stylesheet" href="magazine-cover.css">
+<style>
+  /* Nothing is placed yet: every position comes from this cover's photograph and its build (magazine-cover.md).
+     Place parts with left/top in cqw/cqh (shares of the sheet: left: 4cqw; top: 70cqh) or in CSS px on the canvas. */
+</style>
+</head>
+<body>
+<!-- w and h: the rounds' test sheet is 4:5 (1080 x 1350), the set's own shape; any other shape works, given to
+     cover.py as --sheet WxH. ground: the flat colour a cut-out stands on (--g-white, --g-lavender, --g-pale,
+     --g-satin), or anything under a full-bleed photograph. --hue: the cover's one added hue.
+     ground-texture="flat": the set has no grain anywhere. -->
+<print-canvas w="1080" h="1350" ground="#FBFAF8" ground-texture="flat" style="--hue: var(--oxblood)">
+
+  <!-- 1. THE PHOTOGRAPH: one whole-sheet layer from cover.py (the photograph itself, or mono, halftone, map, blur),
+          or, for a cut-out on flat ground, nothing here. -->
+  <img class="layer" src="pic/photo.png" alt="" data-bleed>
+
+  <!-- 2. BEHIND THE PERSON (only when the title passes behind them): the title or stacked rows, then the person
+          cut out of the same layer (cover.py cutout) in register, so the title goes behind the head:
+       <span class="fit grot hue" data-x="54" data-w="972" data-y="40">Title</span>   (fit.js takes CSS px)
+       <img class="layer" src="pic/figure.png" alt="" data-bleed> -->
+
+  <!-- 3. THE PHOTOGRAPH REWORKED, from the build: windows (cover.py win), feature strips (cover.py strip), framed
+          insets of the same person, panels, veils, tints, grid rules. -->
+
+  <!-- 4. IN FRONT: the title when it is in front, the name, slogans and labels (.t with a face class and --cap),
+          tabs, then the marks: <print-orn name="spark" w="0.066"> (the set's four-point sparkle, needle rays;
+          tall="1.4" for a taller one; never the kit's fat "star"), <print-orn name="star5" w="0.066"> (solid;
+          line="0.007" outlines it, w a share of the width), <i class="pin">, and
+          the barcode, long and thin (r1, r8, r12, r13: 19 to 43% W wide, bars 4.5 to 6.5 times as wide as tall),
+          Code 128 bars over a line of tiny digits (.bc-line, cap 0.5% W) spread to their width, or a slogan in their
+          place (r12); never bars alone, never the kit's EAN digits. A 12-character value is 167 x bar px wide: bar 1.5
+          gives 251 px (23% W); bar 1.25 to 2.8 gives 19 to 43% W; h is the bars' height in CSS px. Its inset is
+          measured to the bars' ink (the box has no quiet zone):
+          <div class="barcode" style="right:2.1cqw;bottom:2.7cqw"><print-barcode value="738251409627" h="48"
+          bar="1.5"></print-barcode><div class="bc-line"><span>7</span><span>382514</span><span>096275</span></div></div> -->
+
+
+</print-canvas>
+</body>
+</html>

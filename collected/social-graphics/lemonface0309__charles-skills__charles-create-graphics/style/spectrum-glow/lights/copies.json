@@ -1,0 +1,9 @@
+{
+  "size": [1080, 1527],
+  "ground": "#EFEBE2",
+  "layers": [
+    {"kind": "copies", "text": "\u5149", "font": "NotoSansJP[wght].ttf", "weight": 500, "size": 0.74, "at": [0.5, 0.2], "n": 14, "scale": [0.06, 1.0], "axis": "x", "edge": 9, "mode": "multiply", "opacity": [0.3, 0.6], "left": ["#F2B84B", "#F08A6A", "#E77BB0", "#B58BE0", "#7FA8F0", "#6CCBEF"], "right": ["#F5D55A", "#B9DC72", "#6FD3B5", "#62C6E8", "#7FA0EE"]},
+    {"kind": "copies", "text": "\u9053", "font": "NotoSansJP[wght].ttf", "weight": 500, "size": 0.74, "at": [0.5, 0.7], "n": 14, "scale": [0.06, 1.0], "axis": "x", "edge": 10, "mode": "multiply", "opacity": [0.3, 0.6], "left": ["#F5D55A", "#F08A6A", "#E77BB0", "#B58BE0", "#7FA8F0"], "right": ["#F2B84B", "#B9DC72", "#6FD3B5", "#62C6E8", "#7FA0EE"]}
+  ],
+  "seed": 14
+}

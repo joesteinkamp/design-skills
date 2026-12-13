@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-fonts="eb-garamond" data-seed="4">
+<head>
+<meta charset="utf-8">
+<title>engraved stamp</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<style>
+  /* A line-engraved stamp (the stamp reference, "The issue"): the plate's line work printed in ONE ink
+     (print.mjs plate <scan> --ink "<colour>" --despeckle 90), on bright chalk-surfaced paper, inside an engraved
+     double frame of the same ink. The name in tracked capitals of the plate's period face, the Latin in its italic,
+     the credit under them; the value in a ruled roundel that echoes the frame. Printed a few px off centre, as most
+     engraved stamps were. Nothing in the margin: the frame holds everything. The ground is black or a deep colour
+     of ANOTHER hue than the ink (green ink on a green ground is one note).
+     The stamp is 600 x 900. Place the picture first, render, read "bare paper at the frame's corners", then hang the
+     name block and the tablet in the corners that are empty (class "hang" + tl, tr, bl, br, tc or bc). */
+  :root { --ink: oklch(0.36 0.075 158); --paper: #F5F2EA; --ground: oklch(0.2 0.012 60); }
+  #stamp { left: 240px; top: 225px; --inset: 64px; --hang-gap: 10px; color: var(--ink); }
+  .keyline { left: 34px; top: 34px; width: 532px; height: 832px; }
+  .picture { left: 42px; top: 42px; width: 516px; height: 816px; overflow: hidden; }
+
+  .name { font-size: 34px; line-height: 1.02; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; }
+  .hang.tr .name, .hang.br .name { margin-right: -0.14em; }
+  .latin { font-size: 21px; line-height: 1.15; font-style: italic; font-weight: 400; }
+  .credit { font-size: 13px; line-height: 1.5; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 500; margin-top: 4px; }
+  .hang.tr .credit, .hang.br .credit { margin-right: -0.16em; }
+  .roundel { width: 84px; height: 84px; }
+  .value { font-size: 44px; line-height: 1; font-weight: 600; letter-spacing: -0.01em; margin-top: -2px; }
+</style>
+</head>
+<body>
+<print-canvas w="1080" h="1350" ground="var(--ground)">
+  <print-stamp id="stamp" w="600" h="900" perf="30" hole="0.56" paper="#F5F2EA" shadow="dark" offset="4 -3">
+    <div class="picture" data-step="1" data-layer="picture">
+      <!-- <img class="plate" src="pic/plate.png" alt="" data-focus="0.5 0.5" data-zoom="1.2" data-at="50% 50%"> -->
+    </div>
+    <div class="keyline frame-double" data-step="5" data-layer="ornaments"></div>
+    <div class="hang bl">
+      <h1 class="name garamond ink" data-step="3" data-layer="headline">Name</h1>
+      <p class="latin garamond ink" data-step="4" data-layer="small">Genus species</p>
+      <p class="credit garamond ink" data-step="4" data-layer="small">Engraver sc. · year</p>
+    </div>
+    <div class="hang tr">
+      <div class="roundel ink-clean" data-step="3" data-layer="headline"><span class="value garamond lining">8</span></div>
+    </div>
+  </print-stamp>
+  <print-grain amount="0.05" size="1" data-step="6" data-layer="texture"></print-grain>
+</print-canvas>
+</body>
+</html>

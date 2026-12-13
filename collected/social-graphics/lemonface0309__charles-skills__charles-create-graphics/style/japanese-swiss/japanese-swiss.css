@@ -1,0 +1,41 @@
+/* Japanese Swiss: this style's classes. A piece loads it after the kit's print.css, from its own folder (style.css). */
+
+:root {
+  --paper: oklch(0.925 0.014 85);        /* bone: warm, a little grey, never white */
+  --ink: oklch(0.19 0.006 80);           /* black as it prints: warm and slightly soft */
+  --sun: oklch(0.585 0.21 29);           /* the one red */
+}
+
+/* This style's inks (the filters are installed by style.js). */
+.ink-sumi { color: var(--ink); mix-blend-mode: multiply; filter: url(#jsw-sumi); }      /* big black type, solid black shapes */
+.ink-seal { mix-blend-mode: multiply; filter: url(#jsw-seal); }                          /* a stamped seal */
+
+/* The sun sinks into the paper like any ink. */
+print-sun { display: block; position: absolute; mix-blend-mode: multiply; }
+
+/* ---- vertical Japanese (tategaki) --------------------------------------------------------------------
+   Columns read top to bottom and run right to left. text-orientation: mixed keeps kana and kanji upright and lets
+   the font swap in its vertical forms (the long-vowel mark, brackets, small kana, commas). Never set Japanese
+   with the kit's .vertical: it forces every glyph upright, so a long-vowel mark lies across the column. */
+.tate { writing-mode: vertical-rl; text-orientation: mixed; font-feature-settings: "vert" 1, "vkrn" 1; white-space: nowrap; line-break: strict; }
+.tate .tcy { text-combine-upright: all; }                 /* two digits side by side in one cell (tate-chu-yoko) */
+.tate .lat { text-orientation: upright; }                 /* a short run of capitals stood upright, one per cell */
+.jp-display { font-family: var(--jp); font-weight: 900; line-height: 1; letter-spacing: 0.02em; }
+.jp-text { font-family: var(--jp); font-weight: 500; }
+.jp-line { font-family: var(--jp-mincho); font-weight: 700; letter-spacing: 0.12em; }
+
+/* ---- Latin ------------------------------------------------------------------------------------------- */
+.grot-b { font-family: var(--grot); font-stretch: 100%; font-weight: 700; letter-spacing: -0.01em; }      /* the neutral bold of the grid posters */
+.figs { font-variant-numeric: tabular-nums lining-nums; }
+.sun-ink { color: var(--sun); mix-blend-mode: multiply; }
+.paper-ink { color: var(--paper); }                         /* type reversed out of the photograph's black */
+
+/* A table of facts: label left, figure right, one hairline under each row. */
+.rows { display: grid; grid-template-columns: auto auto; column-gap: 1.4em; row-gap: 0; }
+.rows > * { padding: 0.36em 0 0.3em; border-bottom: 1px solid currentColor; }
+.rows > :nth-child(even) { text-align: right; }
+
+/* A hairline of the grid, drawn in ink. */
+.hair { position: absolute; background: currentColor; }
+.hair.v { width: 1px; }
+.hair.h { height: 1px; }

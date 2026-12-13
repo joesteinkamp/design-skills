@@ -1,0 +1,147 @@
+{"query": "pick an easing for a tab content swap", "expected_nodes": ["easing-curves", "duration-table"], "forbidden_nodes": ["spring-animations", "gesture-momentum"]}
+{"query": "fix a slow / janky scroll animation", "expected_nodes": ["transform-opacity-only", "debugging-animations"], "forbidden_nodes": ["stagger-choreography"]}
+{"query": "review a modal entrance animation", "expected_nodes": ["review-format", "never-scale-from-zero", "duration-table"], "forbidden_nodes": ["gesture-momentum"]}
+{"query": "should this delight animation fire on every button click?", "expected_nodes": ["delight-impact-curve", "animation-decision-framework"], "forbidden_nodes": ["spring-animations"]}
+{"query": "we want fake users for our demo screenshots", "expected_nodes": ["avatar-systems", "content-authenticity"], "forbidden_nodes": ["typography-humanity"]}
+{"query": "why does our landing page feel AI-generated?", "expected_nodes": ["ai-default-tells", "typography-humanity", "color-monochromatic"], "forbidden_nodes": ["spring-animations", "gesture-momentum"]}
+{"query": "design a multi-step bottom-sheet flow", "expected_nodes": ["tray-rules", "fly-not-teleport"], "forbidden_nodes": ["clip-path-tricks"]}
+{"query": "stack of avatars where hover lifts the hovered and neighbors slightly", "expected_nodes": ["distance-falloff-propagation", "avatar-systems"], "forbidden_nodes": ["stagger-choreography"]}
+{"query": "should a chart animate when data updates in real time?", "expected_nodes": ["lerp-breathing", "animation-decision-framework"], "forbidden_nodes": ["spring-animations"]}
+{"query": "review form-error UX", "expected_nodes": ["forms-validation", "multi-segment-shake", "review-format"], "forbidden_nodes": ["empty-loading-states"]}
+{"query": "tabs with sliding underline + text color flip", "expected_nodes": ["clip-path-tricks", "fly-not-teleport"], "forbidden_nodes": ["gesture-momentum"]}
+{"query": "build a hold-to-delete confirm button", "expected_nodes": ["clip-path-tricks", "delight-impact-curve"], "forbidden_nodes": ["multi-segment-shake"]}
+{"query": "icon should morph from play to pause", "expected_nodes": ["morphing-icons", "fly-not-teleport"], "forbidden_nodes": ["icon-systems"]}
+{"query": "design the loading state for a 4-second async operation", "expected_nodes": ["empty-loading-states", "duration-table"], "forbidden_nodes": ["prefers-reduced-motion"]}
+{"query": "narrow column layout for our blog post pages", "expected_nodes": ["viewport-custom-design", "line-length-tracking"], "forbidden_nodes": ["cards-design"]}
+{"query": "our sticky nav uses backdrop-blur and feels generic", "expected_nodes": ["sticky-and-scroll-tells", "ai-default-tells"], "forbidden_nodes": ["dark-mode"]}
+{"query": "set dark-mode background and text", "expected_nodes": ["dark-mode", "shadows-whisper"], "forbidden_nodes": ["typography-humanity"]}
+{"query": "we keep nesting cards inside cards and it looks bad", "expected_nodes": ["cards-design"], "forbidden_nodes": ["border-radius"]}
+{"query": "pick a non-default sans for our marketing site", "expected_nodes": ["typography-humanity", "line-length-tracking", "ai-default-tells"], "forbidden_nodes": ["typography-humanity"]}
+{"query": "is it OK to use Lucide for icons in 2026?", "expected_nodes": ["icon-systems", "ai-default-tells"], "forbidden_nodes": ["morphing-icons"]}
+{"query": "should this toggle have a sound?", "expected_nodes": ["sound-decision-framework"], "forbidden_nodes": ["sound-generation-elevenlabs", "launch-video-sound"]}
+{"query": "the sound plays before the card actually lands, fix the timing", "expected_nodes": ["sound-motion-sync"], "forbidden_nodes": ["sound-palette"]}
+{"query": "design a family of 5 UI sounds that feel like they belong together", "expected_nodes": ["sound-palette"], "forbidden_nodes": ["launch-video-sound"]}
+{"query": "how loud and how long should a notification sound be, and what format?", "expected_nodes": ["sound-spec"], "forbidden_nodes": ["sound-decision-framework"]}
+{"query": "sounds only work on the second click and there's no mute button", "expected_nodes": ["sound-playback-web"], "forbidden_nodes": ["sound-generation-open-source"]}
+{"query": "write ElevenLabs prompts for a tick, a send tone, and an error thud", "expected_nodes": ["sound-generation-elevenlabs"], "forbidden_nodes": ["sound-generation-open-source"]}
+{"query": "we have no API key — synthesize or find CC0 UI sounds we can ship commercially", "expected_nodes": ["sound-generation-open-source"], "forbidden_nodes": ["sound-generation-elevenlabs"]}
+{"query": "score this logo reveal like the base / OpenAI launch videos", "expected_nodes": ["launch-video-sound"], "forbidden_nodes": ["sound-decision-framework"]}
+{"query": "the corners of the inner card look pinched", "expected_nodes": ["depth-and-nesting"], "forbidden_nodes": ["shadows-whisper"]}
+{"query": "derive a tonal ramp from our brand hue and fix the grey text contrast", "expected_nodes": ["color-scales-oklch"], "forbidden_nodes": ["color-monochromatic"]}
+{"query": "set up leading, tracking, and a type scale for the app", "expected_nodes": ["type-scale-and-rhythm"], "forbidden_nodes": ["line-behavior"]}
+{"query": "long URLs blow out our cards and the headline strands one word", "expected_nodes": ["line-behavior"], "forbidden_nodes": ["type-scale-and-rhythm"]}
+{"query": "Enter does nothing in our login form and the button fires twice", "expected_nodes": ["forms-behavior"], "forbidden_nodes": ["forms-validation"]}
+{"query": "hover states get stuck on iPhone and tab lands in the closed drawer", "expected_nodes": ["touch-and-focus"], "forbidden_nodes": ["hover-states-subtle"]}
+{"query": "it works but feels unfinished, do a polish pass", "expected_nodes": ["ui-polish-pass"], "forbidden_nodes": ["review-format"]}
+{"query": "design the props API for a reusable Combobox", "expected_nodes": ["component-api-design"], "forbidden_nodes": ["component-confusables"]}
+{"query": "build our docs site with copy buttons and RSS", "expected_nodes": ["marketing-surface-rules"], "forbidden_nodes": ["marketing-vs-product-ui"]}
+{"query": "the 5,000-row table scrolls janky", "expected_nodes": ["performance-discipline"], "forbidden_nodes": ["easing-curves"]}
+{"query": "this hero looks like every other AI landing page", "expected_nodes": ["unslop-pass"], "forbidden_nodes": ["content-authenticity"]}
+{"query": "this README reads like ChatGPT wrote it", "expected_nodes": ["copy-tells"], "forbidden_nodes": ["copy-voice"]}
+{"query": "clean up the try-catch theater and narrated comments in this generated component", "expected_nodes": ["code-tells"], "forbidden_nodes": ["unslop-pass"]}
+{"query": "make this icon a clean, recolorable svg", "expected_nodes": ["svg-creation"], "forbidden_nodes": ["svg-animation"]}
+{"query": "animate this logo drawing itself, it will be used as an <img>", "expected_nodes": ["svg-animation"], "forbidden_nodes": ["svg-path-morphing"]}
+{"query": "morph the play icon into pause", "expected_nodes": ["svg-path-morphing"], "forbidden_nodes": ["video-to-vector-pipeline"]}
+{"query": "turn our flat mascot clip into one editable animated svg", "expected_nodes": ["video-to-vector-pipeline"], "forbidden_nodes": ["svg-path-morphing"]}
+{"query": "which skill covers this — I want a polish pass and a sound", "expected_nodes": ["skill-router"], "forbidden_nodes": []}
+{"query": "show me a few options for the toast before we decide", "expected_nodes": ["prototype-picker"], "forbidden_nodes": ["build-a-tool"]}
+{"query": "you've been close but not quite on this generative header three times", "expected_nodes": ["build-a-tool"], "forbidden_nodes": ["prototype-picker"]}
+{"query": "I want something risograph-ish and warm, not sure what exactly", "expected_nodes": ["vibe-to-generator"], "forbidden_nodes": ["build-a-tool"]}
+{"query": "our agent keeps inventing button variants, document the system", "expected_nodes": ["design-system-docs"], "forbidden_nodes": ["using-design-md"]}
+{"query": "why does the agent ignore my animation skill file?", "expected_nodes": ["skill-writing-rules"], "forbidden_nodes": ["pov"]}
+{"query": "how do we measure whether the new motion node made output better?", "expected_nodes": ["design-benchmarks"], "forbidden_nodes": ["cross-model-testing"]}
+{"query": "which style of launch film fits our AI coding agent — product demo, keynote cards or kinetic type — and how fast should it cut?", "expected_nodes": ["launch-video-registers"], "forbidden_nodes": ["marketing-vs-product-ui"]}
+{"query": "when should the product name appear in a 60-second launch video, and how long should the endcard hold?", "expected_nodes": ["launch-video-structure"], "forbidden_nodes": ["launch-video-sound"]}
+{"query": "how fast should the headline words build on screen in our launch film, and how long should each line hold?", "expected_nodes": ["launch-video-type"], "forbidden_nodes": ["stagger-choreography"]}
+{"query": "how big should the cursor be in our product demo video, and how fast should the prompt type?", "expected_nodes": ["launch-video-ui-demo"], "forbidden_nodes": ["responsive-feedback"]}
+{"query": "the cards in my launch video bounce on every entrance and a held card keeps breathing — it looks cheap", "expected_nodes": ["launch-video-motion"], "forbidden_nodes": ["spring-animations"]}
+{"query": "write the zoom-through between two headline scenes in our HyperFrames film so the seam gate passes", "expected_nodes": ["launch-video-seams"], "forbidden_nodes": ["cross-blur-transitions"]}
+{"query": "our walkthrough has twelve hard cuts — should I replace them all with morphs?", "expected_nodes": ["launch-video-cuts"], "forbidden_nodes": ["fly-not-teleport"]}
+{"query": "review this launch film render against what good launch videos do", "expected_nodes": ["launch-video-review"], "forbidden_nodes": ["review-checklist"]}
+{"query": "HyperFrames' launch workflow defaults to a crossfade but its motion doctrine says never — which one goes in this composition?", "expected_nodes": ["hyperframes-reconciliation"], "forbidden_nodes": ["cross-blur-transitions"]}
+{"query": "what loudness should a 60-second launch walkthrough be mastered to, and does it need UI click sounds?", "expected_nodes": ["launch-video-sound"], "forbidden_nodes": ["sound-spec"]}
+{"query": "we're using a licensed music track under the launch video with a voice-over — where should the drop go and how loud is the bed?", "expected_nodes": ["launch-video-music"], "forbidden_nodes": ["sound-palette"]}
+{"query": "draw an architecture diagram of our deploy pipeline for the docs", "expected_nodes": ["diagram-decision"], "forbidden_nodes": ["svg-animation"]}
+{"query": "our diagram has eleven boxes, diagonal arrows and labels sitting on the lines — what's wrong with it?", "expected_nodes": ["diagram-craft"], "forbidden_nodes": ["svg-path-morphing"]}
+{"query": "diagram-design wants warm off-white paper but our .design surface token is pure white — which wins?", "expected_nodes": ["diagram-design-reconciliation"], "forbidden_nodes": ["dark-mode"]}
+{"query": "the steps in our animated diagram run at 480ms and the motion review says that's too slow for UI", "expected_nodes": ["diagram-design-reconciliation"], "forbidden_nodes": ["duration-table"]}
+{"query": "connect the cards on my tldraw board so the arrows stay attached when people drag them", "expected_nodes": ["tldraw-canvas"], "forbidden_nodes": ["fly-not-teleport"]}
+{"query": "draw this logo path on with GSAP DrawSVG", "expected_nodes": ["svg-animation"], "forbidden_nodes": ["svg-path-morphing"]}
+{"query": "the whoosh on my card entrance feels backwards, where should its peak go", "expected_nodes": ["sound-motion-sync", "designed-sfx-anatomy"], "forbidden_nodes": ["sound-playback-web"]}
+{"query": "make the riser and the impact on my logo reveal sound designed, not like stock", "expected_nodes": ["designed-sfx-anatomy"], "forbidden_nodes": ["sound-playback-web"]}
+{"query": "can I use this CC BY-NC track from Free Music Archive in our launch video", "expected_nodes": ["sound-licensing"], "forbidden_nodes": ["sound-spec"]}
+{"query": "earshot is installed — check whether the soundtrack in my render lands on the cuts", "expected_nodes": ["earshot-reconciliation"], "forbidden_nodes": ["sound-playback-web"]}
+{"query": "turn our launch film into a seamless landing-page loop and a 9:16 cut for the feeds", "expected_nodes": ["launch-video-formats"], "forbidden_nodes": ["viewport-custom-design"]}
+{"query": "we're building the launch film in Remotion with cinetic, and it bans our cream background", "expected_nodes": ["cinetic-reconciliation"], "forbidden_nodes": ["hyperframes-reconciliation"]}
+{"query": "users say the landing page looks pushed to one side with random empty space", "expected_nodes": ["page-frame"], "forbidden_nodes": ["sticky-and-scroll-tells"]}
+{"query": "critique this landing page from the screenshots and tell me what to fix first", "expected_nodes": ["screenshot-critique"], "forbidden_nodes": ["review-checklist"]}
+{"query": "our dashboard KPI cards have icon circles, sparklines and green +100% pills — is that right", "expected_nodes": ["dashboard-tells"], "forbidden_nodes": ["marketing-surface-rules"]}
+{"query": "clicking the same spot fast on my toast stack only closes one toast while they slide up", "expected_nodes": ["animated-hit-testing"], "forbidden_nodes": ["sonner-principles"]}
+{"query": "my drag-to-dismiss sheet lands in a different place at 120 Hz than at 60 Hz", "expected_nodes": ["frame-rate-independence"], "forbidden_nodes": ["duration-table"]}
+{"query": "when older chat messages load above, the message I'm reading jumps down", "expected_nodes": ["scroll-anchoring"], "forbidden_nodes": ["sticky-and-scroll-tells"]}
+{"query": "the dropdown keeps rendering under the sticky header even with z-index 9999", "expected_nodes": ["z-index-strategy"], "forbidden_nodes": ["shadows-whisper"]}
+{"query": "review my PR for UI regressions, only what this branch changed", "expected_nodes": ["change-scoped-review"], "forbidden_nodes": ["review-checklist"]}
+{"query": "my toast says Saved but VoiceOver never reads it", "expected_nodes": ["screen-reader-announcements"], "forbidden_nodes": ["sonner-principles"]}
+{"query": "arrow keys don't move between my custom tabs and tab goes through every one", "expected_nodes": ["keyboard-patterns"], "forbidden_nodes": ["touch-and-focus"]}
+{"query": "is a 32px icon button an accessibility failure or just a recommendation", "expected_nodes": ["wcag-thresholds"], "forbidden_nodes": ["icon-systems"]}
+{"query": "should my tokens be called blue-600 or color-accent-solid, and what about primary", "expected_nodes": ["color-token-tiers"], "forbidden_nodes": ["color-scales-oklch"]}
+{"query": "the blue to orange gradient goes muddy grey in the middle", "expected_nodes": ["gradient-interpolation"], "forbidden_nodes": ["color-monochromatic"]}
+{"query": "the German translation overflows the button and the grid column blows out", "expected_nodes": ["growth-and-overflow"], "forbidden_nodes": ["viewport-custom-design"]}
+{"query": "make this layout work in Arabic right to left", "expected_nodes": ["logical-properties-rtl"], "forbidden_nodes": ["line-length-tracking"]}
+{"query": "\"You have \" + n + \" messages\" and dates built from getMonth, fix the strings", "expected_nodes": ["strings-and-locale"], "forbidden_nodes": ["copy-tells"]}
+{"query": "delete workspace dialog: Are you sure? Yes / No", "expected_nodes": ["destructive-actions"], "forbidden_nodes": ["component-confusables"]}
+{"query": "render this card with an empty name, a 300 character name, 500 items and a 320px container", "expected_nodes": ["stress-scenarios"], "forbidden_nodes": ["prototype-picker"]}
+{"query": "how did linear.app build the glow behind its hero", "expected_nodes": ["reading-others-interfaces"], "forbidden_nodes": ["ai-default-tells"]}
+{"query": "draw a coin sticker that bounces, isometric, with a thick outline", "expected_nodes": ["isometric-stickers"], "forbidden_nodes": ["video-to-vector-pipeline"]}
+{"query": "fun-isometric pops stickers in from scale 0.2, doesn't that break never scale from zero?", "expected_nodes": ["fun-isometric-reconciliation"], "forbidden_nodes": ["svg-path-morphing"]}
+{"query": "our fun-isometric stickers are in pink and yellow but our brand is two blues", "expected_nodes": ["fun-isometric-reconciliation"], "forbidden_nodes": ["color-scales-oklch"]}
+{"query": "scenario-kinetic-film says fades are the tell of template motion, so should I cut the dissolve into our endcard?", "expected_nodes": ["scenario-kinetic-reconciliation"], "forbidden_nodes": ["cross-blur-transitions"]}
+{"query": "finish.py fails our product walkthrough for 48 percent still frames", "expected_nodes": ["scenario-kinetic-reconciliation"], "forbidden_nodes": ["launch-video-ui-demo"]}
+{"query": "the whip pans render sharp on the last frame before each cut", "expected_nodes": ["film-as-function-of-time"], "forbidden_nodes": ["cross-blur-transitions"]}
+{"query": "the flicked card snaps back to where I let go instead of where it would coast", "expected_nodes": ["momentum-projection"], "forbidden_nodes": ["easing-curves"]}
+{"query": "I removed the framer motion fade and now the hero is invisible", "expected_nodes": ["animation-removal-hazards"], "forbidden_nodes": ["delight-impact-curve"]}
+{"query": "our settings page is one long flat list of 40 options", "expected_nodes": ["information-architecture"], "forbidden_nodes": ["stress-scenarios"]}
+{"query": "the brand pink looks dull, can we use the wide-gamut version safely", "expected_nodes": ["oklch-gamut-and-migration"], "forbidden_nodes": ["dark-mode"]}
+{"query": "the Leva panel shipped to production", "expected_nodes": ["leftovers-and-leaks"], "forbidden_nodes": ["ui-polish-pass"]}
+{"query": "link previews on Slack show localhost images", "expected_nodes": ["share-and-crawl-metadata"], "forbidden_nodes": ["marketing-surface-rules"]}
+{"query": "frosted glass sidebar over a translucent sheet looks muddy", "expected_nodes": ["translucent-materials"], "forbidden_nodes": ["shadows-whisper"]}
+{"query": "keep asking the agent to fix the same spacing on every new screen", "expected_nodes": ["directing-agents"], "forbidden_nodes": ["grouping-by-space"]}
+{"query": "my landing page window mockup floats in a card with even margins", "expected_nodes": ["product-shot-framing"], "forbidden_nodes": ["launch-video-ui-demo"]}
+{"query": "how much real text should a fake dashboard illustration have", "expected_nodes": ["faux-ui-restraint"], "forbidden_nodes": ["content-authenticity"]}
+{"query": "the looping hero demo resets abruptly and the numbers rewind", "expected_nodes": ["demo-story-and-loops"], "forbidden_nodes": ["launch-video-seams"]}
+{"query": "the cursor in our product demo covers the button label it clicks", "expected_nodes": ["demo-cursor-and-touch"], "forbidden_nodes": ["launch-video-ui-demo"]}
+{"query": "every tile in our bento grid is a cropped window", "expected_nodes": ["bento-grids"], "forbidden_nodes": ["cards-design"]}
+{"query": "how do I check an animated demo for one-frame glitches before shipping", "expected_nodes": ["demo-rehearsal"], "forbidden_nodes": ["debugging-animations"]}
+{"query": "Stageshow says 0.8s arrivals but the skill says UI under 300ms", "expected_nodes": ["stageshow-reconciliation"], "forbidden_nodes": []}
+{"query": "show when a collaborator is in the doc but looking at another tab", "expected_nodes": ["presence-signals"], "forbidden_nodes": ["empty-loading-states"]}
+{"query": "add a pen and highlighter toolbar for marking up screenshots", "expected_nodes": ["drawing-toolbar"], "forbidden_nodes": ["tldraw-canvas"]}
+{"query": "a live price chart while the websocket is still connecting", "expected_nodes": ["lerp-breathing"], "forbidden_nodes": ["empty-loading-states"]}
+{"query": "score this page against reference products with a panel of model judges", "expected_nodes": ["grading-rubric"], "forbidden_nodes": ["launch-video-review"]}
+{"query": "which design decisions did the agent make well in this diff", "expected_nodes": ["design-moves", "grading-rubric"], "forbidden_nodes": []}
+{"query": "the drawer, its items and the badge all animate at once when it opens and it feels busy", "expected_nodes": ["motion-choreography"], "forbidden_nodes": ["spring-animations"]}
+{"query": "my skeleton loader jumps when the real content arrives, can it be generated from the component", "expected_nodes": ["measured-skeletons", "empty-loading-states"], "forbidden_nodes": ["text-morph-engine"]}
+{"query": "animate a price that changes from $1,204 to $1,318 so only the changed digits roll", "expected_nodes": ["text-morph-engine"], "forbidden_nodes": ["measured-skeletons", "haptic-feedback"]}
+{"query": "morph a status line between 'Processing transaction' and 'Transaction complete'", "expected_nodes": ["text-morph-engine", "shared-letter-morph"], "forbidden_nodes": ["svg-path-morphing"]}
+{"query": "add vibration feedback to my mobile web app's toggles and form submit", "expected_nodes": ["haptic-feedback", "web-haptics-reconciliation"], "forbidden_nodes": ["sound-generation-elevenlabs"]}
+{"query": "build a swipe-to-dismiss card that respects quick flicks and can be grabbed mid-animation", "expected_nodes": ["gesture-phases", "gesture-momentum"], "forbidden_nodes": ["text-morph-engine", "haptic-feedback"]}
+{"query": "fade the overlay behind my drawer as the user drags it closed", "expected_nodes": ["gesture-phases"], "forbidden_nodes": ["cross-blur-transitions"]}
+{"query": "build a chat thread where the reply streams in and a Jump to latest button appears", "expected_nodes": ["streaming-chat-scroll"], "forbidden_nodes": ["sonner-usage"]}
+{"query": "show the agent's tool calls with running, failed and approval states", "expected_nodes": ["agent-trace-states"], "forbidden_nodes": ["optimistic-updates"]}
+{"query": "our tooltips flash when the mouse brushes across the toolbar", "expected_nodes": ["hover-intent-timing"], "forbidden_nodes": ["cross-blur-transitions"]}
+{"query": "what should replace my slide-in panel animation when reduced motion is on, on phone and desktop", "expected_nodes": ["reduced-motion-by-pointer", "prefers-reduced-motion"], "forbidden_nodes": ["spring-animations"]}
+{"query": "drag to reorder rows in a settings list, accessible by keyboard", "expected_nodes": ["reorder-insertion-cue"], "forbidden_nodes": ["drawing-toolbar"]}
+{"query": "set up shadcn components and theme tokens in a new Next.js app", "expected_nodes": ["shadcn-reconciliation"], "forbidden_nodes": ["astryx-reconciliation"]}
+{"query": "the price needs to animate when it changes, what should I install", "expected_nodes": ["library-picks", "dependency-discipline"], "forbidden_nodes": ["prototype-picker"]}
+{"query": "justify a settings screen redesign with Apple's design principles", "expected_nodes": ["apple-design-principles", "information-architecture"], "forbidden_nodes": ["spring-animations", "gesture-phases"]}
+{"query": "which tool should I use for a press scale vs a pull to refresh vs a celebration animation in Expo", "expected_nodes": ["expo-tool-ladder", "react-native-motion"], "forbidden_nodes": ["gesture-momentum"]}
+{"query": "custom slide transition in Expo Router but the back swipe looks like a different animation", "expected_nodes": ["expo-navigation-motion"], "forbidden_nodes": ["momentum-projection"]}
+{"query": "put a link inside a Sonner toast and dismiss all toasts at once", "expected_nodes": ["sonner-api-surface"], "forbidden_nodes": ["sonner-principles"]}
+{"query": "what worst-case data should I test this invoice list with beyond long names", "expected_nodes": ["worst-case-values", "stress-scenarios"], "forbidden_nodes": ["prototype-picker"]}
+{"query": "which of Emil's skills should I run after animating this dialog", "expected_nodes": ["upstream-skill-lifecycle"], "forbidden_nodes": ["prototype-picker"]}
+{"query": "write a docs page for our skill with a before and after of the same UI", "expected_nodes": ["skill-docs-pages", "skill-writing-rules"], "forbidden_nodes": ["design-system-docs"]}
+{"query":"build a settings form with ui-sdk components and theme it to our brand tokens","expected_nodes":["ui-sdk-reconciliation"],"forbidden_nodes":["astryx-reconciliation"]}
+{"query":"an agent should be able to rename the project but must ask before deleting it","expected_nodes":["agent-ready-interfaces","destructive-actions"],"forbidden_nodes":["agent-trace-states"]}
+{"query":"write the spec for a custom multi-select listbox before coding it: does selection follow focus?","expected_nodes":["component-behavior-spec","keyboard-patterns"],"forbidden_nodes":["reorder-insertion-cue"]}
+{"query": "I changed your 400ms to 200 twice today, turn that into a rule in DESIGN.md", "expected_nodes": ["taste-capture", "using-design-md"], "forbidden_nodes": ["prototype-picker"]}
+{"query": "my flicked sheet should close even when it is dragged past halfway open, how do I decide on release", "expected_nodes": ["momentum-projection"], "forbidden_nodes": ["prototype-picker"]}
+{"query": "toast shows in both of my toasters, how does toasterId work", "expected_nodes": ["sonner-usage"], "forbidden_nodes": ["stacking-chains"]}

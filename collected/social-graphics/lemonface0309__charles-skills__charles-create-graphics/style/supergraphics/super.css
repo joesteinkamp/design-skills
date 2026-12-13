@@ -1,0 +1,38 @@
+/* Supergraphics: the spectrum, the device layer and the period's type voices. Load it after /kit/lib/print.css, with
+   <html data-fonts="jost fraunces archivo">. Sizes are CSS px on the 1240 x 1754 sheet. */
+:root {
+  --gold: #f4c23e; --amber: #f29b2e; --orange: #ec6f2a; --vermilion: #da4a2b; --red: #b8302f; --maroon: #7c2433;
+  --chocolate: #3a2117;                     /* the darkest ink: every word on cream card */
+  --tan: #dcc9a6;                           /* the one trim ink: a keyline, a roundel's ring */
+  --cream: #efe3c9;                         /* cream card; and the ink of every word on black card */
+  --card: #1d1511;                          /* black card, warm, never #000 */
+  --ink: var(--chocolate);
+  --m: 64px;                                /* the one margin */
+}
+
+/* The device: one layer of flat ink, 8 px larger than the sheet on every side (the bleed bend.py and arc.py draw),
+   so class="device ink-field misreg" can sit a hair off register without uncovering paper at an edge.
+   On black card add "knock": light ink cannot multiply into a dark sheet. */
+.device { inset: -8px; }
+.device img { display: block; width: 100%; height: 100%; }
+/* The echo is a picture on white at twice the sheet's size: multiply it into the paper, and crop it with its box. */
+.echo { overflow: hidden; }
+.echo img { display: block; width: 1240px; height: 1754px; mix-blend-mode: multiply; }
+
+/* Four voices. A sheet uses the one its device calls for, plus .tracked for its facts. */
+.model { font-family: 'Jost'; font-weight: 300; letter-spacing: -0.035em; line-height: 1; }              /* a giant model number: light, geometric */
+.soft  { font-family: 'Fraunces'; font-weight: 800; font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;
+         letter-spacing: -0.01em; line-height: 0.9; }                                                    /* a festival's or a venue's name: soft and round */
+.soft em { font-style: normal; font-weight: 400; }
+.soft.line { font-weight: 400; font-style: italic; font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 72;
+             letter-spacing: 0; line-height: 1.12; }                                                     /* one sentence under a headline */
+.speed { font-family: 'Archivo'; font-style: italic; font-stretch: 125%; font-weight: 800; text-transform: uppercase;
+         letter-spacing: -0.02em; line-height: 0.84; }                                                   /* a wordmark, or a race's headline set huge */
+.tracked { font-family: 'Jost'; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; line-height: 1.42; }   /* labels and facts */
+.tracked b { font-weight: 700; letter-spacing: 0.03em; }
+
+/* Facts a reader needs (a date, a place, a time, a price) are 42 px or more; a label on a part may go down to 24. */
+.facts { font-size: 42px; }
+.label { font-size: 24px; letter-spacing: 0.2em; }
+
+.on-card { color: var(--cream); }           /* with "knock", on black card */

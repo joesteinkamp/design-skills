@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-fonts="geist">
+<head>
+<meta charset="utf-8">
+<title>poster</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<link rel="stylesheet" href="bare.css">
+<script src="bare.js"></script>
+<style>
+  /* Soft focus, the bare way. 1080 x 1350 (4:5). The photograph is the sheet; one thing sits dead centre on it.
+     Keep ONE layout below (soft-focus-bare.md, step 4) and delete the others. .mid centres a block on its top line, so
+     top:675px puts the block's middle on the sheet's middle (0.50). Type and the mark cover 0.2 to 4% of the sheet. */
+  .mid { transform: translateY(-50%); }
+</style>
+</head>
+<body>
+<!-- ground="..." is only the colour shown until the photograph loads: its middle colour. No paper: keep "flat". -->
+<print-canvas w="1080" h="1350" ground="#6f8a62" ground-texture="flat">
+  <img class="photo" src="pic/ground.png" alt="">
+
+  <!-- A. THE MARK AND ITS LINE: one group, its middle on the sheet's middle (top:680px puts the visible group's middle
+       at 678, 0.502; the set's at 0.503); 43 px from the mark's foot to the line's cap top (.group); the name at the
+       foot, its baseline 76 px above the bottom (bottom:72px puts it there).
+  <div class="axis group mid" style="top:680px"><bare-mark d="M..." box="0 0 100 55" w="230"></bare-mark><span class="line">Two or three words.</span></div>
+  <div class="axis" style="bottom:72px"><span class="name">Name<span class="reg">®</span></span></div>
+  -->
+
+  <!-- B. ONE LINE, DEAD CENTRE: one line, or one word in capitals over a two-line definition; nothing else.
+  <div class="axis mid" style="top:675px"><span class="line">Two to five words.</span></div>
+  -->
+
+  <!-- D. THE MARK ALONE: one mark, 24 to 40% of the width, dead centre; a registered sign is its only word.
+  <div class="axis mid" style="top:675px"><bare-mark d="M..." box="0 0 100 100" w="300"></bare-mark></div>
+  -->
+
+  <!-- D ON THE DARK GROUND (bare.py --dark): the thing drawn in lines of one weight, 35 to 40% of the width, dead
+       centre, its far side seen through in the ground's warm light (back), and no words. Set print-canvas's ground
+       to the dark ground's middle, about #3a2a20.
+  <div class="axis mid" style="top:675px"><bare-mark d="M..." back="M..." box="0 0 100 100" w="420" stroke="5.6"></bare-mark></div>
+  -->
+</print-canvas>
+</body>
+</html>

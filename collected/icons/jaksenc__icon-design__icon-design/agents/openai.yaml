@@ -1,0 +1,4 @@
+interface:
+  display_name: "Icon Design"
+  short_description: "Audit, match, or build product icon families."
+  default_prompt: "Use $icon-design to inspect the app's existing icons, fix or extend them, or build and verify a custom family when the project needs one."

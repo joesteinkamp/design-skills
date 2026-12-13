@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "icons": [
+    {
+      "id": "search",
+      "aliases": [],
+      "tags": [
+        "find"
+      ],
+      "parts": [],
+      "variants": [
+        {
+          "size": 16,
+          "style": "outline",
+          "file": "search-16.svg",
+          "use_sizes": [
+            16
+          ]
+        },
+        {
+          "size": 24,
+          "style": "outline",
+          "file": "search-24.svg",
+          "use_sizes": [
+            24
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plus",
+      "aliases": [],
+      "tags": [
+        "add"
+      ],
+      "parts": [],
+      "variants": [
+        {
+          "size": 16,
+          "style": "outline",
+          "file": "plus-16.svg",
+          "use_sizes": [
+            16
+          ]
+        },
+        {
+          "size": 24,
+          "style": "outline",
+          "file": "plus-24.svg",
+          "use_sizes": [
+            24
+          ]
+        }
+      ]
+    },
+    {
+      "id": "file",
+      "aliases": [],
+      "tags": [
+        "document"
+      ],
+      "parts": [],
+      "variants": [
+        {
+          "size": 16,
+          "style": "outline",
+          "file": "file-16.svg",
+          "use_sizes": [
+            16
+          ]
+        },
+        {
+          "size": 24,
+          "style": "outline",
+          "file": "file-24.svg",
+          "use_sizes": [
+            24
+          ]
+        },
+        {
+          "size": 24,
+          "style": "filled",
+          "file": "file-filled-24.svg",
+          "use_sizes": [
+            24
+          ]
+        }
+      ]
+    },
+    {
+      "id": "file-check",
+      "aliases": [],
+      "tags": [
+        "complete"
+      ],
+      "parts": [
+        "file"
+      ],
+      "variants": [
+        {
+          "size": 16,
+          "style": "outline",
+          "file": "file-check-16.svg",
+          "use_sizes": [
+            16
+          ]
+        },
+        {
+          "size": 24,
+          "style": "outline",
+          "file": "file-check-24.svg",
+          "use_sizes": [
+            24
+          ]
+        }
+      ]
+    }
+  ],
+  "concepts": {
+    "find": "search",
+    "add": "plus",
+    "document": "file",
+    "completed-document": "file-check"
+  }
+}

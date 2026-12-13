@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-fonts="bodoni-moda" data-seed="7">
+<head>
+<meta charset="utf-8">
+<title>botanical poster, hung</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<style>
+  /* HUNG (botanical-poster.md, "Compose on the sheet"): a lifted plate hangs from the sheet's top edge, the title
+     sits at the foot with the plate's lowest leaf in front of it. TALL 1214 x 2048; for a COVER use w="1080"
+     h="1440" and multiply every size by 0.89.
+     Change, in this order: data-fonts and the face class to the plate's period (botanical.md, step 6); the three
+     data-* numbers on BOTH images; the headline's `top` so the lowest leaf crosses one word; the words.
+     pic/knock.png comes from `python3 -I <skill>/style/botanical/knock.py <dir> plate`. */
+  :root { --ink: oklch(0.21 0.025 70); --paper: #F1E8D6; --hot: oklch(0.46 0.09 42); --m: 67px; }
+  .sheet, .picture { inset: 0; }
+  .picture { overflow: hidden; }
+  .headline { left: var(--m); top: 1440px; margin: 0; font-size: 122px; line-height: 1.05; font-weight: 500; letter-spacing: -0.028em; }
+  .hang { --inset: var(--m); --hang-gap: 0px; max-width: none; }
+  .sc { font-size: 26px; line-height: 1.62; letter-spacing: 0.2em; font-weight: 600; font-variation-settings: "opsz" 11; text-transform: uppercase; margin: 0; }   /* a small optical size: Bodoni's hairlines vanish in small capitals */
+  .hang.tr .sc, .hang.br .sc { margin-right: -0.2em; }
+  .corner { color: var(--hot); }
+  .key { display: grid; grid-template-columns: auto auto; column-gap: 34px; align-items: baseline; margin: 0; }
+  .key dt { font-size: 26px; line-height: 1.62; letter-spacing: 0.2em; font-weight: 600; font-variation-settings: "opsz" 11; text-transform: uppercase; }
+  .key dd { margin: 0; font-size: 29px; line-height: 1.45; font-style: italic; font-weight: 500; font-variation-settings: "opsz" 14; }
+  .line { left: var(--m); right: var(--m); top: 1790px; height: 0; border-top: 1.5px solid var(--hot); }
+</style>
+</head>
+<body>
+<print-canvas w="1214" h="2048" ground="var(--paper)">
+  <print-paper class="sheet" color="var(--paper)" data-step="2" data-layer="colour"></print-paper>
+  <h1 class="headline bodoni ink-press" data-step="3" data-layer="headline">The plate&rsquo;s title,<br>as a list or a name</h1>
+  <div class="picture" data-step="1" data-layer="picture">
+    <!-- the plate first, so the checks measure it; z-index puts the paper-coloured outline under it
+    <img class="plate" src="pic/plate.png" alt="" style="z-index: 1" data-focus="0.50 0.19" data-zoom="1.14" data-at="50% 0%">
+    <img src="pic/knock.png" alt="" data-focus="0.50 0.19" data-zoom="1.14" data-at="50% 0%"> -->
+  </div>
+  <div class="hang tr"><p class="sc corner bodoni ink" data-step="4" data-layer="small">The plate&rsquo;s own<br>Pl. 00</p></div>
+  <div class="line ink-clean" data-step="5" data-layer="ornaments"></div>
+  <div class="hang bl">
+    <dl class="key bodoni ink" data-step="4" data-layer="small">
+      <dt>Its name on the plate</dt><dd>Genus species</dd>
+      <dt>The next</dt><dd>Genus species</dd>
+    </dl>
+  </div>
+  <div class="hang br">
+    <p class="sc bodoni ink" data-step="4" data-layer="small">Its painter pinx.<br>Its engraver sculp.<br>Place, publisher<br>Year</p>
+  </div>
+  <print-grain amount="0.07" size="1.1" data-step="6" data-layer="texture"></print-grain>
+</print-canvas>
+</body>
+</html>

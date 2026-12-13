@@ -1,0 +1,54 @@
+/* Halftone poem: the parts every sheet shares. Sizes are CSS px on a 1080 x 1440 sheet.
+   The word's face and the poem's face come with this style (fonts/, SIL Open Font License 1.1); the label's face is
+   the kit's: <html data-fonts="jetbrains-mono">. The picture, the backdrop mask and the word's screen are made by
+   halftone-poem.py at the sheet's own shape, so all three fill the sheet and line up with no offsets. */
+@font-face { font-family: "DM Serif Display"; src: url("fonts/DMSerifDisplay-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Courier Prime"; src: url("fonts/CourierPrime-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: block; }
+
+:root {
+  --paper: #faf2e2;   /* warm ivory, oklch 0.96 0.03 85: never white */
+  --ink: #a8140c;     /* the word: from `halftone-poem.py read` (the photograph's strongest colour, L 0.30 to 0.54) */
+  --small: #8a3a2e;   /* the poem and the label: the ink's hue at lower chroma, L 0.36 to 0.47, chroma 0.04 or more. Never black */
+}
+print-canvas { font-synthesis: none; }
+
+/* the paper's own grain and faint mottle, under everything: the kit's paper with no fibres (the set's sheets have
+   none). It shows in the bare top band and between the dissolve's dots: never a flat fill */
+.hp-paper { left: 0; top: 0; width: 1080px; height: 1440px; }
+
+/* the photograph, dissolving into the paper (picture.webp). Mark it data-bleed: it is the sheet's coat, not art in a frame */
+.hp-picture { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+
+/* everything behind the subject sits in .hp-behind, which shows only where the backdrop is (--backdrop: backdrop.png) */
+.hp-behind { position: absolute; inset: 0; -webkit-mask: var(--backdrop) 0 0 / 100% 100% no-repeat; mask: var(--backdrop) 0 0 / 100% 100% no-repeat; }
+
+/* the word: one giant capital word, its ink fitted by /kit/lib/fit.js, filled with the screen (--screen: screen.webp),
+   which halftone-poem.js lines up with the sheet. The screen paints only inside the word's box, so halftone-poem.js
+   also pads the box out to the letters' ink (tight tracking ends it short of the last letter): give the word no
+   padding or margin of its own */
+.hp-word { font-family: "DM Serif Display"; font-weight: 400; text-transform: uppercase; white-space: nowrap;
+  color: var(--ink); background-image: var(--screen); background-repeat: no-repeat;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: url(#hp-press); }   /* the letters' edges pushed out of true and bled a little, as printed: never knife-sharp */
+
+/* the poem: typewriter lines, set as they are typed (white-space: pre keeps your line breaks). Two couplets in lower
+   case; .one is the other form: one couplet in sentence case, larger and more open. Typed with a full ribbon: the
+   stroke makes the face's regular as heavy as the set's typing, and hp-type bleeds it into the paper with an uneven
+   ribbon: never crisp like vector */
+.hp-poem { position: absolute; font-family: "Courier Prime"; font-weight: 400; font-size: 25px; line-height: 30px;
+  letter-spacing: 0; color: var(--small); white-space: pre; -webkit-text-stroke: 0.55px var(--small);
+  mix-blend-mode: multiply; filter: url(#hp-type); }
+.hp-poem.one { font-size: 31px; line-height: 48px; -webkit-text-stroke-width: 0.12px; }   /* as heavy as the couplets' typing at the larger size */
+
+/* the ORIGINAL inset: the photograph the sheet's was made again from, whole, a hairline in the ink round it, its label under it. Its top, right and
+   width are the ones read prints for the sheet (the set's: 150 to 167 px wide) */
+.hp-inset { position: absolute; top: 28px; right: 35px; width: 162px; box-sizing: border-box; }
+.hp-inset img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; box-shadow: 0 0 0 1.5px var(--ink); }
+.hp-label { display: block; margin-top: 10px; font-family: "JetBrains Mono"; font-weight: 800; font-size: 18px;
+  line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; color: var(--small); white-space: nowrap;
+  mix-blend-mode: multiply; filter: url(#hp-type); }
+/* .mat is the other form: a paper mat with a hairline at its edge, the ORIGINAL set in it with an even margin, the
+   label in its foot in the typewriter face. 206 to 214 px wide in all (the set's: about a fifth of the width) */
+.hp-inset.mat { top: 47px; right: 45px; width: 211px; padding: 7px 7px 0; background: transparent; box-shadow: 0 0 0 1.5px var(--small); }
+.hp-inset.mat img { width: 100%; box-shadow: none; }   /* the whole 3:4 take */
+.hp-inset.mat .hp-label { margin: 0; padding: 9px 0 8px; font-family: "Courier Prime"; font-weight: 400; font-size: 23px; letter-spacing: 0.1em; text-align: center; }

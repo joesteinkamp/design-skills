@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-fonts="archivo jetbrains-mono">
+<head>
+<meta charset="utf-8">
+<title>poster</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<script src="/kit/lib/fit.js"></script>
+<link rel="stylesheet" href="hard.css">
+<script src="hard.js"></script>
+<style>
+  /* A frame and a box of parts, not a layout. The sheet is 1080 x 1440 with 54 px margins (--m).
+     The frame below (four corners, head and tail hairlines) is the same on every sheet. Everything between them is
+     placed in hard-tech.md's steps 4 to 6: the picture first, then the type in the room it leaves.
+     Keep the parts your sheet's job uses (step 4) and delete the rest. */
+</style>
+</head>
+<body>
+<print-canvas w="1080" h="1440" ground="#0a0a0b" ground-texture="flat">
+  <div class="dots"></div>
+
+  <!-- THE PICTURE: an X-ray from xray.py, screened onto the black. Place it by left, top and width (step 5). -->
+  <img class="xr" id="xr" src="pic/machine.jpg" alt="" style="left:0px;top:0px;width:780px">
+
+  <!-- THE FRAME -->
+  <span class="mi corner l">Maker</span>
+  <span class="mi corner r">Sheet code</span>
+  <div class="hair head"></div>
+  <div class="hair tail"></div>
+  <span class="mi foot l">One line of the record</span>
+  <span class="mi foot r">Sheet 01 / 01</span>
+
+  <!-- NAME SHEET: the band, and the machine's name fitted to both margins by its ink
+  <div class="band nm org">What it is, in three or four words</div>
+  <span class="fit nm" data-x="54" data-w="972" data-y="206" data-track="-0.03">Name</span>
+  -->
+
+  <!-- THE ONE NUMBER: the word that says what it measures, the figures, and the unit on the figures' baseline
+  <span class="fit nm" data-x="54" data-w="0" data-size="44" data-y="1016">Payload</span>
+  <span class="fit xb" id="n" data-x="54" data-w="440" data-mid="1195" data-cap="0">40</span>
+  <span class="fit nm sent org" data-x="510" data-w="0" data-size="60" data-baseof="n">kg</span>
+  -->
+
+  <!-- A SPEC TABLE: rows 34 px apart between two hairlines
+  <div class="hair" style="left:54px;width:470px;top:622px"></div>
+  <span class="mi row" style="left:54px;top:638px">Range<b>30 <span class="u">km</span> per charge</b></span>
+  <div class="hair" style="left:54px;width:470px;top:686px"></div>
+  -->
+
+  <!-- A LEADER: `at` as xray.py glows printed it
+  <ht-leader of="xr" at="0.356,0.509" r="30" side="left" to="524"><b>Part</b><br>Its one figure</ht-leader>
+  -->
+
+  <!-- DIAGRAM SHEET: the name or code small under the head hairline, labels hung on the margins (no `to`), and a
+       narrow table whose last row is the one figure
+  <span class="nm" style="left:54px;top:112px;font-size:50px">Code</span>
+  <ht-leader of="xr" at="0.30,0.42" r="13" side="left"><b>Part</b><br>Its one figure</ht-leader>
+  <ht-leader of="xr" at="0.62,0.20" r="13" side="right" y="362"><b>Part</b><br>Its one figure</ht-leader>
+  <div class="hair" style="left:54px;width:270px;top:1230px"></div>
+  <span class="mi row ends" style="left:54px;top:1242px">Mass<b>480 <span class="u">g</span></b></span>
+  <div class="hair" style="left:54px;width:270px;top:1284px"></div>
+  <span class="mi row ends sum" style="left:54px;top:1296px">Holds<b>22 <span class="u">kg</span></b></span>
+  -->
+
+  <!-- ORANGE SHEET: on <print-canvas class="o" w="1080" h="1440" ground="#ee6018" ground-texture="flat">, without
+       the dots and the X-ray; the photograph from `xray.py backdrop`, full bleed; grain 0.12
+  <img class="ph" src="pic/product.jpg" alt="">
+  <span class="nm sent" style="left:49px;top:712px;font-size:96px">One plain<br>sentence with<br>a figure in it.</span>
+  -->
+
+  <print-grain amount="0.14" size="1.1"></print-grain>
+</print-canvas>
+</body>
+</html>

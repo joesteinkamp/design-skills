@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" data-fonts="geist">        <!-- Geist Mono loads from fonts/: copy that folder beside this file -->
+<head>
+<meta charset="utf-8">
+<title>poster</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<script src="/kit/lib/fit.js"></script>
+<link rel="stylesheet" href="editorial-blocks.css">
+<script src="editorial-blocks.js"></script>
+<style>
+  /* A box of parts, not a layout. The sheet is 1240 x 1754 (A-series), cut into blocks on 24 x 34 cells.
+     Nothing below has a place yet: the guide decides, in its order, the layout, the ground and the seam, then the
+     blocks, then what each block holds. Blocks are placed in cells (class="at" with --x, --y, --w, --h); a giant
+     fitted line is placed in px inside its block (data-x, data-y are px from the block's own corner). Delete every
+     part this sheet does not use. */
+</style>
+</head>
+<body>
+<!-- GROUND: one class, and its colour in the ground attribute; --seam and --frame on the same element.
+     class="paper" ground="#fefefe"   white paper: neutral, never cream
+     class="black" ground="#09080a"   black (with paper blocks and a seam, the seams print as black rules)
+     class="char"  ground="#201e21"   charcoal
+     One ground, one ink for type and rules, and at most one accent: style="--acc:var(--pink)" (blue, violet, pink or
+     yellow). Never a block in a third neutral (no grey panel; no black panel on a charcoal sheet). -->
+<print-canvas class="paper" w="1240" h="1754" ground="#fefefe" ground-texture="flat" style="--seam:0px;--frame:0px">
+
+  <!-- A PICTURE BLOCK: one photograph filling its block. editorial-blocks.js gives it the set's surface (one black ink,
+       grey darks, fine grain); set pos (the point to hold) and zoom, and nothing else unless the guide says so.
+       The same file in another block with another pos and zoom shows another crop of it; invert makes a negative.
+  <div class="at" id="p1" style="--x:0;--y:0;--w:14;--h:17">
+    <print-photo src="pic/a.jpg" pos="40% 30%" zoom="1.4"></print-photo>
+  </div>
+  -->
+
+  <!-- ONE PICTURE THROUGH SEVERAL BLOCKS: name the blocks; the picture lines up across their seams.
+  <div class="at" id="w1" style="--x:0;--y:17;--w:8;--h:17"></div>
+  <div class="at" id="w2" style="--x:8;--y:17;--w:8;--h:17"></div>
+  <eb-window src="pic/b.jpg" blocks="w1 w2" pos="50% 50%"></eb-window>
+  -->
+
+  <!-- A TYPE BLOCK: a fill (fp paper, fb black, fc charcoal, fa the accent) and its lines,
+       hung from a corner by --pad (.t top left; .t.r right; .t.b bottom; .t.v up the block). Text sizes use .g,
+       with a weight class w3, w5 or w7 (never l, m or b: b hangs a line from the bottom).
+  <div class="at fb" style="--x:14;--y:0;--w:10;--h:9">
+    <div class="t g w5" style="font-size:64px">Name</div>
+    <div class="t b g w5" style="font-size:44px">3.4.–19.6.</div>   (a fact the viewer acts on: the grotesk at 42 to
+                                                    47 px, standing alone; the mono .d only at 21 px, for codes and the imprint)
+  </div>
+  -->
+
+  <!-- A GIANT LINE: .big with ONE weight class (w3 light, w4, w5, w7, w8 black), fitted by its ink inside its block
+       (fit.js). A block's edge, or the sheet's, may cut it: let data-x or data-y run past the block.
+  <div class="at fp" style="--x:14;--y:9;--w:10;--h:8">
+    <span class="fit big w3" data-x="26" data-w="464" data-y="40">26.09</span>
+  </div>
+  -->
+
+  <!-- THE BREAK AS A CROSSING: the name or the date, giant, starting on a photograph and running on over its edge onto
+       the ground or the next block, a third of the sheet's width or height at least. Placed in cells like a block,
+       never filled or clipped; at most two on a sheet.
+  <div class="at over" style="--x:2;--y:20;--w:16;--h:3">
+    <div class="t g w7" style="font-size:72px;color:var(--paper)">Line that runs over the edge</div>
+  </div>
+  -->
+
+  <!-- THE INK SWITCH: the name's heavy letters through the pictures. Place each letter in px on the sheet (this box is
+       the whole sheet), its stem over a photograph and the rest on the paper; it prints black on the paper and in the
+       accent over the photographs, changing at their edges (acc="var(--paper)": white over dark photographs).
+       Letters carry no colour of their own. It is the sheet's break.
+  <div class="at over switch" acc="var(--blue)" style="--x:0;--y:0;--w:24;--h:34">
+    <span class="fit big w8" data-x="300" data-w="330" data-y="230">K</span>
+  </div>
+  -->
+
+  <!-- TYPE ON A PHOTOGRAPH (an index's items on bleached photographs): the line goes in the photograph's block, after
+       its <print-photo>; bright="0.35" bleaches the photograph so black type reads on it.
+  <div class="at" style="--x:0;--y:0;--w:6;--h:8">
+    <print-photo src="pic/c.jpg" pos="50% 40%" bright="0.35"></print-photo>
+    <div class="t g w5" style="font-size:44px">12.11.</div>
+  </div>
+  -->
+
+  <!-- RULES IN TWO WEIGHTS (a ruled table on a dark ground with a seam): the blocks either side of a main division
+       take hl, hr, ht or hb for that side, and that rule prints 1.6 times the seam.
+  <div class="at fp hr" style="--x:0;--y:0;--w:9;--h:12"> ... </div>
+  <div class="at fp hl" style="--x:9;--y:0;--w:15;--h:12"> ... </div>
+  -->
+
+  <!-- A FIELD: a block of one fill and nothing else.
+  <div class="at fa" style="--x:16;--y:26;--w:8;--h:8"></div>
+  -->
+
+</print-canvas>
+</body>
+</html>

@@ -1,0 +1,119 @@
+/* Editorial blocks: the parts every sheet shares. Copy it beside piece.html with editorial-blocks.js.
+
+   The sheet is A-series, 1240 x 1754, cut into BLOCKS on a grid of 24 columns and 34 rows (a cell is 51.67 x 51.59
+   px). A block is placed in cells, never in px:
+     <div class="at fp" id="p1" style="--x:0;--y:0;--w:13;--h:17"> ... </div>
+   left edge on column line 0, top on row line 0, 13 cells wide, 17 tall. Whole and half cells only.
+   Two blocks that share an edge value butt. --seam opens a gap of the GROUND's colour between neighbouring blocks
+   (never at the sheet's edge: a block on the edge bleeds); --frame keeps every block that far inside the sheet's edge,
+   so the ground shows round the sheet. Set both on <print-canvas> (style="--seam:10px;--frame:18px").
+   Faces: Geist from the kit (<html data-fonts="geist">); Geist Mono from fonts/ beside this file (copy the folder too).
+   Geist Mono is a plain grotesk mono with a slashed zero, as the set's monos are; never a coding mono. */
+@font-face { font-family: "Geist Mono"; src: url(fonts/GeistMono.ttf) format("truetype"); font-weight: 100 900; }
+/* the palette on the page's root too, so an attribute such as ink="var(--pink)" resolves outside the canvas */
+:root { --paper: #fefefe; --black: #09080a; --char: #201e21; --blue: #88a8d9; --violet: #4a2aa3; --pink: #f73a6f; --yellow: #feee00; }
+
+print-canvas {
+  --W: 1240px; --H: 1754px; --cols: 24; --rows: 34;
+  --seam: 0px; --frame: 0px;
+  --pad: 26px;                    /* how far text sits inside its block's edge: ONE value on a sheet */
+  --cw: calc((var(--W) - 2 * var(--frame)) / var(--cols));
+  --ch: calc((var(--H) - 2 * var(--frame)) / var(--rows));
+  --paper: #fefefe;               /* white paper, NEUTRAL: the set's paper prints #fefefe (8 of 9 web copies; red, green
+                                     and blue within 2 levels in 11 of 12). Never cream: warm whites gave every one of
+                                     round 2's pieces away */
+  --black: #09080a;               /* printed black, L 0.14: type, rules, black blocks. The darkest thing on the sheet */
+  --char: #201e21;                /* charcoal, L 0.24 */
+  --grey: #98999d;                /* a photograph's lights cut to one grey (white="0.75"): never a block's fill */
+  /* the accent: none, or ONE of these clean inks on a sheet, set as --acc on <print-canvas> (style="--acc:var(--pink)").
+     Never a muted earth colour: the set's accents run chroma 0.08 to 0.22 */
+  --blue: #88a8d9;                /* pale blue: giant letters where they lie over the pictures (the ink switch) */
+  --violet: #4a2aa3;              /* violet: every picture as one ink */
+  --pink: #f73a6f;                /* pink: one picture as one ink */
+  --yellow: #feee00;              /* yellow: a field of blocks */
+  --acc: transparent;
+  --air-max: 0.25;                /* the check's limit on ground with nothing on it (the set: 8 to 24%) */
+  font-family: "Geist", "Helvetica Neue", Arial, sans-serif; font-synthesis: none;
+}
+print-canvas * { box-sizing: border-box; }
+
+/* ---- the grounds: put one class on <print-canvas> and the same colour in its ground attribute ---- */
+print-canvas.paper { --ground: var(--paper); --ink: var(--black); color: var(--black); }    /* ground="#fefefe" */
+print-canvas.black { --ground: var(--black); --ink: var(--paper); color: var(--paper); }    /* ground="#09080a" */
+print-canvas.char  { --ground: var(--char);  --ink: var(--paper); color: var(--paper); }    /* ground="#201e21" */
+
+/* ---- placing by cells. The insets open the seam between neighbours and never at the sheet's edge ---- */
+.at {
+  position: absolute; overflow: hidden;
+  --il: calc(var(--seam) / 2 * min(1, var(--x) * 2));
+  --it: calc(var(--seam) / 2 * min(1, var(--y) * 2));
+  --ir: calc(var(--seam) / 2 * min(1, (var(--cols) - var(--x) - var(--w)) * 2));
+  --ib: calc(var(--seam) / 2 * min(1, (var(--rows) - var(--y) - var(--h)) * 2));
+  left: calc(var(--frame) + var(--x) * var(--cw) + var(--il));
+  top: calc(var(--frame) + var(--y) * var(--ch) + var(--it));
+  width: calc(var(--w) * var(--cw) - var(--il) - var(--ir));
+  height: calc(var(--h) * var(--ch) - var(--it) - var(--ib));
+}
+/* RULES IN TWO WEIGHTS (the ruled table): on a dark ground the seams print as black rules. The rules between the
+   sheet's main columns and rows are heavier than the rules inside them (1.3 to 1.8 times in the set): give the two
+   blocks either side of a heavy rule the class for that side, hl (left), hr (right), ht (top) or hb (bottom), and it
+   prints 1.6 times the seam. The frame (--frame) takes the heavy weight too. */
+print-canvas { --seam2: calc(var(--seam) * 1.6); }
+.at.hl { --il: calc(var(--seam2) / 2); }
+.at.hr { --ir: calc(var(--seam2) / 2); }
+.at.ht { --it: calc(var(--seam2) / 2); }
+.at.hb { --ib: calc(var(--seam2) / 2); }
+/* a block's fill, and the ink its type takes on it */
+.fp { background: var(--paper); color: var(--black); }
+.fb { background: var(--black); color: var(--paper); }
+.fc { background: var(--char);  color: var(--paper); }
+.fa { background: var(--acc);   color: var(--black); }
+.acc { color: var(--acc); }
+
+/* A CROSSING: THE BREAK (editorial-blocks.md, step 2): the name or the date, giant, running over block edges. Placed in cells
+   like a block (--x --y --w --h), but it holds only type, is never filled or clipped, and lies over the blocks. At
+   most two on a sheet; the block check reports each one, the blocks it crosses and how far it spans: a third of the
+   sheet's width or height at least. */
+.at.over { overflow: visible; background: none; z-index: 3; pointer-events: none; }
+/* THE INK SWITCH: class="at over switch" acc="var(--blue)" holds giant letters (fitted, no colour of their own).
+   editorial-blocks.js prints each letter in the sheet's ink on the paper and in the accent where it lies over a
+   photograph, changing exactly on the photograph's edge. acc="var(--paper)" prints the letters white over the
+   photographs (for dark ones). It is the sheet's break. */
+
+/* a picture fills its block: <div class="at"><print-photo src="pic/a.jpg" pos="40% 30%"></print-photo></div>
+   It sits on paper, so its lights are paper on any ground. editorial-blocks.js gives every photograph the set's
+   surface unless the tag says otherwise (mode mono, grey darks, light-grey lights, fine grain): see its first lines. */
+.at > print-photo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+print-canvas print-photo { background: var(--paper); }
+
+/* text inside a block sits --pad in from the corner it hangs from */
+.t { position: absolute; left: var(--pad); top: var(--pad); }
+.t.r { left: auto; right: var(--pad); text-align: right; }
+.t.b { top: auto; bottom: var(--pad); }
+.t.v { writing-mode: vertical-rl; }                     /* a line up a narrow block (a date, a credit) */
+.t.v.up { transform: rotate(180deg); }                  /* the same line read bottom to top */
+
+/* ---- type: one grotesk, set plain at text sizes and tight at display sizes, and a grotesk mono for the data ---- */
+/* the grotesk at text sizes (cap under 8% of the width): names, line-ups, places, dates */
+.g { font-family: "Geist"; font-weight: 400; letter-spacing: -0.015em; line-height: 0.95; white-space: nowrap; }
+.g.w3 { font-weight: 300; }
+.g.w5 { font-weight: 500; }
+.g.w7 { font-weight: 700; }      /* weights are w3, w5, w7: in .t, the letters r, b and v mean right, bottom, vertical */
+/* the grotesk at display sizes (cap 8 to 35% of the width): the name, the date, the giant letters. Set tight, by
+   weight: the set's light giant words sit 0.05 to 0.07 cap heights apart (V and O touch), its black ones 0.07 to 0.15
+   with some pairs touching. Stacked display lines are 1.13 cap heights apart (line-height 0.80). Use one weight class.
+   A fitted line (class="fit big w3") takes its tracking from here: editorial-blocks.js copies it into data-track.
+   Figures in a light line overlap at -0.10em (0 into 8, 7 into 2): add class fig for -0.06em. */
+.big { font-family: "Geist"; line-height: 0.80; white-space: nowrap; }
+.big.w3 { font-weight: 300; letter-spacing: -0.10em; }
+.big.w4 { font-weight: 400; letter-spacing: -0.08em; }
+.big.w5 { font-weight: 500; letter-spacing: -0.06em; }
+.big.w7 { font-weight: 700; letter-spacing: -0.035em; }
+.big.w8 { font-weight: 800; letter-spacing: -0.015em; }
+.big.w3.fig, .big.w4.fig { letter-spacing: -0.06em; }
+/* the data: codes, a list of times, credits, the imprint, in Geist Mono (slashed zero), at ONE size: 21 px, the floor
+   (1.7% of the width). Facts the viewer acts on (the date, the time, the place, the price) are the grotesk (.g) at 42
+   to 47 px, each standing alone: never a small label over a value, never a paragraph or a list of names in the mono */
+.d { font-family: "Geist Mono"; font-weight: 400; font-size: 21px; letter-spacing: 0; line-height: 1.25; white-space: nowrap; }
+.d.u { text-transform: uppercase; letter-spacing: 0.02em; }
+.s { text-decoration: line-through; text-decoration-thickness: 0.09em; }   /* a struck item in a true list (the days it isn't) */

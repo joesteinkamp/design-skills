@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-fonts="geist martian-mono" data-mg-face="mono" data-seed="7">
+<head>
+<meta charset="utf-8">
+<title>motion blur sports poster: COLUMN</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<link rel="stylesheet" href="style.css">
+<script src="style.js"></script>
+<style>
+  /* LAYOUT COLUMN. 1080 x 1242 CSS px. One mono column (.m.heavy: Martian Mono 600, +0.06em, additive .add so it
+     takes the photograph's hue), 20-22% of the width, from the top margin (5.7% W = 62 px, the first cap top) to the
+     bottom margin (4.8% W = 52 px, the last baseline), over the DARKER streaked ground and the trailing body, never
+     the face, the hands or the brightest streaks (check.py --column left|right: at most 5% of the ground behind its
+     lines lighter than L 0.6): its edge at 8.4% W (91 px) from the side. Mirror the layout when the dark ground is on
+     the right. Values on a tab (.tab, 9.6% W). 35-40 text lines in all,
+     heads included (the dash and the drawn mark don't count). Sections of 2-8 rows, a hairline between sections; set
+     the gaps round the hairlines so the last baseline lands on the bottom margin. No two sections in a row of the same
+     kind: pairs on a tab (these may come back), a short vertical list counting something, address lines with
+     coordinates, a two-line note, a small drawn mark, a dash (2.2% W long, 2 px). One dash or one rule under the
+     name, never both.
+     The lockup: at 40-60% of the height on the other side (beside the body, never on it), its outer edge on the margin (5.1% W), never over the face
+     or the hands: a 4-line slogan (Geist 600 caps, cap 1.1% W = 12 px, font 16.5px, pitch 22 px, +0.12em) over a
+     37 px dash, then 6.2% W (67 px) of air, then a wide outlined pill (2 px, 20% W wide, 6.5% W tall) holding a SOLID
+     drawn mark (a filled shape: never an outline icon, never a curve like a known brand's), a hairline divider
+     (.divider) and a 3-letter maker's code in Geist 400, cap 1.5% W, tracked wide (+0.2em). No numeral. */
+  #col  { left: 91px; top: 55px; width: 227px; }
+  #lock { right: 55px; top: 560px; }
+  #col .m div { position: relative; height: 21.8px; }
+  #col .tab { width: 104px; }
+</style>
+</head>
+<body>
+<print-canvas w="1080" h="1242" ground="#1a1c1e" ground-texture="flat">
+  <div class="wrap"><img src="pic/graded.png" alt=""></div>
+  <div id="col" class="mg-stack add" style="gap:0">
+    <div class="m heavy add"><div>NAME</div><div>000</div></div>
+    <div class="hair add" style="width:24px;border-top-width:2px;margin:10px 0 18px"></div>
+    <div class="m heavy add"><div>SECTION</div><div><span class="tab">KEY</span>VALUE</div><div><span class="tab">KEY</span>VALUE</div></div>
+    <div class="hair add" style="width:227px;margin:20px 0 10px"></div>
+    <div class="m heavy add"><div>SECTION</div><div><span class="tab">KEY</span>VALUE</div></div>
+  </div>
+  <div id="lock" class="mg-row mid" style="gap:67px">
+    <div class="mg-stack" style="gap:10px">
+      <div class="t" style="font-size:16.5px;line-height:22px;letter-spacing:0.12em">LINE ONE<br>LINE TWO<br>LINE THREE<br>LINE FOUR</div>
+      <div class="hair" style="width:37px;border-top-width:2px;align-self:flex-start"></div></div>
+    <div class="pill" style="width:216px;height:70px;display:flex;align-items:center;justify-content:center;gap:22px">
+      <svg width="44" height="26" viewBox="0 0 44 26"><path d="M2 24 L22 2 L42 24 Z" fill="#fff"/></svg>
+      <div class="divider"></div>
+      <div class="label" style="position:static;font-weight:400;font-size:20px;letter-spacing:0.2em">ABC</div>
+    </div>
+  </div>
+</print-canvas>
+</body>
+</html>

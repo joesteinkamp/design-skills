@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" data-fonts="jetbrains-mono">
+<head>
+<meta charset="utf-8">
+<title>Halftone poem</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<script src="/kit/lib/fit.js"></script>
+<link rel="stylesheet" href="halftone-poem.css">
+<script src="halftone-poem.js"></script>
+<style>
+  /* The sheet is 1080 x 1440. --ink and --small are the ink and small colours `halftone-poem.py read` gives for the
+     ink you chose; the word's data-y and data-track, and the places below, are the ones `read --word` prints for this
+     word (the set never puts its couplets and inset in the same place twice). For one sentence-case couplet instead:
+     class "hp-poem one", no #c2, the inset in its mat (class "hp-inset mat"), and read's one-couplet places. */
+  :root { --ink: #a8140c; --small: #8a3a2e; }
+  .hp-behind { --backdrop: url("pic/backdrop.png"); }
+  .hp-word { --screen: url("pic/screen.webp"); }
+  /* read's places: #c1 { left; top } (the first couplet, hung from the top left), #c2 { right; top } (the second,
+     lower, its longest line ending short of the inset), .hp-poem { line-height }, .hp-inset { top; right; width } */
+</style>
+</head>
+<body>
+<print-canvas w="1080" h="1440" ground="#faf2e2" ground-texture="flat">
+  <print-paper class="hp-paper" color="#faf2e2" hairs="0" specks="0.8" fibre="1.3" mottle="1.2"></print-paper>
+  <img class="hp-picture" src="pic/picture.webp" alt="" data-bleed>
+  <div class="hp-behind"><span class="fit hp-word" id="word" data-x="27" data-w="1026" data-y="400" data-track="0">Word</span></div>
+  <div class="hp-poem" id="c1">three or four words,
+then a few more.</div>
+  <div class="hp-poem" id="c2">a small invitation
+to the reader.</div>
+  <div class="hp-inset"><img src="pic/thumb.jpg" alt=""><span class="hp-label">Original</span></div>
+</print-canvas>
+</body>
+</html>

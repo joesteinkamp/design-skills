@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-fonts="archivo bodoni-moda">
+<head>
+<meta charset="utf-8">
+<title>poster</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<link rel="stylesheet" href="night-glow.css">
+<style>
+  /* A box of parts, not a layout: every part below is commented out, and no position here is a suggestion.
+     The sheet is 1080 x 1440 with one margin (--m, 44 px). Layers, back to front: the ground, the ghost word,
+     the subject, the type. Set --type, --hair and --ghost from this sheet's ground (night-glow.md, step 6). */
+  :root { --type: #f4f5f8; --hair: rgba(244, 245, 248, 0.3); --ghost: #2b2a33; }
+</style>
+</head>
+<body>
+<print-canvas w="1080" h="1440" ground="#0b0b10" ground-texture="flat">
+  <!-- the ground: everything but a cut-out subject, with its texture (glow.py) -->
+  <img class="pic" src="pic/ground.png" alt="">
+
+  <!-- GHOST WORD (0 or 1): on a plain dark band of the ground, cut by the sheet's edge, under the subject
+  <span class="ghost" style="left:-90px;top:0;font-size:300px">Word</span>
+  -->
+
+  <!-- the subject: a cut-out light on a transparent sheet (glow.py light, place blank). Delete this line when the
+       light is inside the ground's own photograph (glow.py bloom). -->
+  <img class="pic" src="pic/subject.png" alt="">
+
+  <!-- THE TITLE, in ONE of these voices -->
+  <!-- tracked caps
+  <span class="trk c" style="top:0">Two words</span>
+  -->
+  <!-- script, tangled over the ghost word or across the picture: white, or `grey` over a grey ghost word; one line,
+       or two with the second in .big
+  <span class="scr" style="left:0;top:0">The first line<br><span class="big">and the second</span></span>
+  -->
+  <!-- one marker word, with a two-line grotesk sentence tucked against it, beside the subject near mid-height:
+       place the .brushline only
+  <div class="brushline" style="left:0;top:0"><span class="brush">WORD</span><span class="cap">the first half of the line<br>and the end of it.</span></div>
+  -->
+  <!-- a small serif block
+  <span class="srf" style="left:0;right:0;top:0;font-size:23px"><small>The line above</small>The title</span>
+  -->
+
+  <!-- CAPTIONS, 0 to 4, each two lines, each against something (the subject's side, a panel's edge, the ghost word),
+       at its own height and left edge; never mirrored about the centre or lined up on one margin. Straight ' and ".
+  <span class="cap" style="left:0;top:0">The first line<br>and the second one.</span>
+  one flourish, on at most one sheet of a set:
+  <span class="cap lead" style="left:0;top:0">// The first line<br>and the <i>second</i> one.</span>
+  <span class="cap" style="left:0;top:0">The first line<br>and the <span class="box">last.</span></span>
+  -->
+
+  <!-- LABELS, 0 to 2, where the picture leaves room
+  <span class="lbl t l">Label</span>
+  <span class="lbl up" style="right:var(--m);top:0">Label running up</span>
+  -->
+
+  <!-- A PARAGRAPH, in one column no wider than 36% of the sheet
+  <p class="para" style="left:0;top:0;width:300px">Two or three plain sentences about the feeling.</p>
+  -->
+
+  <!-- HAIRLINES, 0 to 2 kinds
+  <div class="ring" style="left:0;top:0;width:700px;height:700px"></div>
+  <div class="hair h" style="left:0;right:0;top:0"></div>
+  <div class="cross" style="left:0;top:0;--s:40px"></div>
+  <div class="glass" style="left:0;top:0;width:120px;height:150px"></div>
+  -->
+</print-canvas>
+</body>
+</html>

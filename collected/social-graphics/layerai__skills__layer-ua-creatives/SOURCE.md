@@ -1,0 +1,12 @@
+# Source
+
+- **Skill:** layer-ua-creatives
+- **Upstream:** https://github.com/layerai/skills/tree/main/plugins/layer/skills/layer-ua-creatives
+- **Repository:** https://github.com/layerai/skills
+- **Commit:** `4728aa265f9d9c01b964a1a1dd4100b25ef187a3`
+- **License:** MIT (repository licence copied to LICENSE.upstream)
+- **Category:** social-graphics
+- **Signals at collection:** 12 repo stars, 2675 installs, listed on: skills.sh
+- **Collected:** 2026-12-12
+
+Vendored verbatim for reference at the pinned commit. Not authored by this repository's owner. Bundled scripts have not been reviewed or executed.

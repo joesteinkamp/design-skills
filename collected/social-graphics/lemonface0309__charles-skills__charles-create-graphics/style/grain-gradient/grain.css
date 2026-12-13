@@ -1,0 +1,72 @@
+/* Grainy gradient: the palette and the three voices of type. Sizes are CSS px on the template's 1080-wide canvas.
+   Faces come from the kit: <html data-fonts="bodoni-moda shippori-mincho archivo">.
+   The field, the paper and the grain are one picture from field.py (pic/field.png); the type sits on it, clean. */
+:root {
+  /* the hot core: one per piece, the most saturated colour on the sheet (chroma 0.18 to 0.25) */
+  --red: #F23C14;          /* oklch(0.633 0.224 33)  vermilion */
+  --red-deep: #DC2008;     /* oklch(0.572 0.221 31)  the glow's red */
+  --sun: #FB1203;          /* oklch(0.624 0.251 30)  the hottest point, small */
+  --magenta: #E61E86;      /* oklch(0.611 0.237 357) the core when it is magenta */
+  /* warm companions */
+  --orange: #E87724;       /* oklch(0.687 0.165 51) */
+  --amber: #F49545;
+  --peach: #E7A97B;        /* oklch(0.78 0.08 55) */
+  --yellow: #F6C764;
+  --rose: #B45170;
+  --pink: #C87BA7;         /* oklch(0.678 0.110 345) */
+  --maroon: #5B1408;
+  --crimson: #B81E24;
+  /* the cool side */
+  --cyan: #4FCCEB;         /* oklch(0.788 0.117 217) */
+  --sky: #7FD3EE;
+  --azure: #3096E2;        /* oklch(0.651 0.146 246) */
+  --blue: #1E72B9;
+  --teal: #60999D;         /* oklch(0.645 0.060 201) */
+  --teal-deep: #243D3D;
+  --plum: #5F5D8F;
+  --violet: #876DAE;
+  /* the calm grounds: one per piece */
+  --paper: #ECE5E1;        /* warm pale paper, L 0.93, C 0.01 */
+  --paper-grey: #C6C0BB;   /* grey paper, L 0.82, C 0.01 */
+  --paper-lavender: #DBD2E1; /* lavender paper, L 0.87, C 0.03 */
+  --haze: #F4EEEA;         /* a white haze, L 0.95 */
+  --dark: #180C0C;         /* the dark ground, L 0.15 */
+  /* ink: one flat colour per piece, a near-black leaning to one of the field's hues, never #000 */
+  --ink-warm: #130A08;     /* oklch(0.157 0.017 34) */
+  --ink-grey: #282626;     /* oklch(0.271 0.003 17) */
+  --ink-pale: #B4A797;     /* oklch(0.735 0.027 75) on the dark ground */
+  --lift: rgb(255 255 255 / 0.42);   /* see-through small type on a dark field: it takes the hue under it (rule 7) */
+}
+
+print-canvas { font-synthesis: none; }
+print-canvas * { box-sizing: border-box; }
+.field { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.gg { position: absolute; white-space: nowrap; line-height: 1; margin: 0; }
+
+/* ---- the three voices ---- */
+/* a high-contrast didone for titles, numerals and small serif lines; at display sizes its hairlines are 1/6 of its stems */
+.gg-serif { font-family: "Bodoni Moda", "Didot", serif; font-weight: 500; font-optical-sizing: auto; letter-spacing: -0.01em; }
+/* one giant word (cap over 20% of the width): a fixed optical size, so its hairlines stay about 1/7 of its stems and
+   survive the phone. Automatic optical size thins them to 1/17 at that size. Bodoni Moda's cap height is 0.75 em */
+.gg-giant { font-optical-sizing: none; font-variation-settings: "opsz" 24; }
+/* a block centred on the sheet, however wide: put it on the .gg block. It centres the box, not the ink; a squeezed
+   word inside it needs .gg-cond.c, or the squeeze pulls it to the left */
+.gg.mid { left: 50%; transform: translateX(-50%); }
+/* the condensed cut: the didone squeezed across, so a title line runs edge to edge at a tall size.
+   Put it on an inline-block span inside the .gg block; --sq is the squeeze (0.72 to 0.86) */
+.gg-cond { display: inline-block; transform: scaleX(var(--sq, 0.8)); transform-origin: 0 50%; }
+.gg-cond.r { transform-origin: 100% 50%; }
+.gg-cond.c { transform-origin: 50% 50%; }
+/* mincho: a Japanese title, or one line of it on a bilingual piece. The kit has Shippori Mincho in 400 and 700 only;
+   400 is the title's weight. Set solid: never tracked apart */
+.gg-mincho { font-family: "Shippori Mincho", serif; font-weight: 400; letter-spacing: 0; }
+/* a light regular-width grotesk in capitals (stems about 1/10 of the cap height), set small and flush left: the club-night voice */
+.gg-grot { font-family: "Archivo", sans-serif; font-stretch: 100%; font-weight: 200; text-transform: uppercase; letter-spacing: 0.01em; line-height: 0.86; font-feature-settings: "zero" 1; }
+
+/* small type: the facts, always in capitals (.gg-caps on the serif; the grotesk is capitals already), 1.5 to 2.0% of
+   the width in cap height (22 to 28 px; 22 under a title line), set tight: tracking 0 to 0.02 em, leading 1.0 to 1.2.
+   On the didone it fixes a small optical size, so the hairlines stay whole on a phone */
+.gg-small { font-size: 22px; line-height: 1.1; letter-spacing: 0.01em; }
+.gg-serif.gg-small { font-optical-sizing: none; font-variation-settings: "opsz" 9; }
+.gg-caps { text-transform: uppercase; letter-spacing: 0.02em; }   /* tight: spaced caps read as a template grid */
+.gg-turn { transform: rotate(-90deg); transform-origin: 0 0; }   /* reads upward; place it by its bottom-left corner */

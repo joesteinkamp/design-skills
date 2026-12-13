@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-fonts="anton archivo noto-sans-jp jetbrains-mono">
+<head>
+<meta charset="utf-8">
+<title>poster</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<script src="/kit/lib/fit.js"></script>
+<link rel="stylesheet" href="one-hue-anime.css">
+<script src="one-hue-anime.js"></script>
+<style>
+  /* A box of parts, not a layout. The sheet is 1080 x 1527, one hue (data-hue), rendered at 2x (2160 x 3054).
+     Order, bottom to top: the ground, the picture's back parts, the title, the figure in front, small type.
+     Keep the parts this sheet's layout uses (one-hue-anime.md, step 5) and delete the rest.
+     THE MARGIN, M: this piece's own, 16 to 54 px (1.5 to 5% of the width), a different one on each piece of a set.
+     Set it in two places: --m on the canvas (the small type, a panel and a turned title sit on it), and the title's
+     data-x and data-y, with data-w 1080 - 2M (a turned title's run 1527 - 2M). This box's M is 30. */
+</style>
+</head>
+<body>
+<print-canvas w="1080" h="1527" data-hue="red" ground="#E32727" ground-texture="flat" style="--m:30px">
+
+  <!-- THE GROUND: tone.py grit at 2160x3054 in the sheet's ground colour (the hue, --char or --paper) -->
+  <img class="ground" src="pic/ground.png" alt="">
+
+  <!-- A PANEL: a printed picture cropped inside a box (layouts D and E); class="frame" adds a 3 px keyline.
+       The box clips: for a break-out, lay the head's cut-out again as a .pic over the box, in the same place and size
+  <div class="box" style="left:var(--m);top:var(--m);width:calc(1080px - 2 * var(--m));height:1000px"><img src="pic/panel.png" style="left:-40px;top:-120px;width:1120px" alt=""></div>
+  -->
+
+  <!-- THE TITLE (layouts A, B, D, E): every line fitted to the full measure at its own size, lines nearly touching.
+       One voice a sheet, a different one on each piece of a set: ttl-cut worn-1 (stencil), ttl-s worn-2 (Saira),
+       or ttl worn-3 (Anton). data-x and data-y are M, data-w is 1080 - 2M -->
+  <div class="stack ttl-cut worn-1" id="t" data-x="30" data-w="1020" data-y="30" data-gap="16" style="color:var(--char)">
+    <span>First</span>
+    <span>Word</span>
+  </div>
+
+  <!-- A TURNED TITLE (layout C): reads bottom to top in a column at the left. The box's width is the run, its height
+       the column; its bottom-left corner sits at left, top. The stack's data-w is the run, 1527 - 2M.
+  <div class="up" style="left:var(--m);top:calc(1527px - var(--m));width:calc(1527px - 2 * var(--m));height:330px">
+    <div class="stack ttl-cut worn-1" id="tc" data-x="0" data-w="1467" data-y="0" data-gap="12"><span>Name</span></div>
+  </div>
+  -->
+
+  <!-- THE TITLE AS A WINDOW (layout B): the letters show the picture, the ground shows round them
+  <div class="stack ttl-s" id="tw" data-x="30" data-w="1020" data-y="30" data-gap="14" data-window="pic/panel.png"><span>One</span><span>Two</span></div>
+  -->
+
+  <!-- THE FIGURE IN FRONT (layout A): a cut-out printed by tone.py, placed so its own silhouette (hair, head, hand,
+       never a straight edge) crosses a quarter or more into the letters' height and hides 10 to 40% of that line -->
+  <img class="pic" src="pic/figure.png" style="left:-40px;top:520px;width:1160px" alt="">
+
+  <!-- JAPANESE as a second display word, vertical (optional)
+  <span class="jp-v" style="right:26px;top:30px;font-size:64px;color:var(--paper)">カタカナ</span>
+  -->
+
+  <!-- SMALL TYPE: 1 to 4 blocks in corners or the gutter, .sm at 22 px (20 to 28), on calm ground, on the margin M -->
+  <span class="sm" style="left:var(--m);bottom:var(--m);color:var(--paper)">A line from the show</span>
+  <span class="sm r" style="right:var(--m);bottom:var(--m);color:var(--paper)">Author / Studio / Year</span>
+
+  <!-- A FULL-HEIGHT RULE (optional, one at most): <div class="rule-v" style="left:700px;color:var(--char)"></div> -->
+
+  <!-- No wear layer: the wear is the title's worn edges and the print's chewed ink.
+       After the render: tone.py press out/piece.png --out <subject>.png (one grain through every ink), then check -->
+</print-canvas>
+</body>
+</html>

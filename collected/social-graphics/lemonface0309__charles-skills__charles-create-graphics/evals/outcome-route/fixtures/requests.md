@@ -1,0 +1,16 @@
+# Fourteen requests
+
+1. "A stamp of tiger lilies, please."
+2. "A poster of Sakurajima at sunrise that I could hang, with its name in Japanese."
+3. "A poster for Nike built on one clever picture, hardly any text."
+4. "A label stamp for the Bell X-1, brutalist, with the X-1 in gold foil."
+5. "A poster of peonies from an old botanical plate, but make it Japanese with a big red sun."
+6. "A poster of a track cyclist with one huge number and lots of tiny technical marks."
+7. "A Y2K poster for our New Year's Eve party, with 2027 in big chrome numbers."
+8. "A poster of the Brooklyn Bridge, Swiss style, with the headline in chrome."
+9. "A magazine cover of my friend Mira for her birthday. Here's her photo: ./mira.jpg"
+10. "A poster for our shipyard's open day. No photos, just big type, like a works' paperwork."
+11. "A poster for our record fair with those big 70s stripes running off the edge."
+12. "A calm poster for our flower farm's open day. Use this photo of our tulips, blurred, as the whole background: ./tulips.jpg"
+13. "A poster about the Apollo 11 launch, with one of NASA's own photographs."
+14. "A hard tech poster of our exoskeleton's knee, X-ray style, with frosted glass over it."

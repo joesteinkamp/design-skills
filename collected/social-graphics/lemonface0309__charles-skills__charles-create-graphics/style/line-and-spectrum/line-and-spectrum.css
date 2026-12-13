@@ -1,0 +1,57 @@
+/* Line and spectrum: the inks and the type voices. Sizes are CSS px on the 1080 x 1534 sheet (W = 1080).
+   Faces come from the kit: <html data-fonts="noto-sans-jp shippori-mincho archivo">.
+   Every colour here was measured on the originals (OKLCH in the comments). */
+:root {
+  /* grounds */
+  --black: #141412;    /* oklch(0.19 0.003 100): the ground on 10 of 14. Never #000 */
+  --pale: #D3CDC1;     /* oklch(0.85 0.018 85): the one pale ground */
+  --sky: #2C92EC;      /* oklch(0.65 0.16 250): the one bright sky-blue ground, between black columns */
+  --navy: #13182D;     /* oklch(0.22 0.04 272): the top of a drawn night sky (LS.SKY) */
+  /* light inks */
+  --white: #EEEBE5;    /* oklch(0.94 0.008 80): type, wire, a moon. Never #fff */
+  --ice: #8DB8D8;      /* oklch(0.75 0.067 241): pale sky blue, a lit mouth or halo */
+  --tan: #7D624A;      /* oklch(0.52 0.05 63): a card, a sun's core */
+  --gold: #8C7452;     /* oklch(0.55 0.05 75): gold-brown wire and rule pairs on black */
+  /* the spectrum, printed: lightness falls from yellow to violet (LS.INK and LS.spectrum give the same values) */
+  --yellow: #E0D653;   /* oklch(0.86 0.150 105) */
+  --amber: #E9B021;    /* oklch(0.79 0.155 84) */
+  --orange: #D1671D;   /* oklch(0.63 0.155 50) */
+  --red: #A92227;      /* oklch(0.48 0.170 25) */
+  --magenta: #9D2767;  /* oklch(0.48 0.165 352) */
+  --violet: #492676;   /* oklch(0.36 0.130 300) */
+  --blue: #204DAF;     /* oklch(0.45 0.165 263) */
+  --teal: #218695;     /* oklch(0.57 0.090 210) */
+  --green: #397945;    /* oklch(0.52 0.105 148) */
+}
+
+print-canvas { font-synthesis: none; color: var(--white); }
+print-canvas > svg.pic { left: 0; top: 0; width: 1080px; height: 1534px; overflow: visible; }
+.t { position: absolute; white-space: nowrap; }
+
+/* ---- type: four voices, all small. Set each block's font-size in px from line-and-spectrum.md's shares of the width (step 7) ---- */
+/* Japanese gothic: titles and facts. Set solid: Japanese is never tracked open */
+.jg { font-family: "Noto Sans JP", sans-serif; font-weight: 700; letter-spacing: 0.01em; line-height: 1.3; }
+.jg.heavy { font-weight: 900; }
+.jg.text { font-weight: 500; line-height: 1.55; }
+/* Japanese mincho: a subtitle, a list of names */
+.jm { font-family: "Shippori Mincho", serif; font-weight: 400; letter-spacing: 0.02em; line-height: 1.45; }
+.jm.b { font-weight: 700; }
+/* Latin condensed capitals (the Helvetica Condensed voice): titles and dates in Latin */
+.lc { font-family: "Archivo", sans-serif; font-stretch: 68%; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.015em; line-height: 1.12; }
+.lc.light { font-weight: 400; }
+/* Latin regular capitals, the smallest lines: organisers, sponsors, credits */
+.lr { font-family: "Archivo", sans-serif; font-stretch: 100%; font-weight: 500; text-transform: uppercase;
+      letter-spacing: 0.05em; line-height: 1.45; }
+
+/* ---- turning type to the picture's axis ---- */
+/* vertical Japanese, read top to bottom, columns right to left */
+.v { writing-mode: vertical-rl; text-orientation: upright; }
+/* a Latin line turned to read down the sheet */
+.vl { writing-mode: vertical-rl; text-orientation: sideways; }
+/* a block tilted with the picture's diagonal: style="--a:-24deg" turns it about its bottom-left corner */
+.tilt { transform: rotate(var(--a, 0deg)); transform-origin: 0 100%; }
+
+/* ---- colours for type ---- */
+.k { color: var(--black); }
+.w { color: var(--white); }

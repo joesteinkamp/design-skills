@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "pptx-nova-tabler-icon-pack-provenance/v2",
+  "canonicalSha256": "a70fcdf3989901e6247583a4195e5ffeeed080e0849e20b4d4be6c3f32a50f2c",
+  "files": {
+    "catalog": {
+      "file": "tabler-icons.catalog.tsv",
+      "sha256": "f2ba5f364d3518c4f1d243f030a666f62236b812124b9b7d2ee558bb40a588d5"
+    },
+    "outline": {
+      "file": "tabler-icons.outline.tsv",
+      "sha256": "e791fda8d51b21b220b802d01bdd16b3089da125cea67cac3dbdaabb2177afad"
+    },
+    "filled": {
+      "file": "tabler-icons.filled.tsv",
+      "sha256": "ff189272d8783714f23727a60641b067f8a875c7278d244337ed5e51dc786a10"
+    }
+  },
+  "upstream": {
+    "repository": "https://github.com/tabler/tabler-icons",
+    "tag": "v3.53.0",
+    "commit": "999041dfbde45ad28e6da8af9d96b492461ffb59"
+  },
+  "generation": {
+    "outlineStrokeWidth": "1",
+    "command": "node scripts/cli/assets/icons.mjs generate --source-root <upstream-checkout>",
+    "preparation": "Use a clean checkout of the pinned upstream revision."
+  },
+  "localAdjustments": []
+}

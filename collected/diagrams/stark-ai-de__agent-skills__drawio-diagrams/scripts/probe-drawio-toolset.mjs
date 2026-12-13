@@ -1,0 +1,299 @@
+#!/usr/bin/env node
+import { humanReceipt } from "./lib/toolset-human-receipt.mjs";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { spawnFormatProbe } from "./lib/toolset-format-probe.mjs";
+import { pathToFileURL } from "node:url";
+
+import { discoverDrawioCandidates, supportsDescriptorAnchoredChild } from "./render-drawio.mjs";
+import { CHROMIUM_VERSION } from "./lib/raster-browser.mjs";
+import { drawioCapabilities } from "./lib/render-command.mjs";
+import { candidateAvailable } from "./lib/render-executable-permissions.mjs";
+import { cleanSmokeArtifacts, unavailableSmoke } from "./lib/render-discovery-diagnostics.mjs";
+import { capabilityRedaction } from "./lib/render-command-diagnostics.mjs";
+import { truncateDiagnostic as truncate } from "./lib/diagnostics.mjs";
+
+import {
+  candidateCapabilities,
+  candidateDiagnostics,
+  candidateIdentity,
+  rendererSelectionReason,
+  smokeFailureDiagnostics,
+} from "./lib/toolset-candidate-receipt.mjs";
+import { executableInfo, probeNode, probePython } from "./lib/toolset-runtime-probe.mjs";
+import { findBrowserCandidates, probeAgentBrowser } from "./lib/toolset-browser-probe.mjs";
+import {
+  probeHostedPreview,
+  probeMcp,
+  probeNixProposal,
+  probePackageManagers,
+} from "./lib/toolset-environment-probe.mjs";
+
+const { redactDistro, redactDiagnostic } = capabilityRedaction;
+
+const MAX_SPAWN_OUTPUT_CHARS = 64 * 1024;
+const MAX_CANDIDATES = 12;
+const SCHEMA_VERSION = 1;
+
+const {
+  drawioHelp,
+  formatCapabilities,
+  formats: DRAWIO_FORMATS,
+  validateSmokeArtifact,
+} = drawioCapabilities;
+
+const SMOKE_DRAWIO_SOURCE = `<mxfile host="app.diagrams.net"><diagram name="Capability probe"><mxGraphModel dx="800" dy="600" grid="1" gridSize="8" page="1" pageScale="1" pageWidth="827" pageHeight="1169"><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="probe" value="Capability probe" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="40" y="40" width="180" height="60" as="geometry"/></mxCell></root></mxGraphModel></diagram></mxfile>`;
+
+export const parseArgs = function parseArgs(argv) {
+  let json = false;
+
+  for (const arg of argv) {
+    if (arg === "--json") {
+      json = true;
+    } else if (arg === "--help" || arg === "-h") {
+      return { help: true, json };
+    } else {
+      throw new Error(`Unknown argument: ${arg}`);
+    }
+  }
+
+  return { help: false, json };
+};
+
+const smokeDrawioCandidate = function smokeDrawioCandidate(command, { env = process.env } = {}) {
+  const result = {
+    available: false,
+    status: "indeterminate",
+    attempted: false,
+    formats: { png: null, svg: null },
+    diagnostics: [],
+  };
+
+  let temporaryDirectory = null;
+
+  try {
+    temporaryDirectory = fs.mkdtempSync(path.join(os.tmpdir(), "drawio-capability-probe-"));
+    const input = path.join(temporaryDirectory, "probe.drawio");
+    fs.writeFileSync(input, SMOKE_DRAWIO_SOURCE, "utf-8");
+
+    const passed = ["png", "svg"].every((format) => {
+      const output = path.join(temporaryDirectory, `probe.${format}`);
+
+      result.attempted = true;
+
+      const smoke = spawnFormatProbe(command, { format, input, output, temporaryDirectory, env });
+
+      if (smoke.error || smoke.status !== 0) {
+        result.status = "rejected";
+        result.formats[format] = false;
+        result.diagnostics.push(...smokeFailureDiagnostics(format, smoke));
+
+        return false;
+      }
+
+      try {
+        validateSmokeArtifact(output, format);
+      } catch (error) {
+        result.status = "rejected";
+        result.formats[format] = false;
+        result.diagnostics.push(`${format} smoke artifact rejected`, error.message);
+
+        return false;
+      }
+
+      result.formats[format] = true;
+
+      return true;
+    });
+
+    if (passed) {
+      result.available = true;
+      result.status = "available";
+    }
+  } catch (error) {
+    result.status = "indeterminate";
+    result.diagnostics.push("temporary format smoke probe could not run", error.message);
+  } finally {
+    cleanSmokeArtifacts(temporaryDirectory, result);
+  }
+
+  result.diagnostics = result.diagnostics
+    .filter(Boolean)
+    .map((item) => redactDiagnostic(item))
+    .slice(0, 6);
+
+  return result;
+};
+
+const serialiseDrawioCandidate = function serialiseDrawioCandidate(candidate, { env }) {
+  const { command } = candidate;
+  const versionProbe = candidate.versionProbe || null;
+  const version = executableInfo(command, { env, runProbe: false });
+  const available = candidateAvailable(candidate, "crossBoundary");
+
+  const help =
+    available && !candidate.crossBoundary
+      ? drawioHelp(command, env, MAX_SPAWN_OUTPUT_CHARS)
+      : { text: "", status: null, diagnostics: [] };
+
+  const capabilities = formatCapabilities(help.text, help.status === 0);
+  const nativeEligible = supportsDescriptorAnchoredChild(candidate);
+
+  const smoke =
+    available && nativeEligible
+      ? smokeDrawioCandidate(command, { env })
+      : unavailableSmoke(candidate, available);
+
+  return {
+    ...candidateIdentity(candidate, available),
+    version: redactDiagnostic(version.version || versionProbe),
+    versionProbeStatus: candidate.versionProbeStatus ?? null,
+    probes: { version: "--version", help: "--help", smoke: ["png", "svg"] },
+    helpStatus: help.status,
+    smoke,
+    diagnostics: candidateDiagnostics(candidate, version, help, smoke),
+    capabilities: candidateCapabilities(capabilities, smoke, { available, nativeEligible }),
+  };
+};
+
+export const probeDrawio = function probeDrawio({ env = process.env } = {}) {
+  const discovery = discoverDrawioCandidates({ env });
+
+  const candidates = discovery
+    .slice(0, MAX_CANDIDATES)
+    .map((candidate) => serialiseDrawioCandidate(candidate, { env }));
+
+  const available = candidates.filter((candidate) => candidate.available);
+  const preferred = available.find((candidate) => candidate.capabilities.transactional);
+  const selected = preferred ?? available[0] ?? null;
+  const raw = available.filter((candidate) => !candidate.capabilities.transactional);
+
+  const formats = Object.fromEntries(
+    DRAWIO_FORMATS.map((format) => [format, selected?.capabilities.formats[format] ?? null]),
+  );
+
+  return {
+    selected,
+    candidates,
+    transactional: {
+      available: Boolean(preferred),
+      candidate: selected?.command || null,
+      reason: rendererSelectionReason(preferred, candidates),
+    },
+    raw: {
+      available: raw.length > 0,
+      candidates: raw.map((candidate) => candidate.command),
+      retainedForManualExport: raw.length > 0,
+    },
+    formats,
+  };
+};
+
+export const probeDrawioToolset = function probeDrawioToolset({ env = process.env } = {}) {
+  const runtime = {
+    python: probePython({ env }),
+    node: probeNode({ env }),
+  };
+
+  let procVersion = "";
+
+  try {
+    procVersion = fs.readFileSync("/proc/version", "utf-8");
+  } catch {
+    procVersion = "";
+  }
+
+  return {
+    schemaVersion: SCHEMA_VERSION,
+    generatedBy: "probe-drawio-toolset",
+    receipt: {
+      kind: "sanitized-capability-receipt",
+      deterministic: true,
+      paths: "redacted",
+    },
+    platform: {
+      nodePlatform: process.platform,
+      arch: process.arch,
+      osRelease: truncate(os.release()),
+      wsl: Boolean(env.WSL_DISTRO_NAME || /microsoft|wsl/iu.test(procVersion)),
+      distro: redactDistro(env.WSL_DISTRO_NAME),
+    },
+    runtime,
+    drawio: probeDrawio({ env }),
+    browser: probeBrowser({ env }),
+    agentBrowser: probeAgentBrowser({ env }),
+    mcp: probeMcp({ env }),
+    hostedPreview: probeHostedPreview({ env }),
+    packageManagers: probePackageManagers({ env }),
+    nixProposal: probeNixProposal({ env }),
+  };
+};
+
+export const probeBrowser = function probeBrowser({ env = process.env } = {}) {
+  const candidates = findBrowserCandidates({ env }).map((candidate) => {
+    let status = "missing";
+
+    if (candidate.available) {
+      status = CHROMIUM_VERSION.test(candidate.version || "") ? "present" : "indeterminate";
+    }
+
+    return { ...candidate, status };
+  });
+
+  const selected = candidates.find((candidate) => candidate.status === "present") || null;
+  let status = "missing";
+
+  if (selected) {
+    status = "present";
+  } else if (candidates.some((candidate) => candidate.status === "indeterminate")) {
+    status = "indeterminate";
+  }
+
+  return {
+    available: Boolean(selected),
+    status,
+    selected,
+    candidates,
+    fixedThemeRasterization: {
+      available: Boolean(selected),
+      browser: selected?.command || null,
+      approval: "local-browser-path-only",
+    },
+  };
+};
+
+const USAGE = "Usage: node scripts/probe-drawio-toolset.mjs [--json]";
+
+export const main = function main(argv = process.argv.slice(2), env = process.env) {
+  let args;
+
+  try {
+    args = parseArgs(argv);
+  } catch (error) {
+    console.error(error.message);
+    console.error(USAGE);
+
+    return 2;
+  }
+
+  if (args.help) {
+    console.log(USAGE);
+
+    return 0;
+  }
+
+  const report = probeDrawioToolset({ env });
+
+  if (args.json) {
+    console.log(JSON.stringify(report, null, 2));
+  } else {
+    console.log(humanReceipt(report));
+  }
+
+  return 0;
+};
+
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  process.exitCode = main();
+}

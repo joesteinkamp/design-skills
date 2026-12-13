@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-fonts="archivo jetbrains-mono noto-sans-jp" data-seed="4">
+<head>
+<meta charset="utf-8">
+<title>poster</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<link rel="stylesheet" href="swiss.css">
+<script src="swiss.js"></script>
+<style>
+  /* A box of parts, not a layout. The sheet is 1214 x 2048; for 3:4 set w="1080" h="1440" on <print-canvas> and
+     --w: 1080 here. Every size follows --w. The parts below have NO position: SKILL.md step 5 places the picture,
+     reads where it leaves room, and only then gives each block a corner (hang tl, tr, bl, br) or a left/top.
+     Keep one headline form, one small-type face and one Japanese setting; delete the rest.
+     Steps: 1 picture, 2 colour, 3 headline, 4 small type, 5 marks, 6 texture. */
+  :root { --w: 1214; --u: calc(var(--w) * 0.01px);      /* 1% of the sheet's width */
+          --m: calc(5.3 * var(--u));                    /* the one margin: every block's edge sits on it */
+          --inset: var(--m);
+          --ink: oklch(0.19 0.006 95); --paper: #E8E5DC; --bone: #EDE9DF; --hot: #F0431F; }
+  .sheet, .photo, .field, .picture { inset: 0; }
+  .picture { overflow: hidden; }
+
+  /* HEADLINE: one form, chosen in step 5b from the fact */
+  .words { font-size: calc(19.6 * var(--u)); line-height: 0.795; letter-spacing: -0.006em; word-spacing: 0.12em;
+           text-transform: uppercase; white-space: pre; }                                   /* WORDS: compressed caps */
+  .numeral { font-size: calc(41 * var(--u)); line-height: 0.8; letter-spacing: -0.015em; }  /* NUMERAL */
+  .oneword { line-height: 0.74; text-transform: uppercase; }                               /* ONE WORD: size from data-fit */
+  .statement { font-family: var(--grot); font-stretch: 100%; font-weight: 700; font-size: calc(8.2 * var(--u));
+               line-height: 0.98; letter-spacing: -0.035em; word-spacing: 0.06em; max-width: calc(var(--w) * 0.9px); }  /* STATEMENT: sentence case */
+
+  /* SMALL TYPE: one size and one face on the whole sheet, chosen in step 5c from what it says */
+  .small { font-size: calc(2.8 * var(--u)); line-height: 1.34; }   /* the audit floor is a cap height: 2.64% cleared it by 0.01% */
+  .small.mono { text-transform: uppercase; letter-spacing: 0.02em; }                       /* codes, numbers, specs */
+  .small.text { font-family: var(--grot); font-stretch: 100%; font-weight: 500; letter-spacing: -0.005em; }  /* names, places, captions */
+
+  /* JAPANESE: one setting, chosen in step 7 from the room the picture leaves */
+  .jp-title { font-size: calc(9.6 * var(--u)); line-height: 1; letter-spacing: 0.02em; font-family: var(--jp); font-weight: 900; }
+  .jp-line { font-size: calc(2.8 * var(--u)); line-height: 1.3; letter-spacing: 0.06em; font-family: var(--jp); font-weight: 700; }
+  .jp-col { display: flex; flex-direction: row-reverse; align-items: flex-start; gap: calc(1.6 * var(--u)); }
+  .jp-col > * { writing-mode: vertical-rl; text-orientation: upright; white-space: nowrap; }
+  .jp-col .jp-line { letter-spacing: 0.12em; }
+
+  .hang { gap: calc(1.4 * var(--u)); max-width: none; }
+  .on-dark { color: var(--bone); }
+</style>
+</head>
+<body>
+<print-canvas w="1214" h="2048">
+  <print-paper class="sheet" color="var(--paper)">
+
+    <!-- 1 PICTURE: keep ONE (step 3, references/pictures.md), delete the rest.
+    <print-photo class="photo" src="pic/photo.jpg" mode="mono" pos="50% 50%" contrast="1.25" black="0.06" white="0.9" grain="0.5" size="1.2" data-step="1"></print-photo>
+    <print-photo src="pic/crop.png" mode="photocopy" black="0.3" white="0.66" contrast="1.3" grain="0.55" size="1.5" style="left:0;top:0;width:100%;height:40%" data-step="1"></print-photo>
+    <div class="picture" data-step="1"><img class="cut" src="pic/cut.png" data-focus="0.5 0" data-zoom="0.7" data-at="66% 8%"></div>
+    -->
+
+    <!-- 2 COLOUR: keep ONE (step 4).
+    <print-gradient class="field overprint" stops="0:#FFDD12, 0.60:#FFE136, 0.745:#FFFFFF, 1:#FFFFFF" angle="90" warp="0.1" grain="0.1" coarse="1.8" data-step="2"></print-gradient>
+    <print-gradient class="field" stops="0:#DFE5D4, 0.30:#39AC9E, 0.72:#0E4447, 1:#06181A" angle="84" warp="0.09" grain="0.09" coarse="1.6" data-step="2"></print-gradient>
+    <print-gradient class="overprint" stops="0:#1a1917, 0.5:#55524c, 1:#FFFFFF" angle="90" warp="0.05" grain="0.09" coarse="1.6" style="left:0;top:0;width:100%;height:30%" data-step="2"></print-gradient>
+    -->
+
+    <!-- 3 HEADLINE: keep ONE form (step 5b). A numeral, a ONE WORD, or any display type the picture overlaps
+         carries its words in data-text.
+    <h1 class="words grot-x ink-solid" data-step="3">All four
+off the
+ground</h1>
+    <div class="numeral giant grot-x ink-solid" data-text="726" data-step="3"></div>
+    <h1 class="oneword giant grot-x ink-solid" data-text="Eniac" data-fit="1086" data-step="3"></h1>
+    <h1 class="statement ink-solid" data-step="3">The words its maker wrote on it, in sentence case.</h1>
+    -->
+
+    <!-- 4 SMALL TYPE: one face (step 5c): mono for codes and numbers, text for names and places. Blocks of one to
+         four lines, five blocks at most, each given a corner or a place beside what it names in step 5e.
+    <div class="hang"><p class="small mono ink" data-step="4">Frame 03<br>of 12</p></div>
+    <div class="hang"><p class="small text ink" data-step="4">Photograph by its maker<br>Place, day month year</p></div>
+    -->
+
+    <!-- 7 JAPANESE: one setting (step 7), or none.
+    <div class="hang"><div class="jp-title ink-solid" lang="ja" data-step="3">題名</div><p class="jp-line ink" lang="ja" data-step="4">1878年6月19日 場所</p></div>
+    <div class="jp-col"><div class="jp-title ink-solid" lang="ja" data-step="3">題名</div><p class="jp-line ink" lang="ja" data-step="4">場所</p></div>
+    -->
+  </print-paper>
+  <print-grain amount="0.1" size="1.3" data-step="6"></print-grain>
+</print-canvas>
+</body>
+</html>

@@ -1,0 +1,64 @@
+/* Hard tech: the parts every sheet shares. Sizes are CSS px on a 1080 x 1440 sheet with 54 px margins.
+   Faces come from the kit: <html data-fonts="archivo jetbrains-mono">. */
+:root {
+  --black: #0a0a0b;               /* the sheet: near-black, never #000 */
+  --panel: #171718;               /* a band one step up from the sheet */
+  --white: #f2f0ea;               /* type */
+  --grey: #a5a199;                /* small data */
+  --orange: #ff5512;              /* the one colour: the X-ray's glow is turned to this exact hue (xray.py) */
+  --sheet-orange: #ee6018;        /* the orange sheet's ground: a hair deeper, so white type holds on it */
+  --m: 54px;                      /* the one margin */
+}
+print-canvas { font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; color: var(--white); font-synthesis: none; }
+print-canvas * { box-sizing: border-box; }
+
+/* ---- type: three voices ---- */
+/* names, dates, labels: a heavy grotesk in capitals, tight. Tight capitals shut the word space, so it is opened again */
+.nm { font-family: "Archivo"; font-stretch: 100%; font-weight: 800; letter-spacing: -0.035em; word-spacing: 0.08em; text-transform: uppercase; line-height: 1; white-space: nowrap; }
+/* the orange sheet's one sentence, in sentence case */
+.nm.sent { text-transform: none; letter-spacing: -0.045em; word-spacing: 0.14em; line-height: 0.94; }
+/* the giant number: sized and placed by its ink with /kit/lib/fit.js (class="fit xb") */
+.xb { font-family: "Archivo"; font-stretch: 100%; font-weight: 900; white-space: nowrap; }
+/* small data: mono capitals, tracked. 18 px is the floor: smaller and it is a grey bar on a phone */
+.mi { position: absolute; font-family: "JetBrains Mono"; font-weight: 500; font-size: 18px; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.6; color: var(--grey); white-space: nowrap; }
+.mi b { font-weight: 600; color: var(--white); }
+.mi.r { text-align: right; }
+.mi .u, .u { text-transform: none; }   /* a unit keeps its case: kg, km, N·m, ms */
+.org { color: var(--orange); }
+
+/* a fitted stack (/kit/lib/fit.js) is placed in sheet px; it sets --<id>-end, its last baseline, for what hangs under it */
+.stack { position: absolute; left: 0; top: 0; }
+
+/* ---- the frame: the same four corners on every sheet ---- */
+.hair { position: absolute; height: 1px; background: rgba(242, 240, 234, 0.32); }       /* a hairline closes each band */
+.corner { top: 46px; } .corner.l, .foot.l { left: var(--m); } .corner.r, .foot.r { right: var(--m); text-align: right; }
+.hair.head { left: var(--m); right: var(--m); top: 88px; }
+.hair.tail { left: var(--m); right: var(--m); top: 1372px; }
+.foot { top: 1382px; }
+/* the name band: orange capitals on a panel one step up from the black */
+.band { position: absolute; left: var(--m); right: var(--m); top: 108px; height: 66px; background: var(--panel); display: flex; align-items: center; padding-left: 20px; font-size: 30px; letter-spacing: 0; }
+/* a spec table: mono rows 34 px apart between two hairlines; the value starts at one x; the last row may be the sum */
+.row b { position: absolute; left: 196px; }
+.row.ends { width: 270px; } .row.ends b { left: auto; right: 0; }                       /* a narrow table beside the picture: values end on its right edge */
+.row.sum, .row.sum b { color: var(--orange); font-weight: 600; }
+
+/* ---- the picture ---- */
+/* an X-ray: white on black, laid on the black sheet so its own black disappears and no box shows */
+.xr { position: absolute; mix-blend-mode: screen; }
+/* a faint dot grid, so the black is never flat */
+.dots { position: absolute; inset: 0; background-image: radial-gradient(circle at 1px 1px, rgba(242, 240, 234, 0.1) 0 1px, transparent 1.25px); background-size: 27px 27px; background-position: 26px 26px; }
+
+/* ---- leaders (hard.js draws them) ---- */
+ht-leader { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+ht-leader svg { position: absolute; left: 0; top: 0; overflow: visible; }
+ht-leader .case { fill: none; stroke: rgba(10, 10, 11, 0.8); stroke-width: 4.5; }      /* a dark casing, so a hairline still reads where it crosses the pale shell */
+ht-leader .ln { fill: none; stroke: rgba(242, 240, 234, 0.7); stroke-width: 1.25; }
+ht-leader .ring { fill: none; stroke: var(--white); stroke-width: 1.5; }
+ht-leader .sq { fill: var(--orange); }
+ht-leader.quiet .ring { stroke: var(--grey); } ht-leader.quiet .sq { fill: var(--grey); }   /* a joint the sheet names but does not light */
+
+/* ---- the orange sheet: <print-canvas class="o" ground="#ee6018"> with the product photograph full bleed ---- */
+.o .mi { color: rgba(10, 10, 11, 0.86); } .o .mi b { color: #fff; }
+.o .hair { background: rgba(255, 255, 255, 0.55); }
+.o .nm, .o .xb { color: #fff; }
+.ph { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }

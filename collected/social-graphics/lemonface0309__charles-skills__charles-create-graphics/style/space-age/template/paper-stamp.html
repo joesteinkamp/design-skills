@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-fonts="archivo jetbrains-mono" data-seed="5">
+<head>
+<meta charset="utf-8">
+<title>space-age stamp, paper and box</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<link rel="stylesheet" href="style.css">
+<script src="style.js"></script>
+<style>
+  /* PAPER + BOX: bone paper, the photograph in black ink in a box, a drawing in the second ink that starts inside the
+     photograph and runs out over the paper. Stamp 680 x 850 on 1080 x 1350 (40% of the canvas); change w and h to the
+     subject's shape (references/stamp.md, "Forms and sizes") and re-centre.
+     A box of parts, not a layout. First the box: where the subject's shape wants it (a tall subject: a tall box down
+     one side; a wide one: a band; a round one: a square), sized so its edge cuts the subject. Then the drawing that
+     finishes what the edge cut off. Then hang the type on the paper that is left, each block from a free corner
+     (class="hang tl|tr|bl|br"; --inset sets the distance from the teeth). Delete the parts the piece does not use.
+     The press (new.mjs --press) set the faces, the finish and the facts block's form. Line the blocks up exactly. */
+  :root { --ink: oklch(0.20 0.012 70); --second: #ff00ff; --ground: #0b0b0c; }
+  /* --second is a PLACEHOLDER: measure the thing with plates.py probe (or, for a drawing over a machine, blueprint
+     blue oklch(0.47 0.17 262)). On paper it must be dark enough to hold a 2 px line: lightness 0.55 or less */
+  #stamp { left: 200px; top: 250px; }
+  .photo { left: 38px; top: 350px; width: 604px; height: 442px; color: var(--ink); }
+  .draw { width: 680px; height: 850px; color: var(--second); }
+  #stamp { --inset: 38px; }
+  .title { font-size: 71px; line-height: 0.8; text-transform: uppercase; letter-spacing: -0.01em; }
+  .title.quote { font-size: 40px; line-height: 1.08; text-transform: none; letter-spacing: -0.03em; }
+  .value { font-size: 112px; line-height: 0.74; letter-spacing: -0.012em; }
+  .facts { position: static; width: 250px; }
+  .facts.caption, .facts.tty { font-size: 15px; }           /* a stamp's small type: 15 px sentence case, 14 px capitals */
+  .facts.bill { font-size: 14px; width: 290px; }
+  .imprint { font-size: 14px; line-height: 1.45; white-space: nowrap; }
+</style>
+</head>
+<body>
+<print-canvas w="1080" h="1350" ground="var(--ground)">
+  <print-stamp id="stamp" w="680" h="850" perf="32" hole="0.58" paper="#EFE7D6" shadow="none">
+    <!-- 1 picture: black ink on the paper. zoom and pos place it; the box's edge should CUT the subject somewhere.
+         The press sets its grain and size (space-age.md, "The press"). -->
+    <print-photo class="photo" src="pic/photo.jpg" mode="grain" zoom="1" pos="50% 50%" contrast="1.18" bright="0.02" black="0.03" white="0.97" grain="0.3" size="1.1" data-step="1"></print-photo>
+
+    <!-- 5 the drawing, in stamp px. Where a line crosses dark photograph, draw it first in the paper colour (a knockout),
+         then in the second ink on top: blue multiplied into black is black. -->
+    <svg class="draw" viewBox="0 0 680 850" fill="none" stroke="#EFE7D6" data-step="5">
+      <!-- knockouts of the strokes below that lie over the photograph -->
+    </svg>
+    <svg class="draw ink" viewBox="0 0 680 850" fill="none" stroke="currentColor" stroke-width="2.2" data-step="5">
+      <!-- the shape the box cut off, finished over the paper: <path d="M129 350 A260 260 0 0 1 551 350"/> -->
+      <!-- its one dimension: a line with end marks and witness lines, the number set in the gap as type -->
+    </svg>
+
+    <!-- each block hangs from a corner the box leaves as bare paper; move a block by changing tl/tr/bl/br -->
+    <div class="hang tl" data-step="3"><h1 class="title FACE FINISH on-paper">Name</h1></div>
+    <div class="hang tr" data-step="3"><div class="value VFACE FINISH on-paper">00</div></div>
+    <div class="hang bl" data-step="4">
+      <!--FACTS-->
+    </div>
+    <div class="hang br" data-step="4"><p class="imprint SMALL SINK">Who made the photograph · date · place</p></div>
+  </print-stamp>
+  <print-grain amount="0.05" size="1" data-step="6"></print-grain>
+</print-canvas>
+</body>
+</html>

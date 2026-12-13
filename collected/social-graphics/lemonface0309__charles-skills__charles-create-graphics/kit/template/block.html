@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-fonts="newsreader" data-seed="4">
+<head>
+<meta charset="utf-8">
+<title>block of four</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<style>
+  /* A block of four: one grid, four of a kind. PLATE issue. ONE picture runs across the stamps, so the perforations cut it and the set has to stay
+     together: the strongest peak a set has, and what blind judges asked for. Put the SAME
+     <img class="plate" data-across ...> in every cell: the kit places it as in the first cell (data-at is measured on
+     the first cell's box, so 100% 100% centres the picture on the whole sheet) and carries it on through the gutters.
+     Then render and hang each cell's title and value in the corners its part of the picture leaves bare (class
+     "hang"; the render reports each cell's "bare paper at the frame's corners"). A set of SEPARATE plates, one subject
+     a cell, keeps this frame too: each cell's type in its own bare corners. Never a caption band in every cell:
+     judges called that "a museum-label template, identical three times". The credit is the last line of one block.
+     The sheet is 864 x 850 on the 1080 x 1350 ground; each cell is 432 x 425. */
+  :root { --ink: oklch(0.21 0.025 70); --ground: #F2EADD; }
+  #sheet { left: 108px; top: 250px; }
+  print-cell { --inset: 36px; --hang-gap: 8px; }
+  .keyline { left: 22px; top: 22px; width: 388px; height: 381px; opacity: 0.7; }
+  .picture { left: 23px; top: 23px; width: 386px; height: 379px; overflow: hidden; }
+  .title { font-size: 34px; line-height: 1; letter-spacing: -0.022em; font-variation-settings: "opsz" 72; }
+  .value { font-size: 34px; line-height: 1; letter-spacing: -0.02em; font-variation-settings: "opsz" 72; }
+  .value sup { font-size: 0.48em; vertical-align: 0.72em; margin-left: 0.05em; }
+  .tiny { font-size: 11.5px; line-height: 1.6; letter-spacing: 0.22em; font-variation-settings: "opsz" 8; font-weight: 500; }
+  .hang.tr .tiny, .hang.br .tiny { margin-right: -0.22em; }
+</style>
+</head>
+<body>
+<print-canvas w="1080" h="1350" ground="var(--ground)">
+  <print-stamp id="sheet" w="864" h="850" cols="2" rows="2" perf="21.6" hole="0.58" paper="#F3EAD9" shadow="soft" offset="2 -2">
+    <print-cell>
+      <div class="picture" data-step="1" data-layer="picture"><!-- <img class="plate" src="pic/plate.png" alt="" data-across data-focus="0.5 0.5" data-zoom="2.3" data-at="100% 100%"> --></div>
+      <div class="keyline ink-clean" data-step="5" data-layer="ornaments"></div>
+      <div class="hang bl"><h1 class="title serif ink" data-step="3" data-layer="headline">First</h1><p class="tiny serif ink caps" data-step="4" data-layer="small">What it is</p></div>
+      <div class="hang tr"><div class="value serif ink lining" data-step="3" data-layer="headline">10<sup>¢</sup></div></div>
+    </print-cell>
+    <print-cell>
+      <div class="picture" data-step="1" data-layer="picture"><!-- <img class="plate" src="pic/plate.png" alt="" data-across data-focus="0.5 0.5" data-zoom="2.3" data-at="100% 100%"> --></div>
+      <div class="keyline ink-clean" data-step="5" data-layer="ornaments"></div>
+      <div class="hang bl"><h1 class="title serif ink" data-step="3" data-layer="headline">Second</h1><p class="tiny serif ink caps" data-step="4" data-layer="small">What it is</p></div>
+      <div class="hang tr"><div class="value serif ink lining" data-step="3" data-layer="headline">20<sup>¢</sup></div></div>
+    </print-cell>
+    <print-cell>
+      <div class="picture" data-step="1" data-layer="picture"><!-- <img class="plate" src="pic/plate.png" alt="" data-across data-focus="0.5 0.5" data-zoom="2.3" data-at="100% 100%"> --></div>
+      <div class="keyline ink-clean" data-step="5" data-layer="ornaments"></div>
+      <div class="hang bl"><h1 class="title serif ink" data-step="3" data-layer="headline">Third</h1><p class="tiny serif ink caps" data-step="4" data-layer="small">What it is</p></div>
+      <div class="hang tr"><div class="value serif ink lining" data-step="3" data-layer="headline">30<sup>¢</sup></div></div>
+    </print-cell>
+    <print-cell>
+      <div class="picture" data-step="1" data-layer="picture"><!-- <img class="plate" src="pic/plate.png" alt="" data-across data-focus="0.5 0.5" data-zoom="2.3" data-at="100% 100%"> --></div>
+      <div class="keyline ink-clean" data-step="5" data-layer="ornaments"></div>
+      <div class="hang bl"><h1 class="title serif ink" data-step="3" data-layer="headline">Fourth</h1><p class="tiny serif ink caps" data-step="4" data-layer="small">What it is<br>Maker, place, year</p></div>
+      <div class="hang tr"><div class="value serif ink lining" data-step="3" data-layer="headline">40<sup>¢</sup></div></div>
+    </print-cell>
+  </print-stamp>
+  <print-grain amount="0.05" size="1" data-step="6" data-layer="texture"></print-grain>
+</print-canvas>
+</body>
+</html>

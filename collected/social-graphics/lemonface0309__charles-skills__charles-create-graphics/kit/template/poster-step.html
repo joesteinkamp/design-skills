@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-fonts="archivo jetbrains-mono" data-seed="4">
+<head>
+<meta charset="utf-8">
+<title>poster, tutorial step size</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<style>
+  /* A poster at the tutorial step size, 642 x 856 (3:4). `render --steps` writes piece-step-0.png ... at 1284 x 1712,
+     each state holding everything up to that step in its final place. Order the steps so each is ONE visible move:
+     1 picture, 2 colour, 3 headline, 4 small type, 5 ornaments, 6 texture. Step 0 must already be a decent plain
+     poster (the sheet and the words in a default size), not an empty page.
+     Sizes are the 1214 px poster's times 0.529: margin 34 px, headline capitals 14% of the width for two giant
+     words or 7% for a three-line statement, mono small type 2.2 to 3% (so 20 to 26 px font size). */
+  :root { --ink: oklch(0.20 0.004 108); --paper: #E6E2D9; --m: 34px; }
+  .sheet { inset: 0; }
+  .headline { left: var(--m); top: 31px; font-size: 125px; line-height: 0.80; text-transform: uppercase; }
+  .number { right: var(--m); top: 31px; font-size: 42px; line-height: 0.8; }
+  .list { left: var(--m); top: 400px; font-size: 26px; line-height: 1.12; text-transform: uppercase; }
+  .foot { left: var(--m); bottom: 37px; font-size: 20px; line-height: 1.25; text-transform: uppercase; }
+  .mark { right: var(--m); bottom: 35px; }
+</style>
+</head>
+<body>
+<print-canvas w="642" h="856">
+  <print-paper class="sheet" color="var(--paper)">
+    <!-- 1: <print-photo src="pic/photo.jpg" mode="grain" style="left:0;top:280px;width:642px;height:576px" data-step="1"></print-photo> -->
+    <!-- 2: <print-gradient class="fill" stops="0:#0b0a09, 0.55:#f2551c, 1:#eedcc8" angle="72" data-step="2"></print-gradient> -->
+    <h1 class="headline grot-x ink-press" data-step="3">Two<br>words</h1>
+    <div class="number mono ink" data-step="4">01</div>
+    <p class="list mono ink" data-step="4">One<br>word<br>a line</p>
+    <p class="foot mono ink" data-step="4">A place<br>and a year</p>
+    <print-orn class="mark ink" name="rings" n="2" size="68" stroke="1.6" data-step="5"></print-orn>
+  </print-paper>
+  <print-grain amount="0.09" size="1" data-step="6"></print-grain>
+</print-canvas>
+</body>
+</html>

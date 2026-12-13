@@ -1,0 +1,112 @@
+/* American dynamism: the parts every sheet shares. Copy it beside piece.html with dyn.js.
+
+   The sheet is a grid of cells: 24 across, and a whole number down (32 on the 1080 x 1440 sheet). --u is one cell.
+   A block is placed in CELLS, never in px:
+     <div class="at tag" style="--x:1;--y:1;--w:9;--h:3">     left edge on cell line 1, top on 1, 9 cells wide, 3 tall
+   so its four edges are on the printed grid by construction. Whole and half cells only: the render checks it.
+   Faces come from the kit: <html data-fonts="archivo martian-mono roboto-serif">. */
+
+print-canvas {
+  --u: 45px;                      /* one cell: the sheet's width / 24 */
+  --pad: 14px;                    /* how far text sits inside a cell line: ONE value for every text edge on a sheet */
+  --hair: 1.5px;
+  --cream: #dccfad;               /* the paper */
+  --bone: #ece2c8;                /* light type on a dark field */
+  --tan: #c4b592;                 /* quiet type on the dark sheet */
+  --black: #161513;               /* printed black: never #000 */
+  --orange: #f05a1a;              /* safety orange */
+  --olive: #1c1e18;               /* the dark sheet: black with olive in it */
+  --rust: #7a4b25;                /* the dim ink of a drawing on the dark sheet */
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; font-synthesis: none;
+}
+print-canvas * { box-sizing: border-box; }
+
+/* ---- the three grounds: put one class on <print-canvas> and the same colour in its ground attribute ---- */
+print-canvas.cream  { --ground: var(--cream);  --ink: var(--black); --quiet: var(--black); color: var(--black);
+                      --cell: var(--u); --line: rgba(240, 90, 26, 0.62); --lw: 1.5px; }               /* ground="#dccfad" */
+print-canvas.orange { --ground: var(--orange); --ink: var(--black); --quiet: var(--black); color: var(--black);
+                      --cell: calc(var(--u) / 2); --line: rgba(22, 21, 19, 0.55); --lw: 1.2px; }      /* ground="#f05a1a" */
+print-canvas.dark   { --ground: var(--olive);  --ink: var(--bone);  --quiet: var(--tan);   color: var(--bone); } /* ground="#1c1e18" */
+
+/* the printed grid: a line on every cell edge (cream), or graph paper at half a cell (orange). First child of the sheet */
+.grid { position: absolute; inset: 0;
+        background-image: linear-gradient(to right, var(--line) var(--lw), transparent var(--lw)), linear-gradient(to bottom, var(--line) var(--lw), transparent var(--lw));
+        background-size: var(--cell) var(--cell); background-position: calc(var(--lw) / -2) calc(var(--lw) / -2); }
+/* the dark sheet's ground: a dot weave, so the black is never flat. First child of the sheet */
+.weave { position: absolute; inset: 0; pointer-events: none;
+         background-image: radial-gradient(circle at 1.5px 1.5px, rgba(255, 244, 214, 0.075) 0 1px, transparent 1.3px); background-size: 4.5px 4.5px; }
+/* fine scan lines over the whole sheet, felt more than seen. Last but one child, under <print-grain> */
+.scan { position: absolute; inset: 0; pointer-events: none;
+        background-image: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.07) 0 1px, transparent 1px 4px); }
+print-canvas.dark .scan { display: none; }      /* the weave is the dark sheet's texture: scan lines over it make moire */
+
+/* ---- placing by cells ---- */
+.at { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); }
+/* a plain panel of the ground's own colour, cut out of the grid so type or a drawing stands on clean stock */
+.pan { background: var(--ground); }
+
+/* ---- type: six voices, a sheet uses three ---- */
+/* giant, form 1: condensed black capitals, set in a .stack with drawn brackets (fit.js) */
+.cn { font-family: "Archivo"; font-stretch: 75%; font-weight: 900; text-transform: uppercase; font-kerning: none; }
+/* giant, form 2: extended black numerals, as wide as their panel (a .fit with data-cap="0") */
+.xb { font-family: "Archivo"; font-stretch: 125%; font-weight: 900; }
+/* giant, form 3: a condensed serif in upper and lower case, one line (a .stack of one line) */
+.np { font-family: "Roboto Serif"; font-stretch: 50%; font-weight: 500; }
+/* giant, form 4: the name plate's bold tight grotesk set giant, upper and lower case, two lines flush left
+   (a .stack whose every line carries one data-size and data-track="-0.045") */
+.gk { font-family: "Archivo"; font-stretch: 100%; font-weight: 800; }
+/* the name plate: bold, tight, upper and lower case */
+.nm { font-family: "Archivo"; font-stretch: 100%; font-weight: 800; letter-spacing: -0.045em; line-height: 1; }
+/* a job-ticket line: squared mono capitals, tracked. Units keep their case: wrap them in <span class="unit"> */
+.mo { font-family: "Martian Mono"; font-stretch: 87.5%; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+      line-height: 1; white-space: nowrap; font-feature-settings: "zero" 1; font-size: 24px; }
+.mo .unit, .mo.unit { text-transform: none; }
+.mo.say { font-stretch: 112.5%; }           /* what a giant number does, in two or three words: lines of a .stack, data-size="106" data-track="0.1" */
+.mo.v { writing-mode: vertical-rl; }        /* a name down a black tab on the sheet's side */
+:where(print-canvas.dark) .mo { color: var(--tan); }      /* on the dark sheet the job ticket is quiet; the giant line is bone */
+.org { color: var(--orange); }
+.quiet { color: var(--quiet); }
+
+/* ---- blocks ---- */
+/* the name plate: an orange tag as wide as its name's longest line plus one --pad each side, rounded up to the next
+   half cell (the render prints the gap after the name and the --w that closes it) */
+.tag { display: flex; align-items: center; padding-left: var(--pad); background: var(--orange); color: var(--black); }
+.tag .nm, .blk .nm { font-size: 54px; }
+.tag .nm { margin-left: -0.046em; }       /* the capitals' side bearing: the name's INK starts on --pad, as the mono lines' does */
+/* a numbered black square, or any solid black block with orange type */
+.blk { display: flex; align-items: center; justify-content: center; background: var(--black); color: var(--orange); }
+/* a solid black band (a dock, a floor, a foot) with bone type */
+.bar { background: var(--black); color: var(--bone); }
+.hair { position: absolute; height: var(--hair); background: currentColor; }
+.vhair { position: absolute; width: var(--hair); background: currentColor; }
+
+/* a job-ticket row: one cell tall, a hairline above and below, cells split on cell lines.
+     <div class="at row" style="--x:1;--y:20;--w:22;--h:1">
+       <span class="mo">Hull / 0007</span><span class="mo" style="--c:6">Dry dock 2</span>
+       <span class="mo end">60 <span class="unit">Hz</span></span>          .end ranges a value right, on the row's right edge
+     </div>
+   --c is the cell line (counted from the row's left edge) a later cell starts on: a hairline is drawn there and the
+   text sits --pad inside it. The first cell takes no --c. Rows on successive --y share the hairline between them. */
+.row { box-shadow: inset 0 var(--hair) 0 currentColor, 0 var(--hair) 0 currentColor; }
+print-canvas.dark .row { color: rgba(196, 181, 146, 0.55); }      /* hairlines in tan at half strength; the lines of type keep their own colour */
+.row .mo, .bar .mo { position: absolute; top: 0; height: 100%; left: calc(var(--c, 0) * var(--u) + var(--pad)); display: flex; align-items: center; }   /* a .bar's lines are placed the same way, without the hairlines */
+.row .mo[style*="--c"]::before { content: ""; position: absolute; left: calc(-1 * var(--pad)); top: 0; bottom: 0; width: var(--hair); background: currentColor; }
+.row .mo.end { left: auto; right: var(--pad); }
+.row.open .mo { left: calc(var(--c, 0) * var(--u)); }          /* .open: no side inset, for a row whose text starts on the margin itself */
+.row.open .mo.end { right: 0; }
+.row.open .mo::before { display: none; }
+
+/* a state in a sequence: a square that is filled when the step is done (laid, launched, on trial)
+     <span class="mo state done">Laid 2026</span><span class="mo state">Launch 2027</span> */
+.state { display: inline-flex; align-items: center; gap: 16px; }
+.state::before { content: ""; width: 20px; height: 20px; border: 2.5px solid currentColor; flex: none; }
+.state.done::before { border-color: var(--orange); background: var(--orange); }
+
+/* a dimension line, the way a drawing marks a length: end ticks, the figure in the middle on the ground's colour
+     <div class="dim" style="left:45px;top:1022px;width:990px"><span class="mo">740 <span class="unit">ft</span></span></div> */
+.dim { position: absolute; height: 26px; border-left: 2.5px solid currentColor; border-right: 2.5px solid currentColor; }
+.dim::before { content: ""; position: absolute; left: 0; right: 0; top: 11.75px; height: 2.5px; background: currentColor; }
+.dim .mo { position: absolute; left: 50%; top: 0; height: 26px; translate: -50% 0; padding: 0 18px; background: var(--ground); display: flex; align-items: center; }
+
+/* drawn parts (dyn.js) are absolutely placed; a drawing's ink is never under 60% (it vanishes on a phone) */
+ad-stripes, ad-wave { position: absolute; display: block; }

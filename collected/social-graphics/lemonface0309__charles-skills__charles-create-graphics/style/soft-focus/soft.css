@@ -1,0 +1,51 @@
+/* Soft focus: the parts every sheet shares. Sizes are CSS px on the 1080 x 1440 sheet.
+   The face is Geist: put "geist" in the page's <html data-fonts="geist">. */
+
+:root {
+  --ink: #26211d;                 /* warm near-black: type on a light ground or on milk glass */
+  --m: 60px;                      /* the one margin */
+  --sans: "Geist", "Helvetica Neue", Arial, sans-serif;
+}
+print-canvas { font-family: var(--sans); color: var(--ink); font-synthesis: none; }
+print-canvas * { box-sizing: border-box; }
+.ground { inset: 0; width: 100%; height: 100%; object-fit: cover; }      /* the one <img>: what ground.py wrote */
+
+/* ---- type: one light grotesk, large and tight; ink or white, never grey ---- */
+.head  { margin: 0; font-weight: 340; letter-spacing: -0.05em; line-height: 1.0; text-wrap: balance; font-feature-settings: "kern", "liga"; }
+.head.on-colour { font-weight: 380; color: #fff; }                     /* white type needs the heavier cut to hold */
+.label { font-weight: 500; font-size: 23px; letter-spacing: 0.085em; text-transform: uppercase; display: flex; align-items: center; gap: 16px; white-space: nowrap; }
+.label .slash { opacity: 0.55; font-weight: 400; margin: 0 2px; }
+.fact  { font-weight: 500; font-size: 38px; letter-spacing: -0.014em; white-space: nowrap; font-variant-numeric: tabular-nums; }   /* when, where, how much: never under 37px */
+.sub   { margin: 0; font-weight: 380; font-size: 46px; letter-spacing: -0.035em; line-height: 1.12; }
+.white { color: #fff; }
+
+/* ---- what lets type sit on a photograph ---- */
+.hair { height: 1.5px; background: currentColor; opacity: 0.55; }       /* the hairline over a foot row */
+/* a seat under white type at the foot, in the photograph's own dark colour: --seat: r, g, b */
+.seat { left: 0; right: 0; bottom: 0; height: 300px;
+        background: linear-gradient(to top, rgba(var(--seat, 16, 50, 24), 0.56), rgba(var(--seat, 16, 50, 24), 0.30) 46%, rgba(var(--seat, 16, 50, 24), 0)); }
+/* a veil under ink labels at the head, where the photograph is too dark or too busy for them */
+.veil { left: 0; right: 0; top: 0; height: 190px; background: linear-gradient(to bottom, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0)); }
+
+/* ---- milk glass: one object a sheet, and only when the sheet's idea has one (soft-focus.md, step 5) ----
+   The ground shows through as colour only, under a white veil, so the pane is lighter than what is behind it.
+   Give it left/top/width/height, and border-radius: 50% for a disc. Its children are positioned inside it.
+     --glass-blur    how far the ground is blurred again behind it: 9 to 22px
+     --glass-lit     the veil at the top left corner      (white, 0.50 to 0.62)
+     --glass-mid     the veil across the middle           (white, 0.30 to 0.40)
+     --glass-low     the veil at the bottom right corner  (the photograph's palest colour, 0.40 to 0.48)
+     --glass-deep    the inner shade along the foot       (the photograph's darkest colour, 0.10 to 0.16)
+     --glass-shadow  the cast shadow                      (the photograph's darkest colour, 0.50 to 0.62) */
+.glass { border-radius: 26px; isolation: isolate; color: var(--ink);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(1.15); backdrop-filter: blur(var(--glass-blur, 20px)) saturate(1.15);
+  background: linear-gradient(158deg, var(--glass-lit, rgba(255, 255, 255, 0.60)) 0%, var(--glass-mid, rgba(255, 255, 255, 0.34)) 46%, var(--glass-low, rgba(255, 255, 255, 0.44)) 100%);
+  box-shadow: 0 46px 90px -42px var(--glass-shadow, rgba(40, 30, 60, 0.55)), 0 14px 30px -18px var(--glass-shadow, rgba(40, 30, 60, 0.35)),
+              inset 0 0 0 1px rgba(255, 255, 255, 0.06), inset 0 34px 60px -40px rgba(255, 255, 255, 0.30), inset 0 -30px 50px -36px var(--glass-deep, rgba(40, 30, 60, 0.12)); }
+.glass::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;      /* the lit rim: brightest top left */
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.28) 34%, rgba(255, 255, 255, 0.10) 62%, rgba(255, 255, 255, 0.34) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.glass::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0.5; mix-blend-mode: soft-light;      /* frost */
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0.9 0 0 0 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>"); }
+.glass > * { position: absolute; }
+/* one slow band of light across a pane, from its lit corner */
+.glass .sheen { inset: 0; border-radius: inherit; background: linear-gradient(118deg, rgba(255,255,255,0) 22%, rgba(255,255,255,0.20) 36%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0) 62%); }

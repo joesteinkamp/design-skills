@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-fonts="archivo jetbrains-mono" data-seed="7">
+<head>
+<meta charset="utf-8">
+<title>space-age poster, dark sheet</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<link rel="stylesheet" href="style.css">
+<script src="style.js"></script>
+<style>
+  /* DARK SHEET: the photograph in light ink on a black sheet, the type in the dark it leaves.
+     642 x 856 CSS px (3:4, renders at 1284 x 1712). The tall sheet is 607 x 1024 CSS px: multiply every px by 0.945 (small type stays 17 px).
+     A box of parts, not a layout. The press (new.mjs --press) put its own wordmark and facts block in; their places
+     come from `plates.py clear`, never from this file. Delete every part the piece does not use.
+     Steps (render --steps): 1 picture, 2 colour, 3 headline, 4 small type, 5 ornaments, 6 texture. */
+  :root {
+    --sheet: #101114;                    /* the black of the sheet: cool, never #000 */
+    --bone: oklch(0.925 0.018 88);       /* the light ink: never white */
+    --second: #ff00ff;                   /* PLACEHOLDER: the ONE second ink, measured with plates.py probe on the thing. On black: lightness 0.72 or more */
+    --ink: oklch(0.165 0.006 265);
+    --m: 34px;                           /* margin, 5.3% of the width */
+  }
+  .sheet { inset: 0; color: var(--bone); }
+  .full { inset: 0; width: 100%; height: 100%; }
+  .wrap { inset: 0; }                                   /* an <img> goes inside a .wrap so the audit reads it as a layer, not a plate */
+  .wrap img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .title { left: var(--m); top: 27px; line-height: 0.795;   /* PLACEHOLDER position: set it on the photograph's line */ text-transform: uppercase; color: var(--bone); white-space: nowrap; }
+  .title.quote { text-transform: none; line-height: 1.08; }
+  .facts { left: var(--m); bottom: 200px; width: 330px; color: var(--bone); }   /* a caption 300 to 360 px wide; a bill or a log the width its pocket allows */
+  .second { color: var(--second); }
+</style>
+</head>
+<body>
+<print-canvas w="642" h="856">
+  <print-paper class="sheet" color="#101114" specks="0.2">   <!-- specks over 0.3 read as stars on black -->
+    <!-- 3 the wordmark, in the press's face and finish, hung on a line the photograph draws (space-age.md, step 6): its
+         baseline on a horizon, turned beside an upright edge, or behind a big simple mass. Its position below is a
+         placeholder. data-fit = its width in px (the measure is 574; on a horizon, as wide as the subject above it).
+         To tuck it behind the subject, keep it here, UNDER the photograph, and lay the subject's matte over it
+         (plates.py matte). With no matte it must not touch the subject. -->
+    <!--WORDMARK-->
+    <!-- <div class="wrap" data-step="3"><img src="pic/matte.png" alt=""></div> -->
+
+    <!-- 1 the black plate in bone ink (the press sets grain and size: space-age.md, "The press"); 2 the second-ink plate
+         (plates.py key) in the same box -->
+    <print-photo class="full" src="pic/black.jpg" mode="grain" invert ink="#EFE9DB" contrast="1.08" bright="-0.03" white="1" black="0.03" grain="0.3" size="1.1" data-step="1"></print-photo>
+    <!-- <print-photo class="full" src="pic/second.png" mode="grain" invert ink="#ff00ff" contrast="1.0" bright="0.03" black="0.02" grain="0.12" size="0.8" seed="21" data-step="2"></print-photo>
+         the ink: the second ink's hex, from probe -->
+
+    <!-- 4 the facts, in the press's form, in the pocket `plates.py clear` reports (move it with left/right/top/bottom).
+         Every word a fact from the record. -->
+    <!--FACTS-->
+
+    <!-- At most one drawn mark on a poster, and only one the photograph asks for (space-age.md, step 7):
+         <print-orn class="ink-knock-small" name="track" size="96" stroke="1.3" share="0.25" accent="#ff00ff"></print-orn>
+             an orbit diagram, only for a share of an orbit, in a pocket away from the subject, its meaning in words beside it
+    -->
+  </print-paper>
+  <print-grain amount="0.08" size="1" data-step="6"></print-grain>
+</print-canvas>
+</body>
+</html>

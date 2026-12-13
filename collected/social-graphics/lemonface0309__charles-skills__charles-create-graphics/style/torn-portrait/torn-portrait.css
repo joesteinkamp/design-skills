@@ -1,0 +1,66 @@
+/* Torn portrait: the parts every sheet shares. Copy it beside piece.html; tear.py writes the pieces into pic/.
+   The sheet is 1240 x 1754 (A-series: the set's median aspect is 0.707). Sizes are CSS px on that sheet:
+   1% of the width = 12.4 px. Faces come from the kit: <html data-fonts="bodoni-moda archivo anton jost newsreader">,
+   naming only the ones the sheet uses. */
+
+print-canvas {
+  /* grounds: paper under the pieces, or a flat sheet of the ink the tear reveals */
+  --paper: #ecede8;        /* cool off-white paper    oklch(0.944 0.007 116) */
+  --cream: #e7e4d9;        /* warm cream paper        oklch(0.918 0.015 94)  */
+  --wall: #ece9e6;         /* warm light grey ground  oklch(0.936 0.005 68)  */
+  --black: #0b0c0a;        /* the darkest black       oklch(0.152 0.004 129): never #000 */
+  --white: #f2f1ed;        /* type reversed out of a dark or a saturated sheet: never #fff */
+
+  /* THE ONE INK. Each sheet uses one, deep and saturated; set it on the canvas: style="--ink: var(--red)" */
+  --ultramarine: #0e11b8;  /* oklch(0.366 0.236 266) */
+  --electric: #0b1be0;     /* oklch(0.425 0.273 265) */
+  --red: #e90a2a;          /* oklch(0.591 0.236 25)  */
+  --oxblood: #831d1e;      /* oklch(0.404 0.137 25): red on cream, with a black-and-white face */
+  --green: #1bb759;        /* oklch(0.684 0.181 150): a sheet of green paper under the tear */
+  --turquoise: #44d5c6;    /* oklch(0.794 0.123 185) */
+  --lime: #91cd1c;         /* oklch(0.778 0.197 128) */
+  --pink: #f64b6c;         /* oklch(0.662 0.206 14)  */
+  --yellow: #d5dd15;       /* oklch(0.863 0.188 112) */
+  --cobalt: #0a62ab;       /* oklch(0.490 0.138 251): a backdrop, not a type colour */
+  --ink: var(--ultramarine);
+
+  font-synthesis: none;
+}
+print-canvas * { box-sizing: border-box; }
+
+/* ---- the pieces: each <img class="tp"> line is printed by tear.py, in sheet px; the DOM order is the paper's order */
+img.tp { position: absolute; display: block; max-width: none; }
+/* a flat sheet of the ink, revealed under parted pieces (when the whole ground isn't that sheet) */
+.sheet { position: absolute; background: var(--ink); }
+
+/* ---- type: one ink, opaque, set on the collage. No .ink classes: the set's type never multiplies into the photo
+        (a blue letter over black hair stays solid blue) and carries no grain. */
+.t { position: absolute; white-space: nowrap; color: var(--ink); line-height: 1; }
+.t.rev { color: var(--white); }               /* reversed out of the ink sheet or a dark photo */
+.t.blk { color: var(--black); }
+
+/* the giant serif word: a heavy high-contrast didone. Weight 800 to 900; a light Bodoni reads as a wedding card */
+.dd { font-family: "Bodoni Moda"; font-optical-sizing: auto; font-weight: 800; letter-spacing: -0.012em; line-height: 0.8; }
+.dd.book { font-weight: 520; }                /* the quieter didone of a book cover's title words */
+.dd.it { font-style: italic; }
+/* condensed grotesk capitals, squared and bold: a festival or film title */
+.cg { font-family: "Archivo"; font-stretch: 62%; font-weight: 800; text-transform: uppercase; letter-spacing: 0; line-height: 0.86; }
+/* one ultra-condensed word as tall as a third of the sheet */
+.an { font-family: "Anton"; font-weight: 400; text-transform: uppercase; letter-spacing: 0.004em; line-height: 0.86; }
+/* heavy grotesk capitals, tracked open: one short line on a torn strip */
+.hg { font-family: "Archivo"; font-stretch: 100%; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; line-height: 0.9; }
+.hg.wide { font-stretch: 125%; letter-spacing: 0; }
+/* geometric capitals tracked very wide: a title as one airy line. Tracking 0.3em to 0.75em */
+.geo { font-family: "Jost"; font-weight: 500; text-transform: uppercase; letter-spacing: 0.45em; line-height: 1; }
+
+/* small type: true information (dates, places, credits), capitals 1.2 to 2.3% of the width, in the one ink */
+.sm { position: absolute; font-family: "Archivo"; font-stretch: 87.5%; font-weight: 600; font-size: 25px; letter-spacing: 0.035em;
+      text-transform: uppercase; line-height: 1.32; color: var(--ink); white-space: nowrap; }
+.sm.lc { text-transform: none; letter-spacing: 0.01em; }
+.sm.serif { font-family: "Newsreader"; font-stretch: 100%; font-style: italic; font-weight: 500; text-transform: none; letter-spacing: 0; }
+.sm.r { text-align: right; }
+/* a hairline rule beside small type (a date between two rules) */
+.hr { position: absolute; height: 2px; background: var(--ink); }
+
+/* a word set on its side, reading bottom to top, down one edge */
+.up { writing-mode: vertical-rl; transform: rotate(180deg); }
