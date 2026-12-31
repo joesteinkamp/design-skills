@@ -1,0 +1,24 @@
+# UX writing & content design
+
+8 vendored skills · 3 link-only entries. Ranked by score (see [README](../README.md)).
+
+## Vendored (in this repo)
+
+| Skill | Description | Source | Signal | License |
+|---|---|---|---|---|
+| [ux-writing](<../vendor/owl-listener/designer-skills/ux-writing/SKILL.md>) | Write interface copy — microcopy, error messages, empty states, and CTAs. Use when the words are the deliverable. For content structure and ownership, use `content-strategy` (ux-strategy). | [Owl-Listener/designer-skills](<https://github.com/Owl-Listener/designer-skills/tree/main/designer-toolkit/skills/ux-writing>) | 2,918 installs, 3,685★ | MIT |
+| [ux-writing](<../vendor/content-designer/ux-writing-skill/ux-writing/SKILL.md>) | Create user-centered, accessible interface copy (microcopy) for digital products including buttons, labels, error messages, notifications, forms, onboarding, empty states, success messages, and help t | [content-designer/ux-writing-skill](<https://github.com/content-designer/ux-writing-skill/tree/main>) | 3,904 installs, 280★ | MIT |
+| [brand-guidelines](<../vendor/getsentry/skills/brand-guidelines/SKILL.md>) | Write copy following Sentry brand guidelines. Use when writing UI text, error messages, empty states, onboarding flows, 404 pages, documentation, marketing copy, or any user-facing content. Covers bot | [getsentry/skills](<https://github.com/getsentry/skills/tree/main/skills/brand-guidelines>) | 2,746 installs, 1,247★ | Apache-2.0 |
+| [ux-writing](<../vendor/plugin87/ux-ui-agent-skills/ux-writing/SKILL.md>) | Write or review UI copy (buttons, errors, empty states, microcopy, notifications, labels) using the voice & tone system (clear, concise, useful, human, honest) with the what→why→how error formula and  | [plugin87/ux-ui-agent-skills](<https://github.com/plugin87/ux-ui-agent-skills/tree/main/.claude/skills/ux-writing>) | 719 installs, 3,306★ | MIT |
+| [ux-writing-content-design](<../vendor/hueyexe/frontend-agent-skills/ux-writing-content-design/SKILL.md>) | Use when writing, critiquing, or implementing product UX copy, microcopy, labels, CTAs, empty states, onboarding, errors, or notifications. | [hueyexe/frontend-agent-skills](<https://github.com/hueyexe/frontend-agent-skills/tree/main/ux-writing-content-design>) | 791 installs, 29★ | MIT |
+| [stop-describing-ui](<../vendor/artouc/stop-describing-ui/stop-describing-ui/SKILL.md>) | Strip explanatory copy out of user interfaces. Use when writing, editing, or reviewing any UI text, including headings, empty states, button labels, toggle and setting descriptions, helper text, dialo | [artouc/stop-describing-ui](<https://github.com/artouc/stop-describing-ui/tree/main/skills/stop-describing-ui>) | 1,005 installs, 101★ | MIT |
+| [link-text-design](<../vendor/owl-listener/inclusive-design-skills/link-text-design/SKILL.md>) | Write link text that makes sense out of context for screen reader users and improves usability for everyone. Use when writing or reviewing links, calls to action, navigation labels, or any clickable t | [Owl-Listener/inclusive-design-skills](<https://github.com/Owl-Listener/inclusive-design-skills/tree/main/accessible-content/skills/link-text-design>) | 103 installs, 119★ | MIT |
+| [ux-ethics-content-strategy](<../vendor/phazurlabs/sumi/ux-ethics-content-strategy/SKILL.md>) | Dark pattern detection and avoidance, persuasive vs. manipulative design, privacy UX, the regulatory landscape, sustainable/green UX, and UX writing with a microcopy library of action verbs, error mes | [phazurlabs/sumi](<https://github.com/phazurlabs/sumi/tree/main/skills/ux-ethics-content-strategy>) | 151 installs, 66★ | Apache-2.0 |
+
+## Link-only
+
+| Skill | Description | Source | Signal | Why not vendored |
+|---|---|---|---|---|
+| [ux-copy](<https://github.com/JaimeJunr/claude-code-frontend-skills/tree/main/plugins/ux-research/skills/ux-copy>) | Write or review UX copy — microcopy, error messages, empty states, CTAs. Trigger with "write copy for", "what should this button say?", "review this error message", or when naming a CTA, wording a con | JaimeJunr/claude-code-frontend-skills | 5,930 installs, 20★ | license-NOASSERTION |
+| [n8n:content-design](<https://github.com/n8n-io/n8n/tree/master/.agents/skills/content-design>) | Product content designer for UI copy. Use when writing, reviewing, or auditing user-facing text: button labels, error messages, tooltips, empty states, modal copy, placeholder text, confirmation dialo | n8n-io/n8n | 213,966★ | license-NOASSERTION |
+| [ux-writing-arabic](<https://github.com/itady74/ux-writing-arabic/tree/main>) | دليل شامل لكتابة تجربة المستخدم (UX Writing) والتصميم المحتوى العربي. Use when writing Arabic content for apps, websites, error messages, buttons, labels, notifications, empty states, confirmation dia | itady74/ux-writing-arabic | 262 installs, 7★ | no-license |

@@ -1,125 +1,84 @@
-# Design Skills
+# Design Skills Collection
 
-A library of composable AI skills for product designers and design leaders. Each skill automates a recurring design task — from research synthesis to dev handoff to hiring — and produces a structured, quality-checked deliverable. Skills are designed to chain: the output of one is a typed input to the next.
+<!-- summary:start -->
+**1,383 curated design agent skills**, sorted into 30 categories:
 
-The goal is to take the trivial, repetitive parts of design work off your plate (microcopy, alt text, QA redlines, meeting recaps, status rollups) and to raise the floor on the high-stakes deliverables (specs, journey maps, research synthesis, portfolios) with consistent structure and an explicit quality bar.
+- **1,096 vendored skills** from 497 public GitHub repos, in `vendor/`. Each is pinned to a commit and keeps its source repo's license.
+- **287 link-only entries** that made the cut but aren't vendored, mostly because they have no license or one that isn't permissive.
+- **28,007 more discovered skills** in `index-all.json` (links only, matched by keyword, mostly unreviewed).
+<!-- summary:end -->
 
-## How a skill works
+| Path | What it is |
+|---|---|
+| `catalog.json` | Vendored skills: name, description, category, quality, score, source URL, commit, license, stars, installs, mentions |
+| `external.json` | Curated link-only entries, same fields, plus `reason` for why each isn't vendored |
+| `index-all.json` | Everything else that passed the design keyword filter (raw discovery index) |
+| `categories/*.md` | Browsable tables per category |
+| `index.html` | Searchable browser for the catalog (open locally) |
+| `vendor/<owner>/<repo>/<skill>/` | The skill folders themselves, each with a `SOURCE.md` and `LICENSE.upstream` |
+| `data/sources/` | Marketplace, list and social research that feeds the ranking |
+| `scripts/` | The pipeline that built all of this ([how to rebuild](scripts/README.md)) |
 
-Every skill is a self-contained folder with the same shape:
+## Categories
 
-```
-<skill-name>/
-  SKILL.md                 # the skill: contract + workflow + quality bar
-  agents/
-    claude.yaml            # interface config per runtime
-    openai.yaml
-    generic.yaml
-  references/
-    <output>-template.md   # the output shell, with field typing
-    <output>-handoff-schema.md   # contract for passing output downstream (when applicable)
-```
+<!-- categories:start -->
+| Category | Vendored | Link-only |
+|---|---|---|
+| [Video & motion](categories/video-motion.md) | 172 | 51 |
+| [UI quality & frontend craft](categories/ui-quality.md) | 120 | 33 |
+| [Decks & presentations](categories/decks-presentations.md) | 85 | 26 |
+| [Diagrams & whiteboards](categories/diagrams.md) | 60 | 21 |
+| [Accessibility](categories/accessibility.md) | 57 | 11 |
+| [Design system adherence & tokens](categories/design-system.md) | 51 | 16 |
+| [Web & landing pages](categories/web-design.md) | 53 | 14 |
+| [UX audit, critique & review](categories/ux-audit-critique.md) | 56 | 9 |
+| [Branding & logos](categories/branding-logo.md) | 53 | 6 |
+| [3D & WebGL](categories/3d.md) | 54 | 4 |
+| [Prototyping & wireframes](categories/prototyping.md) | 37 | 10 |
+| [Image generation](categories/image-generation.md) | 36 | 6 |
+| [Product & UX design](categories/product-design.md) | 27 | 9 |
+| [Game art & sprites](categories/game-art.md) | 30 | 6 |
+| [Handoff & design-to-code](categories/handoff-spec.md) | 20 | 10 |
+| [Data visualization & dashboards](categories/data-visualization.md) | 22 | 8 |
+| [Mobile design](categories/mobile-design.md) | 21 | 7 |
+| [Social graphics & ad creatives](categories/social-graphics.md) | 20 | 3 |
+| [Design tools (Figma, Canva, Penpot…)](categories/design-tools.md) | 15 | 7 |
+| [Icons](categories/icons.md) | 16 | 5 |
+| [Illustration](categories/illustration.md) | 13 | 6 |
+| [UX research](categories/ux-research.md) | 17 | 2 |
+| [Documents, PDFs & print](categories/document-design.md) | 12 | 3 |
+| [Other design](categories/other-design.md) | 8 | 6 |
+| [Typography](categories/typography.md) | 11 | 1 |
+| [Color](categories/color.md) | 11 | 0 |
+| [UX writing & content design](categories/ux-writing.md) | 8 | 3 |
+| [Creative coding & generative art](categories/creative-coding.md) | 7 | 3 |
+| [Photo & image editing](categories/photo-editing.md) | 2 | 1 |
+| [Design ops & leadership](categories/design-ops.md) | 2 | 0 |
+| **Total** | **1,096** | **287** |
+<!-- categories:end -->
 
-`SKILL.md` is the heart of it. Each one declares:
+## How "best" was decided
 
-- **Input Contract** — what it needs, what's required vs. optional, and which upstream skill can supply each input.
-- **Output Contract** — the named sections it returns, in order, with required/min-items/format.
-- **Tool Integration** — the tools it can use (Figma, Linear, Notion, etc.) and, critically, a manual fallback for every tool so the skill still works when nothing is connected.
-- **User Input Gates** — the few questions it asks up front (and where) instead of guessing. Gates marked `checkpoint: true` review intermediate results mid-run; one-shot runners (like the CLI) skip them, and the model proceeds on defaults and lists its assumptions.
-- **Workflow** — numbered steps, each declaring what it reads, does, and produces, with explicit conditional branches.
-- **Quality Bar** — a table of pass-condition rules (blocker/warning) the output is checked against before it's returned.
-- **Trigger Examples** — positive, negative (routes to the right sibling skill), and ambiguous cases, so the right skill gets selected.
+1. **Discovery.** GitHub code and repo search, skill marketplaces (skills.sh, claude-plugins.dev, claudemarketplaces.com), awesome lists, blogs, X and LinkedIn. Collected 2026-12-12.
+2. **Filter and dedupe.** A keyword filter keeps design-related skills. Originals beat re-hosts.
+3. **Score.** Marketplace installs, repo stars, the number of independent sites listing the skill, and the substance of its `SKILL.md`, minus an aggregator penalty.
+4. **Model review.** A model read each top-ranked skill, confirmed it is design work, and assigned its category and quality score.
+5. **Balance.** At most 30 skills per source repo.
+6. **License gate.** Only permissively licensed skills are vendored. The rest stay link-only.
 
-## The skill graph
+The exact formula and license rules are in [`scripts/README.md`](scripts/README.md).
 
-Skills reference each other as `$skill-name`. The registry in [`skills.yaml`](./skills.yaml) is the canonical graph — it records each skill's category, tags, complexity, upstream/downstream links, and tool needs, and is what discovery, auto-selection, and pipeline validation read from. A typical chain:
+## Caveats
 
-```
-design-brief-writer → research-synthesizer → persona-creator → journey-mapper → design-spec-writer → dev-handoff-writer
-```
+- **Third-party, untrusted content.** Read a skill, including any scripts it ships, before installing it. Bundled scripts have not been reviewed or executed.
+- **Categories come from a model.** In an audit of a random 100 curated entries, 3 were clearly wrong and 15 were borderline.
+- **X and LinkedIn coverage is thin**, because both mostly blocked collection.
+- Stars, installs and mentions are popularity signals, not proof of quality.
 
-## Catalog
+## Licenses
 
-**Research** — understand the problem
-- `research-plan-writer` — interview/survey plans, methodology, discussion guides
-- `research-synthesizer` — turn raw transcripts/surveys into themed, evidence-backed insights
-- `inspiration-browser` — curate cross-industry design references for a challenge
-- `survey-analyzer` — survey stats done honestly: NPS/CSAT/SUS, intervals, segment tests, coded open text
-- `ia-researcher` — plan and analyze card sorts and tree tests into a navigation structure
+Each vendored skill stays under its upstream license, included as `LICENSE.upstream` in its folder. By license:
 
-**Planning** — decide what to build and where to aim
-- `design-brief-writer` — frame the problem before solutioning: problem statement, goals, non-goals, risks, HMWs
-- `ideation-facilitator` — divergent concepts, evaluated and converged to a testable shortlist
-- `persona-creator` — evidence-based behavioral personas
-- `design-spectrums-creator` — surface design tensions and trade-offs
-- `workshop-planner` — agendas, exercises, time-boxed run-of-show
-- `design-okr-writer` — design-team OKRs that ladder to company goals *(leader)*
-- `roadmap-prioritizer` — RICE / impact-effort / WSJF prioritization and sequencing *(leader)*
-
-**Documentation** — capture intent and hand it off
-- `design-spec-writer` — specs, user stories, acceptance criteria, interaction details
-- `journey-mapper` — experience maps with emotional arc and opportunities
-- `user-flow-mapper` — task/screen flows, decision trees, error paths
-- `service-blueprint-mapper` — frontstage, backstage, and support processes with fail and wait points
-- `dev-handoff-writer` — engineering-ready component specs and states
-- `design-success-metrics-writer` — measurable success criteria and instrumentation
-- `stakeholder-presentation-writer` — narrative decks with a clear decision ask
-- `ux-copy-writer` — microcopy: labels, errors, empty states, tooltips
-- `alt-text-generator` — accessible alt text and ARIA labels at scale
-- `critique-notes-summarizer` — turn review notes into decisions and owned action items
-- `design-rationale-writer` — ADR-style decision records with trade-offs
-- `design-status-rollup` — leadership-ready status digests from raw updates *(leader)*
-
-**Evaluation** — check quality and make calls
-- `design-critique` — structured, severity-ranked design feedback
-- `heuristic-evaluator` — Nielsen heuristic scoring with a severity matrix
-- `accessibility-auditor` — WCAG audit with remediation patterns
-- `design-qa-reviewer` — redline a built UI against the design source of truth
-- `design-system-auditor` — design system adoption, drift, and a remediation plan across Figma and code
-- `localization-reviewer` — i18n/l10n readiness: expansion, plurals, formats, RTL, culture
-- `competitive-analyzer` — benchmark against competitors
-- `ab-test-planner` — hypotheses, variants, and statistical test plans
-- `usability-test-planner` — task scenarios and moderated test plans
-- `portfolio-reviewer` — level-calibrated candidate portfolio evaluation *(leader/hiring)*
-- `interview-scorecard` — competency rubrics and behavioral question banks *(leader/hiring)*
-- `design-maturity-assessment` — leveled org maturity scorecard and roadmap *(leader)*
-- `performance-review-writer` — level-calibrated design performance review with growth plan *(leader)*
-
-**Prototyping** — make it real enough to test
-- `sketch-to-code` — hand-drawn wireframe → shadcn/ui React component + HTML preview (Tailwind v4)
-- `prototype-builder` — clickable, test-ready multi-screen prototype in code
-
-**Facilitation** — run the room
-- `figjam-workshop-prompt-creator` — FigJam board prompts and facilitation flow
-
-## Collected community skills
-
-Beyond the first-party skills above, [`catalog/`](./catalog) indexes design skills from across the ecosystem (GitHub,
-skills.sh, claude-plugins.dev, claudemarketplaces.com, awesome-lists, blogs, X and LinkedIn). There is a ranked, LLM-verified
-**best tier**, categorized by what each skill does (UI quality, design-system adherence, decks, video and motion, illustration, icons,
-3D and more), and a link-only **long tail**. Permissively licensed best-tier skills are vendored verbatim under
-[`collected/<category>/`](./collected), each with a `SOURCE.md` giving the upstream URL, the pinned commit and the license. Browse
-[`catalog/README.md`](./catalog/README.md) or open `catalog/index.html`. The pipeline that rebuilds it is in [`tools/`](./tools).
-
-## Pipelines
-
-Pre-defined multi-skill flows live in [`pipelines/`](./pipelines). Each declares steps, dependencies, parallel groups, and entry points so you can join at the right stage.
-
-- `research-to-design` — research plan → synthesis → personas → journey → spec
-- `design-to-dev` — spec → (a11y audit ‖ success metrics) → dev handoff
-- `evaluation-suite` — heuristic ‖ accessibility ‖ critique, in parallel, against a design
-- `workshop-to-figjam` — workshop plan → FigJam prompts
-- `ship-readiness` — pre-ship gate: QA ‖ a11y ‖ heuristic ‖ critique against the built UI
-- `hiring-loop` — portfolio review → calibrated interview scorecards
-- `leadership-planning` — maturity assessment → OKRs → roadmap → status rollup
-- `concept-to-test` — brief → ideation → prototype → usability test plan
-
-## Conventions
-
-- **Quality-bar rules are pass-conditions** — each rule states what must be *true* for the output to ship, and the output is revised if any rule fails.
-- **Models scale with complexity** — `agents/claude.yaml` pins `opus` for `complexity: heavy` skills (synthesis, specs, journeys, blueprints, audits, prototypes, performance reviews) and `sonnet` for the rest.
-- **Every skill has an eval** — `evals/<skill>.yaml` holds golden cases; `design eval` grades outputs against the skill's Output Contract and Quality Bar (see [`cli/README.md`](./cli/README.md#evals)).
-- **Every tool has a fallback** — skills degrade gracefully to manual/markdown output when a tool isn't connected.
-- **Behavior over format** — skills produce structured content first; tool-specific formatting (Notion page, Linear ticket, FigJam board) is an optional last step.
-- **Graph edges live in two places** — `upstream_skills`/`downstream_skills` in each `SKILL.md` must match `skills.yaml`; `cli/tests/registry.test.ts` enforces this and checks that every referenced file exists.
-- **Handoffs are typed** — when a skill feeds another, it emits a handoff block matching the downstream skill's schema, so chains stay lossless.
+<!-- licenses:start -->
+MIT (939), Apache-2.0 (146), CC-BY-4.0 (4), CC0-1.0 (3), ISC (1), Unlicense (1), BSD-3-Clause (1), MIT-0 (1).
+<!-- licenses:end -->
