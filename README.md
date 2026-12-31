@@ -17,7 +17,63 @@
 | `index.html` | Searchable browser for the catalog (open locally) |
 | `vendor/<owner>/<repo>/<skill>/` | The skill folders themselves, each with a `SOURCE.md` and `LICENSE.upstream` |
 | `data/sources/` | Marketplace, list and social research that feeds the ranking |
+| `mcp-server/` | MCP server for querying the catalog from AI tools ([setup](#mcp-server)) |
 | `scripts/` | The pipeline that built all of this ([how to rebuild](scripts/README.md)) |
+
+## MCP Server
+
+An [MCP](https://modelcontextprotocol.io/) server lets AI tools search, read and analyze the catalog directly. Ask things like:
+
+- "Find the best skills for auditing color contrast, and compare the top three."
+- "Which repos have the most high-quality accessibility skills?"
+- "Read the top pitch deck skill and use its approach for my outline."
+- "Where is the catalog thin? Break it down by category and quality."
+
+### Setup
+
+**Claude Code:**
+
+```bash
+claude mcp add design-skills --scope user -- npx --yes design-skills-mcp@latest
+```
+
+**OpenAI Codex CLI:**
+
+```bash
+codex mcp add design-skills -- npx --yes design-skills-mcp@latest
+```
+
+**Claude Desktop, Cursor, Windsurf, or any other MCP client**, in its MCP config file:
+
+```json
+{
+  "mcpServers": {
+    "design-skills": {
+      "command": "npx",
+      "args": ["--yes", "design-skills-mcp@latest"]
+    }
+  }
+}
+```
+
+**From a clone**, without npm's published package:
+
+```bash
+cd mcp-server && npm install && npm run build
+claude mcp add design-skills --scope user -- node "$PWD/dist/index.js"
+```
+
+### Tools
+
+| Tool | Description |
+|---|---|
+| `list_categories` | Categories with skill counts. Start here. |
+| `search_skills` | Search by text, category, source, license, quality, stars or installs, with sorting and paging. |
+| `get_skill` | One skill's metadata, `SKILL.md` and file list. |
+| `read_skill_file` | A reference, template or script that a skill ships. |
+| `analyze_skills` | Counts, quality, stars and installs grouped by category, repo, license, quality, platform, listing site or vendoring reason, for the whole catalog or any filtered slice. |
+
+Search and analysis cover the curated skills by default. Pass `include_long_tail=true` to add everything in `index-all.json`. The server only reads: it never installs or runs a skill.
 
 ## Categories
 

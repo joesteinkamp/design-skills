@@ -35,3 +35,7 @@
   and `cli/` were removed; they are in git history at 5a675d28.
 - `collected/<category>/<owner>__<repo>__<skill>` -> `vendor/<owner>/<repo>/<skill>` (contents unchanged), `tools/` -> `scripts/`,
   `catalog/sources/` -> `data/sources/`, `catalog/*.jsonl` -> `catalog.json`, `external.json`, `index-all.json`.
+
+## MCP server (2026-12-31)
+- `mcp-server/` (npm name `design-skills-mcp`) reads `catalog.json`, `external.json`, `index-all.json` and `vendor/` from `main` on
+  GitHub, so moving those files or renaming their fields breaks published clients. New categories go in `mcp-server/src/types.ts` too.

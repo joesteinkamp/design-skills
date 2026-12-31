@@ -1,0 +1,44 @@
+{
+  "name": "design-skills-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for searching, reading and analyzing a curated catalog of design agent skills",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "design-skills-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joesteinkamp/design-skills.git",
+    "directory": "mcp-server"
+  },
+  "keywords": [
+    "mcp",
+    "design",
+    "ui",
+    "ux",
+    "agent-skills",
+    "model-context-protocol"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
