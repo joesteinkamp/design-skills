@@ -2,3 +2,5 @@ scratch/
 __pycache__/
 .DS_Store
 *.pyc
+mcp-server/node_modules/
+mcp-server/dist/
