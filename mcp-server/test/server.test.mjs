@@ -1,11 +1,14 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, realpathSync, rmSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { after, before, test } from "node:test";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { createServer } from "../dist/server.js";
-import { safeJoin } from "../dist/data.js";
+import { listFiles, readRepoFile, safeJoin } from "../dist/data.js";
+import { classifyFiles } from "../dist/stage.js";
 import { CATEGORIES } from "../dist/types.js";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
@@ -98,4 +101,301 @@ test("analyze_skills totals add up", async () => {
   const mit = r.groups.find((g) => g.group === "MIT");
   assert.equal(mit.vendored, catalog.filter((s) => s.license === "MIT").length);
   assert.equal(mit.top.length, 3);
+});
+
+test("server instructions describe confirmation and staging workflow", () => {
+  const instructions = client.getInstructions();
+  assert.ok(instructions, "expected server instructions");
+  assert.match(instructions, /suggest_skills/);
+  assert.match(instructions, /stage_skill/);
+  assert.match(instructions, /cleanup_staged_skills/);
+  assert.match(instructions, /confirm/i);
+});
+
+test("classifyFiles separates scripts, binaries, references, and bookkeeping", () => {
+  const c = classifyFiles([
+    { path: "SKILL.md", bytes: 100 },
+    { path: "SOURCE.md", bytes: 50 },
+    { path: "LICENSE.upstream", bytes: 20 },
+    { path: "scripts/run.py", bytes: 30 },
+    { path: "scripts/deploy.sh", bytes: 30 },
+    { path: "scripts/check.mjs", bytes: 30 },
+    { path: "scripts/helper.js", bytes: 30 },
+    { path: "scripts/merge.ts", bytes: 30 },
+    { path: "scripts/impeccable", bytes: 30 },
+    { path: "bin/om", bytes: 30 },
+    { path: "scripts/VERSION", bytes: 5 },
+    { path: "scripts/LICENSE", bytes: 10 },
+    { path: "scripts/.gitignore", bytes: 5 },
+    { path: "examples/Comp.tsx", bytes: 40 },
+    { path: "references/guide.md", bytes: 80 },
+    { path: "assets/preview.png", bytes: 200 },
+    { path: "assets/font.woff2", bytes: 300 },
+    { path: "templates/deck.pptx", bytes: 400 },
+  ]);
+  assert.equal(c.total_files, 18);
+  assert.equal(
+    c.total_bytes,
+    100 + 50 + 20 + 30 * 7 + 5 + 10 + 5 + 40 + 80 + 200 + 300 + 400
+  );
+  assert.deepEqual(c.scripts, [
+    "scripts/run.py",
+    "scripts/deploy.sh",
+    "scripts/check.mjs",
+    "scripts/helper.js",
+    "scripts/merge.ts",
+    "scripts/impeccable",
+    "bin/om",
+  ]);
+  assert.deepEqual(c.binaries, ["assets/preview.png", "assets/font.woff2", "templates/deck.pptx"]);
+  assert.deepEqual(c.references, ["references/guide.md"]);
+  assert.deepEqual(c.other, ["scripts/VERSION", "scripts/LICENSE", "scripts/.gitignore", "examples/Comp.tsx"]);
+});
+
+test("suggest_skills returns vendored candidates with file classification and filters", async () => {
+  const r = await call("suggest_skills", {
+    task: "accessibility contrast audit",
+    category: ["accessibility"],
+    min_quality: 3,
+    limit: 3,
+  });
+  assert.equal(r.confirmation_required, true);
+  assert.match(r.workflow, /confirm/i);
+  assert.ok(r.suggestions.length >= 1 && r.suggestions.length <= 3);
+  for (const s of r.suggestions) {
+    assert.equal(s.vendored, true);
+    assert.equal(s.category, "accessibility");
+    assert.equal(s.category_label, CATEGORIES.accessibility);
+    assert.ok(s.quality >= 3);
+    assert.ok(["read_only", "stage_temporarily", "inspect_first"].includes(s.recommended_load));
+    assert.ok(s.files_summary);
+    assert.equal(typeof s.files_summary.total_files, "number");
+    assert.equal(typeof s.files_summary.total_bytes, "number");
+    assert.equal(typeof s.files_summary.has_scripts, "boolean");
+    assert.ok(Array.isArray(s.files_summary.scripts));
+    assert.equal(typeof s.files_summary.has_binaries, "boolean");
+  }
+
+  // allow_scripts=false filters out skills shipping scripts
+  const noScripts = await call("suggest_skills", {
+    task: "accessibility",
+    allow_scripts: false,
+    limit: 5,
+  });
+  assert.ok(noScripts.suggestions.length > 0);
+  if (noScripts.suggestions.length === 5) {
+    assert.doesNotMatch(noScripts.note ?? "", /Inspected the top/);
+  }
+  for (const s of noScripts.suggestions) {
+    assert.equal(s.files_summary.has_scripts, false);
+    assert.equal(s.files_summary.scripts.length, 0);
+    assert.notEqual(s.recommended_load, "inspect_first");
+  }
+
+  // Verify both stage_temporarily and read_only recommendations occur in real catalog data
+  const scriptSkill = catalog.find((s) => {
+    const files = readdirSync(root + s.vendored_path, { recursive: true, withFileTypes: true })
+      .filter((e) => e.isFile())
+      .map((e) => ({ path: path.relative(root + s.vendored_path, path.join(e.parentPath ?? e.path, e.name)).split(path.sep).join("/") }));
+    return classifyFiles(files).scripts.length > 0;
+  });
+  assert.ok(scriptSkill);
+  const withScripts = await call("suggest_skills", { task: scriptSkill.name, limit: 5 });
+  const scriptHit = withScripts.suggestions.find((s) => s.id === scriptSkill.id);
+  assert.ok(scriptHit, "expected script-bearing skill in suggestions");
+  assert.equal(scriptHit.recommended_load, "stage_temporarily");
+
+  const readOnlySkill = catalog.find((s) => {
+    const files = readdirSync(root + s.vendored_path, { recursive: true, withFileTypes: true })
+      .filter((e) => e.isFile())
+      .map((e) => ({ path: path.relative(root + s.vendored_path, path.join(e.parentPath ?? e.path, e.name)).split(path.sep).join("/") }));
+    const cls = classifyFiles(files);
+    return cls.scripts.length === 0 && cls.binaries.length === 0;
+  });
+  assert.ok(readOnlySkill);
+  const readOnlyRes = await call("suggest_skills", {
+    task: readOnlySkill.name,
+    category: [readOnlySkill.primary_category],
+    allow_scripts: false,
+    limit: 5,
+  });
+  const readOnlyHit = readOnlyRes.suggestions.find((s) => s.id === readOnlySkill.id);
+  assert.ok(readOnlyHit, "expected read-only skill in suggestions");
+  assert.equal(readOnlyHit.recommended_load, "read_only");
+
+  // Category fallback when task words do not match
+  const fallback = await call("suggest_skills", {
+    task: "zzzxqvbnm12345nonexistent",
+    category: ["color"],
+    limit: 2,
+  });
+  assert.ok(fallback.suggestions.length > 0);
+  assert.match(fallback.note ?? "", /No direct text matches/i);
+
+  // Empty result with hint
+  const empty = await call("suggest_skills", { task: "zzzxqvbnm12345nonexistent" });
+  assert.equal(empty.total_matches, 0);
+  assert.equal(empty.suggestions.length, 0);
+  assert.ok(empty.hint);
+});
+
+test("stage_skill enforces confirmation and vendored-only checks, copies assets, and handles re-staging", async () => {
+  const unconfirmed = await raw("stage_skill", { skill: catalog[0].id, user_confirmed: false });
+  assert.ok(unconfirmed.isError);
+  assert.match(unconfirmed.content[0].text, /confirmation/i);
+
+  const linkOnly = await raw("stage_skill", { skill: external[0].id, user_confirmed: true });
+  assert.ok(linkOnly.isError);
+  assert.match(linkOnly.content[0].text, /link-only|vendored/i);
+
+  // Find a small vendored skill containing both a script and a binary file
+  const candidates = catalog
+    .map((s) => {
+      const dir = root + s.vendored_path;
+      const files = readdirSync(dir, { recursive: true, withFileTypes: true })
+        .filter((e) => e.isFile())
+        .map((e) => {
+          const full = path.join(e.parentPath ?? e.path, e.name);
+          return { path: path.relative(dir, full).split(path.sep).join("/"), bytes: readFileSync(full).length };
+        });
+      const cls = classifyFiles(files);
+      return { skill: s, cls };
+    })
+    .filter((x) => x.cls.scripts.length > 0 && x.cls.binaries.length > 0)
+    .sort((a, b) => a.cls.total_bytes - b.cls.total_bytes);
+
+  assert.ok(candidates.length > 0, "expected a vendored skill with both scripts and binaries");
+  const { skill, cls } = candidates[0];
+
+  const first = await call("stage_skill", { skill: skill.id, user_confirmed: true });
+  assert.equal(first.already_staged, false);
+  assert.ok(existsSync(first.staged_dir));
+  const tmpRoot = realpathSync(os.tmpdir());
+  assert.ok(first.staged_dir.startsWith(tmpRoot + path.sep));
+  assert.ok(first.skill_md_path && existsSync(first.skill_md_path));
+  assert.deepEqual(readFileSync(first.skill_md_path), readFileSync(`${root}${skill.vendored_path}/SKILL.md`));
+
+  const scriptRel = cls.scripts[0];
+  const binRel = cls.binaries[0];
+  assert.ok(Array.isArray(first.files));
+  assert.ok(first.files.includes("SKILL.md"));
+  assert.ok(first.files.includes(scriptRel));
+  assert.ok(first.files.includes(binRel));
+  assert.deepEqual(
+    readFileSync(path.join(first.staged_dir, scriptRel)),
+    readFileSync(`${root}${skill.vendored_path}/${scriptRel}`)
+  );
+  assert.deepEqual(
+    readFileSync(path.join(first.staged_dir, binRel)),
+    readFileSync(`${root}${skill.vendored_path}/${binRel}`)
+  );
+
+  const second = await call("stage_skill", { skill: skill.id, user_confirmed: true });
+  assert.equal(second.already_staged, true);
+  assert.equal(second.staged_dir, first.staged_dir);
+
+  // Externally removed directory is cleanly re-staged
+  rmSync(first.staged_dir, { recursive: true, force: true });
+  assert.ok(!existsSync(first.staged_dir));
+  const third = await call("stage_skill", { skill: skill.id, user_confirmed: true });
+  assert.equal(third.already_staged, false);
+  assert.ok(existsSync(third.staged_dir));
+
+  const cleaned = await call("cleanup_staged_skills");
+  assert.deepEqual(cleaned.removed, [skill.id]);
+  assert.deepEqual(cleaned.remaining, []);
+  assert.ok(!existsSync(first.staged_dir));
+  assert.ok(!existsSync(path.dirname(first.staged_dir)));
+});
+
+test("stage_skill and cleanup_staged_skills handle duplicate names and partial/idempotent cleanup", async () => {
+  const byName = new Map();
+  for (const s of catalog) {
+    const k = s.name.toLowerCase();
+    const list = byName.get(k) ?? [];
+    list.push(s);
+    byName.set(k, list);
+  }
+  const dupGroup = [...byName.values()].find((list) => list.length >= 2);
+  assert.ok(dupGroup, "expected duplicate skill names in catalog.json");
+  const [a, b] = dupGroup;
+
+  const stagedA = await call("stage_skill", { skill: a.id, user_confirmed: true });
+  const stagedB = await call("stage_skill", { skill: b.id, user_confirmed: true });
+  assert.notEqual(stagedA.staged_dir, stagedB.staged_dir);
+  assert.ok(existsSync(stagedA.staged_dir));
+  assert.ok(existsSync(stagedB.staged_dir));
+  const sessionRoot = path.dirname(stagedA.staged_dir);
+  assert.equal(path.dirname(stagedB.staged_dir), sessionRoot);
+
+  const ambiguous = await raw("cleanup_staged_skills", { skill: a.name });
+  assert.ok(ambiguous.isError);
+  assert.ok(ambiguous.content[0].text.includes(a.id));
+  assert.ok(ambiguous.content[0].text.includes(b.id));
+
+  const partial = await call("cleanup_staged_skills", { skill: a.id });
+  assert.deepEqual(partial.removed, [a.id]);
+  assert.deepEqual(partial.remaining, [b.id]);
+  assert.ok(!existsSync(stagedA.staged_dir));
+  assert.ok(existsSync(stagedB.staged_dir));
+
+  const rest = await call("cleanup_staged_skills");
+  assert.deepEqual(rest.removed, [b.id]);
+  assert.deepEqual(rest.remaining, []);
+  assert.ok(!existsSync(stagedB.staged_dir));
+  assert.ok(!existsSync(sessionRoot));
+
+  const noop = await call("cleanup_staged_skills");
+  assert.deepEqual(noop.removed, []);
+  assert.equal(noop.removed_count, 0);
+  assert.deepEqual(noop.remaining, []);
+});
+
+test("staged skills are cleaned up automatically when the server closes", async () => {
+  const isoClient = new Client({ name: "iso-test", version: "0" });
+  const [a, b] = InMemoryTransport.createLinkedPair();
+  await Promise.all([createServer().connect(a), isoClient.connect(b)]);
+
+  const res = await isoClient.callTool({
+    name: "stage_skill",
+    arguments: { skill: catalog[0].id, user_confirmed: true },
+  });
+  assert.ok(!res.isError, res.content[0].text);
+  const staged = JSON.parse(res.content[0].text);
+  const sessionRoot = path.dirname(staged.staged_dir);
+  assert.ok(existsSync(staged.staged_dir));
+  assert.ok(existsSync(sessionRoot));
+
+  await isoClient.close();
+  assert.ok(!existsSync(staged.staged_dir));
+  assert.ok(!existsSync(sessionRoot));
+});
+
+test("concurrent stage_skill calls share one session root and clean up completely", async () => {
+  const [resA, resB] = await Promise.all([
+    call("stage_skill", { skill: catalog[0].id, user_confirmed: true }),
+    call("stage_skill", { skill: catalog[1].id, user_confirmed: true }),
+  ]);
+  const rootA = path.dirname(resA.staged_dir);
+  const rootB = path.dirname(resB.staged_dir);
+  assert.equal(rootA, rootB);
+  assert.ok(existsSync(resA.staged_dir));
+  assert.ok(existsSync(resB.staged_dir));
+
+  const cleaned = await call("cleanup_staged_skills");
+  assert.equal(cleaned.removed_count, 2);
+  assert.deepEqual(cleaned.remaining, []);
+  assert.ok(!existsSync(rootA));
+});
+
+test("listFiles rejects paths escaping DESIGN_SKILLS_DIR and readRepoFile enforces ByteBudget", async () => {
+  await assert.rejects(
+    () => listFiles({ ...catalog[0], vendored_path: "../../.." }),
+    /Invalid skill path/
+  );
+  const budget = { used: 0, limit: 10 };
+  await assert.rejects(
+    () => readRepoFile(`${catalog[0].vendored_path}/SKILL.md`, budget),
+    /Exceeded byte limit/
+  );
 });
